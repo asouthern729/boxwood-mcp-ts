@@ -1,10 +1,9 @@
-import { readFileSync } from "node:fs"
 import {
-  AlignmentType, BorderStyle, Document, ExternalHyperlink, Footer, ImageRun, LevelFormat, Packer, Paragraph,
+  AlignmentType, BorderStyle, Document, ExternalHyperlink, Footer, LevelFormat, Packer, Paragraph,
   ShadingType, Table, TableCell, TableLayoutType, TableRow, TextRun, VerticalAlign, WidthType
 } from "docx"
 import { GREEN, LIGHTGREEN, LOGO_PATH, NEARBLACK } from "./riskProfileDoc.js"
-import { AGENCY } from "./proposalStyle.js"
+import { AGENCY, logoImage } from "./proposalStyle.js"
 import type { LabeledValue, PlScheduleClass, PlSection } from "./plCoverageData.js"
 
 // The "Personal Insurance Portfolio Summary" document for pl_renewal_summary. Unlike the CL documents
@@ -187,7 +186,7 @@ function letterhead(producerEmail: string | null): Paragraph[] {
       alignment: AlignmentType.CENTER,
       spacing: { after: 160 },
       // Sample's logo size: 2476500 x 676275 EMU.
-      children: [new ImageRun({ type: "png", data: readFileSync(LOGO_PATH), transformation: { width: 2476500 / 9525, height: 676275 / 9525 } })]
+      children: [logoImage(LOGO_PATH, 2476500, 1143000)]
     }),
     new Paragraph({ spacing: { after: 0 }, children: [run(AGENCY.shortName, { bold: true, size: 21 })] }),
     new Paragraph({ spacing: { after: 0 }, children: [run(AGENCY.tagline, { size: 19 })] }),

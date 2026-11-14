@@ -1,8 +1,7 @@
-import { AlignmentType, BorderStyle, Document, ImageRun, LineRuleType, Packer, Paragraph } from "docx"
-import { readFileSync } from "node:fs"
+import { AlignmentType, BorderStyle, Document, LineRuleType, Packer, Paragraph } from "docx"
 import path from "node:path"
 import {
-  AGENCY, CELL_PADDING, GREEN as PROPOSAL_GREEN, HEADER_FILL, MARGIN, MUTED, PAGE_WIDTH, PROPOSAL_LOGO_PATH, TEXT,
+  AGENCY, CELL_PADDING, GREEN as PROPOSAL_GREEN, HEADER_FILL, MARGIN, MUTED, PAGE_WIDTH, PROPOSAL_LOGO_PATH, TEXT, logoImage,
   banner, centered, columnWidths, dataTable, divider, pageBreak, run, subHeader, type Block
 } from "./proposalStyle.js"
 
@@ -230,7 +229,7 @@ function wcSection(rows: WcExposureRow[]): DocSection | null {
 // every policy in the document.
 function coverPage(input: RiskProfileInput): Block[] {
   return [
-    new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 720 }, children: [new ImageRun({ type: "png", data: readFileSync(PROPOSAL_LOGO_PATH), transformation: { width: 3048000 / 9525, height: 885825 / 9525 } })] }),
+    new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 720 }, children: [logoImage(PROPOSAL_LOGO_PATH, 3048000, 1524000)] }),
     centered([run("PRE-RENEWAL REVIEW", { bold: true, color: PROPOSAL_GREEN, size: 52 })], { before: 600, after: 160 }),
     divider(HEADER_FILL, 4),
     centered([run(input.clientName, { bold: true, size: 44 })], { before: 280, after: 120 }),

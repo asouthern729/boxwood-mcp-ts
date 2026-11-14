@@ -49,10 +49,21 @@ export function run(text: string, opts: { bold?: boolean; italics?: boolean; siz
   return new TextRun({ text, font: "Arial", bold: opts.bold, italics: opts.italics, size: opts.size, color: opts.color })
 }
 
+// A logo scaled to fit inside a maxWidth x maxHeight EMU box at its own aspect ratio, so any
+// agency logo (wide wordmark or square badge) drops into assets/ without distorting. The pixel
+// size comes from the PNG header (bytes 16-23 of IHDR).
+export function logoImage(file: string, maxWidthEmu: number, maxHeightEmu: number): ImageRun {
+  const data = readFileSync(file)
+  const width = data.readUInt32BE(16)
+  const height = data.readUInt32BE(20)
+  const scale = Math.min(maxWidthEmu / width, maxHeightEmu / height)
+  return new ImageRun({ type: "png", data, transformation: { width: (width * scale) / 9525, height: (height * scale) / 9525 } })
+}
+
 export function logo(widthEmu: number, heightEmu: number, after = 120): Paragraph {
   return new Paragraph({
     spacing: { after },
-    children: [new ImageRun({ type: "png", data: readFileSync(PROPOSAL_LOGO_PATH), transformation: { width: widthEmu / 9525, height: heightEmu / 9525 } })]
+    children: [logoImage(PROPOSAL_LOGO_PATH, widthEmu, heightEmu)]
   })
 }
 

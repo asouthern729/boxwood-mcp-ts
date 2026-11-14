@@ -1,7 +1,6 @@
-import { readFileSync } from "node:fs"
-import { AlignmentType, BorderStyle, Document, Footer, ImageRun, LevelFormat, Packer, Paragraph, SectionType } from "docx"
+import { AlignmentType, BorderStyle, Document, Footer, LevelFormat, Packer, Paragraph, SectionType } from "docx"
 import {
-  AGENCY, GREEN, HEADER_FILL, MARGIN, MUTED, FAINT, PAGE_WIDTH, PROPOSAL_LOGO_PATH, TEXT,
+  AGENCY, GREEN, HEADER_FILL, MARGIN, MUTED, FAINT, PAGE_WIDTH, PROPOSAL_LOGO_PATH, TEXT, logoImage,
   banner, centered, dataTable, divider, pageBreak, run, subHeader, type Block, type DocComment
 } from "./proposalStyle.js"
 import type { LocationRow } from "./riskProfileDoc.js"
@@ -133,7 +132,7 @@ function bulletGroupBlocks(group: ProposalBulletGroup): Block[] {
 function coverPage(input: ClProposalInput): Block[] {
   const prepared = input.preparedBy
   return [
-    new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 720 }, children: [new ImageRun({ type: "png", data: readFileSync(PROPOSAL_LOGO_PATH), transformation: { width: 3048000 / 9525, height: 885825 / 9525 } })] }),
+    new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 720 }, children: [logoImage(PROPOSAL_LOGO_PATH, 3048000, 1524000)] }),
     centered([run("COMMERCIAL INSURANCE PROPOSAL", { bold: true, color: GREEN, size: 52 })], { before: 600, after: 160 }),
     divider(HEADER_FILL, 4),
     centered([run(input.clientName, { bold: true, size: 44 })], { before: 280, after: 120 }),
@@ -244,7 +243,7 @@ function whyAgency(input: ClProposalInput): Block[] {
 // A real page footer rather than body text, so it sits at the bottom of the last page and can't split across pages.
 function footerStrip(): Paragraph[] {
   return [
-    new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 80 }, children: [new ImageRun({ type: "png", data: readFileSync(PROPOSAL_LOGO_PATH), transformation: { width: 1905000 / 9525, height: 552450 / 9525 } })] }),
+    new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 80 }, children: [logoImage(PROPOSAL_LOGO_PATH, 1905000, 1143000)] }),
     centered([run(`${ AGENCY.website } | ${ AGENCY.address } | ${ AGENCY.phone }`, { color: MUTED, size: 18 })]),
     centered([run(DISCLAIMER, { italics: true, color: FAINT, size: 16 })], { before: 60 })
   ]
