@@ -1,7 +1,15 @@
-# ams360-demo scheduled jobs: the line to add to andrew's crontab. A UTC pair plus a runtime TZ
-# check, because this server's cron doesn't support CRON_TZ.
+# ams360-demo scheduled jobs: the line for ROOT's crontab (sudo crontab -e). A UTC pair plus a runtime
+# TZ check, because this server's cron doesn't support CRON_TZ.
 #
-# reset-demo.sh reseeds ams360_demo, clears output/state and runs every job once (see run-job.sh),
-# so the separate per-job lines aren't installed. Adding them would run each job twice a day.
-# The morning download is skipped unless reset-demo.sh is run with --with-morning-download.
-5 13,14 * * * [ "$(TZ=America/Chicago date +\%H)" = 08 ] && /home/andrew/apps/ams360-demo/ams360-demo-ts/deploy/reset-demo.sh
+# andrew isn't in the docker group, so root runs the reset. Root runs a root-owned copy of deploy/, so
+# nothing andrew can edit is executed as root. Install or refresh the copy after changing these files:
+#
+#   sudo install -d -o root -g root -m 755 /opt/ams360-demo
+#   sudo install -o root -g root -m 644 deploy/docker-compose.yml /opt/ams360-demo/
+#   sudo install -o root -g root -m 755 deploy/reset-demo.sh deploy/run-job.sh /opt/ams360-demo/
+#   sudo install -o root -g root -m 600 deploy/.env /opt/ams360-demo/.env
+#
+# reset-demo.sh reseeds ams360_demo (as andrew, the database owner), clears output/state and runs every job
+# once (see run-job.sh), so the separate per-job lines aren't installed. Adding them would run each job
+# twice a day. The morning download is skipped unless reset-demo.sh is run with --with-morning-download.
+5 13,14 * * * [ "$(TZ=America/Chicago date +\%H)" = 08 ] && /opt/ams360-demo/reset-demo.sh

@@ -11,6 +11,9 @@
 #
 # If the reseed fails, nothing is cleared and an alert is emailed. Job failures are alerted by run-job.sh
 # itself; this script carries on to the next job and exits non-zero at the end.
+#
+# Runs from root's crontab out of a root-owned copy of deploy/ (see crontab.txt), because andrew isn't
+# in the docker group: root runs docker, and the reseed runs as andrew, who owns ams360_demo.
 set -uo pipefail
 cd "$(dirname "$0")"
 
@@ -40,7 +43,9 @@ alert() {
 
 # 1. Reseed
 echo "[reset-demo] reseeding ams360_demo"
-psql -h /var/run/postgresql -d ams360_demo -q -v ON_ERROR_STOP=1 -f "$SEED"
+AS_OWNER=()
+[ "$(id -u)" -eq 0 ] && AS_OWNER=(runuser -u andrew --)
+"${AS_OWNER[@]}" psql -h /var/run/postgresql -d ams360_demo -q -v ON_ERROR_STOP=1 -f "$SEED"
 code=$?
 if [ "$code" -ne 0 ]; then
   echo "[reset-demo] reseed failed (exit $code); leaving output/state untouched"
