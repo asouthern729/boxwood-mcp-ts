@@ -1,6 +1,6 @@
 #!/bin/bash
 # Host-side cron wrapper for the containerised scheduled jobs: replaces the scripts/*.sh wrappers,
-# which ran from the app checkout. Each step runs in a one-off `jobs` container (docker-compose.yml)
+# which ran from the app checkout. Each step runs in a one-off `ams360-demo-jobs` container (docker-compose.yml)
 # that shares the web server's /var/lib/ams360-demo volumes; logging stays on the host under
 # /var/log/ams360-demo/<job>/ (mounted into the jobs container at the same path for sendAlert.ts). Every run is
 # recorded for its tool page (recordJobRun.ts) and a non-zero exit emails the log tail (sendAlert.ts).
@@ -13,7 +13,7 @@ cd "$(dirname "$0")"
 LOG_ROOT=/var/log/ams360-demo
 
 tsx() {
-  docker compose run --rm -T jobs node --import tsx "$@"
+  docker compose -p ams360-demo run --rm -T ams360-demo-jobs node --import tsx "$@"
 }
 
 # run <job> <log path under LOG_ROOT> <command...>

@@ -45,7 +45,7 @@ services:
     mem_limit: 512m
     container_name: ams360-demo-mcp
 
-  # One-off container per cron job (run-job.sh → `docker compose run --rm jobs ...`). The "jobs"
+  # One-off container per cron job (run-job.sh → `docker compose run --rm ams360-demo-jobs ...`). The "jobs"
   # profile keeps `docker compose up` from starting it; its own memory limit keeps a LibreOffice-heavy
   # build from starving the web server.
   ams360-demo-jobs:
