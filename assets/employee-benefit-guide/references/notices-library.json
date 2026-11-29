@@ -1,0 +1,1601 @@
+{
+ "_note": "Standard federal/plan notices. Tokens {{like_this}} are filled from config notices.tokens. Legal text: review annually with compliance counsel before distribution.",
+ "order": [
+  "chip",
+  "whcra",
+  "cobra",
+  "hipaa_special",
+  "hipaa_privacy",
+  "hipaa_availability",
+  "newborns",
+  "medicare_partd",
+  "marketplace"
+ ],
+ "notices": {
+  "chip": {
+   "id": "chip",
+   "items": [
+    {
+     "k": "title",
+     "t": "Premium Assistance Under Medicaid and the Children’s Health Insurance Program (CHIP)",
+     "pb": false
+    },
+    {
+     "k": "p",
+     "t": "If you or your children are eligible for Medicaid or CHIP and you’re eligible for health coverage from your employer, your state may have a premium assistance program that can help pay for coverage, using funds from their Medicaid or CHIP programs.  If you or your children aren’t eligible for Medicaid or CHIP, you won’t be eligible for these premium assistance programs but you may be able to buy individual insurance coverage through the Health Insurance Marketplace.  For more information, visit www.healthcare.gov."
+    },
+    {
+     "k": "p",
+     "t": "If you or your dependents are already enrolled in Medicaid or CHIP and you live in a State listed below, contact your State Medicaid or CHIP office to find out if premium assistance is available."
+    },
+    {
+     "k": "p",
+     "t": "If you or your dependents are NOT currently enrolled in Medicaid or CHIP, and you think you or any of your dependents might be eligible for either of these programs, contact your State Medicaid or CHIP office or dial 1-877-KIDS NOW or www.insurekidsnow.gov to find out how to apply.  If you qualify, ask your state if it has a program that might help you pay the premiums for an employer-sponsored plan."
+    },
+    {
+     "k": "p",
+     "t": "If you or your dependents are eligible for premium assistance under Medicaid or CHIP, as well as eligible under your employer plan, your employer must allow you to enroll in your employer plan if you aren’t already enrolled.  This is called a “special enrollment” opportunity, and you must request coverage within 60 days of being determined eligible for premium assistance.  If you have questions about enrolling in your employer plan, contact the Department of Labor at www.askebsa.dol.gov or call 1-866-444-EBSA (3272)."
+    },
+    {
+     "k": "table",
+     "rows": [
+      [
+       [
+        "ALABAMA – Medicaid"
+       ],
+       [
+        "COLORADO – Health First Colorado (Colorado’s Medicaid Program) & Child Health Plan Plus (CHP+)"
+       ]
+      ],
+      [
+       [
+        "Website: http://myalhipp.com/",
+        "Phone: 1-855-692-5447"
+       ],
+       [
+        "Health First Colorado Website: https://www.healthfirstcolorado.com/",
+        "Health First Colorado Member Contact Center:",
+        "1-800-221-3943/ State Relay 711",
+        "CHP+: https://www.colorado.gov/pacific/hcpf/child-health-plan-plus",
+        "CHP+ Customer Service: 1-800-359-1991/ State Relay 711"
+       ]
+      ],
+      [
+       [
+        "ALASKA – Medicaid"
+       ],
+       [
+        "FLORIDA – Medicaid"
+       ]
+      ],
+      [
+       [
+        "The AK Health Insurance Premium Payment Program",
+        "Website:  http://myakhipp.com/",
+        "Phone:  1-866-251-4861",
+        "Email:  CustomerService@MyAKHIPP.com",
+        "Medicaid Eligibility:  http://dhss.alaska.gov/dpa/Pages/medicaid/default.aspx"
+       ],
+       [
+        "Website: http://flmedicaidtplrecovery.com/hipp/",
+        "Phone: 1-877-357-3268"
+       ]
+      ],
+      [
+       [
+        "ARKANSAS – Medicaid"
+       ],
+       [
+        "GEORGIA – Medicaid"
+       ]
+      ],
+      [
+       [
+        "Website: http://myarhipp.com/",
+        "Phone: 1-855-MyARHIPP (855-692-7447)"
+       ],
+       [
+        "Website: https://medicaid.georgia.gov/health-insurance-premium-payment-program-hipp",
+        "Phone: 678-564-1162 ext 2131"
+       ]
+      ],
+      [
+       [
+        "CALIFORNIA – Medicaid"
+       ],
+       [
+        "INDIANA – Medicaid"
+       ]
+      ],
+      [
+       [
+        "Website: https://www.dhcs.ca.gov/services/Pages/TPLRD_CAU_cont.aspx",
+        "Phone: 1-800-541-5555"
+       ],
+       [
+        "Healthy Indiana Plan for low-income adults 19-64",
+        "Website: http://www.in.gov/fssa/hip/",
+        "Phone: 1-877-438-4479",
+        "All other Medicaid",
+        "Website: http://www.indianamedicaid.com",
+        "Phone 1-800-403-0864"
+       ]
+      ]
+     ],
+     "i": 6
+    },
+    {
+     "k": "table",
+     "rows": [
+      [
+       [
+        "IOWA – Medicaid and CHIP (Hawki)"
+       ],
+       [
+        "MONTANA – Medicaid"
+       ]
+      ],
+      [
+       [
+        "Medicaid Website: https://dhs.iowa.gov/ime/members\nMedicaid Phone: 1-800-338-8366",
+        "Hawki Website:",
+        "http://dhs.iowa.gov/Hawki",
+        "Hawki Phone: 1-800-257-8563"
+       ],
+       [
+        "Website:http://dphhs.mt.gov/MontanaHealthcarePrograms/HIPP",
+        "Phone: 1-800-694-3084"
+       ]
+      ],
+      [
+       [
+        "KANSAS – Medicaid"
+       ],
+       [
+        "NEBRASKA – Medicaid"
+       ]
+      ],
+      [
+       [
+        "Website:  http://www.kdheks.gov/hcf/default.htm",
+        "Phone:  1-800-792-4884"
+       ],
+       [
+        "Website:  http://www.ACCESSNebraska.ne.gov",
+        "Phone: 1-855-632-7633",
+        "Lincoln: 402-473-7000",
+        "Omaha: 402-595-1178"
+       ]
+      ],
+      [
+       [
+        "KENTUCKY – Medicaid"
+       ],
+       [
+        "NEVADA – Medicaid"
+       ]
+      ],
+      [
+       [
+        "Kentucky Integrated Health Insurance Premium Payment Program (KI-HIPP) Website:",
+        "https://chfs.ky.gov/agencies/dms/member/Pages/kihipp.aspx",
+        "Phone: 1-855-459-6328",
+        "Email: KIHIPP.PROGRAM@ky.gov",
+        "KCHIP Website: https://kidshealth.ky.gov/Pages/index.aspx",
+        "Phone: 1-877-524-4718",
+        "Kentucky Medicaid Website: https://chfs.ky.gov"
+       ],
+       [
+        "Medicaid Website:  http://dhcfp.nv.gov",
+        "Medicaid Phone:  1-800-992-0900"
+       ]
+      ],
+      [
+       [
+        "LOUISIANA – Medicaid"
+       ],
+       [
+        "NEW HAMPSHIRE – Medicaid"
+       ]
+      ],
+      [
+       [
+        "Website: www.medicaid.la.gov or www.ldh.la.gov/lahipp",
+        "Phone: 1-888-342-6207 (Medicaid hotline) or 1-855-618-5488 (LaHIPP)"
+       ],
+       [
+        "Website: https://www.dhhs.nh.gov/oii/hipp.htm",
+        "Phone: 603-271-5218",
+        "Toll free number for the HIPP program: 1-800-852-3345, ext 5218"
+       ]
+      ],
+      [
+       [
+        "MAINE – Medicaid"
+       ],
+       [
+        "NEW JERSEY – Medicaid and CHIP"
+       ]
+      ],
+      [
+       [
+        "Website: http://www.maine.gov/dhhs/ofi/public-assistance/index.html",
+        "Phone: 1-800-442-6003",
+        "TTY: Maine relay 711"
+       ],
+       [
+        "Medicaid Website:",
+        "http://www.state.nj.us/humanservices/",
+        "dmahs/clients/medicaid/",
+        "Medicaid Phone: 609-631-2392",
+        "CHIP Website: http://www.njfamilycare.org/index.html",
+        "CHIP Phone: 1-800-701-0710"
+       ]
+      ],
+      [
+       [
+        "MASSACHUSETTS – Medicaid and CHIP"
+       ],
+       [
+        "NEW YORK – Medicaid"
+       ]
+      ],
+      [
+       [
+        "Website: http://www.mass.gov/eohhs/gov/departments/masshealth/",
+        "Phone: 1-800-862-4840"
+       ],
+       [
+        "Website: https://www.health.ny.gov/health_care/medicaid/",
+        "Phone: 1-800-541-2831"
+       ]
+      ],
+      [
+       [
+        "MINNESOTA – Medicaid"
+       ],
+       [
+        "NORTH CAROLINA – Medicaid"
+       ]
+      ],
+      [
+       [
+        "Website:",
+        "https://mn.gov/dhs/people-we-serve/children-and-families/health-care/health-care-programs/programs-and-services/medical-assistance.jsp [Under ELIGIBILITY tab, see “what if I have other health insurance?”]",
+        "Phone: 1-800-657-3739"
+       ],
+       [
+        "Website:  https://medicaid.ncdhhs.gov/",
+        "Phone:  919-855-4100"
+       ]
+      ],
+      [
+       [
+        "MISSOURI – Medicaid"
+       ],
+       [
+        "NORTH DAKOTA – Medicaid"
+       ]
+      ],
+      [
+       [
+        "Website: http://www.dss.mo.gov/mhd/participants/pages/hipp.htm",
+        "Phone: 573-751-2005"
+       ],
+       [
+        "Website: http://www.nd.gov/dhs/services/medicalserv/medicaid/",
+        "Phone: 1-844-854-4825"
+       ]
+      ]
+     ],
+     "i": 7
+    },
+    {
+     "k": "table",
+     "rows": [
+      [
+       [
+        "OKLAHOMA – Medicaid and CHIP"
+       ],
+       [
+        "UTAH – Medicaid and CHIP"
+       ]
+      ],
+      [
+       [
+        "Website: http://www.insureoklahoma.org",
+        "Phone: 1-888-365-3742"
+       ],
+       [
+        "Medicaid Website: https://medicaid.utah.gov/",
+        "CHIP Website: http://health.utah.gov/chip",
+        "Phone: 1-877-543-7669"
+       ]
+      ],
+      [
+       [
+        "OREGON – Medicaid"
+       ],
+       [
+        "VERMONT– Medicaid"
+       ]
+      ],
+      [
+       [
+        "Website: http://healthcare.oregon.gov/Pages/index.aspx",
+        "http://www.oregonhealthcare.gov/index-es.html",
+        "Phone: 1-800-699-9075"
+       ],
+       [
+        "Website: http://www.greenmountaincare.org/",
+        "Phone: 1-800-250-8427"
+       ]
+      ],
+      [
+       [
+        "PENNSYLVANIA – Medicaid"
+       ],
+       [
+        "VIRGINIA – Medicaid and CHIP"
+       ]
+      ],
+      [
+       [
+        "Website: https://www.dhs.pa.gov/providers/Providers/Pages/Medical/HIPP-Program.aspx",
+        "Phone: 1-800-692-7462"
+       ],
+       [
+        "Website:  https://www.coverva.org/hipp/",
+        "Medicaid Phone:  1-800-432-5924",
+        "CHIP Phone: 1-855-242-8282"
+       ]
+      ],
+      [
+       [
+        "RHODE ISLAND – Medicaid and CHIP"
+       ],
+       [
+        "WASHINGTON – Medicaid"
+       ]
+      ],
+      [
+       [
+        "Website: http://www.eohhs.ri.gov/",
+        "Phone: 1-855-697-4347, or 401-462-0311 (Direct RIte Share Line)"
+       ],
+       [
+        "Website: https://www.hca.wa.gov/",
+        "Phone:  1-800-562-3022"
+       ]
+      ],
+      [
+       [
+        "SOUTH CAROLINA – Medicaid"
+       ],
+       [
+        "WEST VIRGINIA – Medicaid"
+       ]
+      ],
+      [
+       [
+        "Website: https://www.scdhhs.gov",
+        "Phone: 1-888-549-0820"
+       ],
+       [
+        "Website:  http://mywvhipp.com/",
+        "Toll-free phone: 1-855-MyWVHIPP (1-855-699-8447)"
+       ]
+      ],
+      [
+       [
+        "SOUTH DAKOTA - Medicaid"
+       ],
+       [
+        "WISCONSIN – Medicaid and CHIP"
+       ]
+      ],
+      [
+       [
+        "Website: http://dss.sd.gov",
+        "Phone: 1-888-828-0059"
+       ],
+       [
+        "Website:",
+        "https://www.dhs.wisconsin.gov/publications/p1/p10095.pdf",
+        "Phone: 1-800-362-3002"
+       ]
+      ],
+      [
+       [
+        "TEXAS – Medicaid"
+       ],
+       [
+        "WYOMING – Medicaid"
+       ]
+      ],
+      [
+       [
+        "Website: http://gethipptexas.com/",
+        "Phone: 1-800-440-0493"
+       ],
+       [
+        "Website: https://wyequalitycare.acs-inc.com/",
+        "Phone: 307-777-7531"
+       ]
+      ]
+     ],
+     "i": 8
+    },
+    {
+     "k": "p",
+     "t": "To see if any other states have added a premium assistance program since January 31, 2020, or for more information on special enrollment rights, contact either:"
+    },
+    {
+     "k": "agency"
+    },
+    {
+     "k": "h",
+     "t": "Paperwork Reduction Act Statement"
+    },
+    {
+     "k": "p",
+     "t": "According to the Paperwork Reduction Act of 1995 (Pub.  L.  104-13) (PRA), no persons are required to respond to a collection of information unless such collection displays a valid Office of Management and Budget (OMB) control number.  The Department notes that a Federal agency cannot conduct or sponsor a collection of information unless it is approved by OMB under the PRA, and displays a currently valid OMB control number, and the public is not required to respond to a collection of information unless it displays a currently valid OMB control number.  See 44 U.S.C.  3507.  Also, notwithstanding any other provisions of law, no person shall be subject to penalty for failing to comply with a collection of information if the collection of information does not display a currently valid OMB control number.  See 44 U.S.C.  3512."
+    },
+    {
+     "k": "p",
+     "t": "The public reporting burden for this collection of information is estimated to average approximately seven minutes per respondent.  Interested parties are encouraged to send comments regarding the burden estimate or any other aspect of this collection of information, including suggestions for reducing this burden, to the U.S. Department of Labor, Employee Benefits Security Administration, Office of Policy and Research, Attention: PRA Clearance Officer, 200 Constitution Avenue, N.W., Room N-5718, Washington, DC 20210 or email ebsa.opr@dol.gov and reference the OMB Control Number 1210-0137."
+    }
+   ]
+  },
+  "whcra": {
+   "id": "whcra",
+   "items": [
+    {
+     "k": "title",
+     "t": "Women’s Health and Cancer Rights Act",
+     "pb": false
+    },
+    {
+     "k": "p",
+     "t": "This communication is to provide notice as required under the federal Women's Health and Cancer Rights Act, effective October 21, 1998. Please review this information carefully."
+    },
+    {
+     "k": "p",
+     "t": "As a Plan participant or beneficiary of the {{employer_name}} Health Plan, if you or a covered dependent elects breast reconstruction in connection to a mastectomy, coverage will also be provided for:"
+    },
+    {
+     "k": "li",
+     "t": "reconstruction of the breast on which the mastectomy was performed",
+     "lvl": 0
+    },
+    {
+     "k": "li",
+     "t": "surgery and reconstruction of the other breast to produce symmetrical appearance; and",
+     "lvl": 0
+    },
+    {
+     "k": "li",
+     "t": "prostheses and treatment of physical complications at all stages of the mastectomy, including lymphedemas.",
+     "lvl": 0
+    },
+    {
+     "k": "p",
+     "t": "This coverage will be provided after consultation with the attending physician and the patient and will be subject to the same annual deductibles and coinsurance provisions that apply for the mastectomy."
+    },
+    {
+     "k": "p",
+     "t": "This notice is provided to you for informational purposes, no action is required on your part."
+    },
+    {
+     "k": "p",
+     "t": "Please keep this information with your other group health plan documents. If you have any questions regarding this notice, please contact Member Services at the number found on your Medical ID Card."
+    }
+   ]
+  },
+  "cobra": {
+   "id": "cobra",
+   "items": [
+    {
+     "k": "title",
+     "t": "Continuation Coverage Under COBRA",
+     "pb": false
+    },
+    {
+     "k": "p",
+     "t": "This notice applies to everyone with healthcare coverage under the Plan. This notice has important information about your right to COBRA continuation coverage, which is a temporary extension of coverage under the Plan. This notice explains COBRA continuation coverage, when it may become available to you and your family, and what you need to do to protect your right to get it. When you become eligible for COBRA, you may also become eligible for other coverage options that may cost less than COBRA continuation coverage."
+    },
+    {
+     "k": "p",
+     "t": "The right to COBRA continuation coverage was created by a federal law, the Consolidated Omnibus Budget Reconciliation Act of 1985 (COBRA). COBRA continuation coverage can become available to you and other members of your family when group health coverage would otherwise end. For more information about your rights and obligations under the Plan and under federal law, you should review the Plan's Summary Plan Description or contact the Plan Administrator."
+    },
+    {
+     "k": "p",
+     "t": "You may have other options available to you when you lose group health coverage. For example, you may be eligible to buy an individual plan through the Health Insurance Marketplace. By enrolling in coverage through the Marketplace, you may qualify for lower costs on your monthly premiums and lower out-of-pocket costs. Additionally, you may qualify for a 30-day special enrollment period for another group health plan for which you are eligible (such as a spouse's plan), even if that plan generally doesn't accept late enrollees."
+    },
+    {
+     "k": "h",
+     "t": "What is COBRA continuation coverage?"
+    },
+    {
+     "k": "p",
+     "t": "COBRA continuation coverage is a continuation of Plan coverage when it would otherwise end because of a life event. This is also called a \"qualifying event.\" Specific qualifying events are listed later in this notice. After a qualifying event, COBRA continuation coverage must be offered to each person who is a \"qualified beneficiary.\" You, your spouse, and your dependent children could become qualified beneficiaries if coverage under the Plan is lost because of the qualifying event. Under the Plan, qualified beneficiaries who elect COBRA continuation coverage must pay for COBRA continuation coverage."
+    },
+    {
+     "k": "p",
+     "t": "If you're an employee, you'll become a qualified beneficiary if you lose your coverage under the Plan because of the following qualifying events:"
+    },
+    {
+     "k": "li",
+     "t": "Your hours of employment are reduced, or",
+     "lvl": 0
+    },
+    {
+     "k": "li",
+     "t": "Your employment ends for any reason other than your gross misconduct.",
+     "lvl": 0
+    },
+    {
+     "k": "p",
+     "t": "If you're the spouse of an employee, you'll become a qualified beneficiary if you lose your coverage under the Plan because of the following qualifying events:"
+    },
+    {
+     "k": "li",
+     "t": "Your spouse dies;",
+     "lvl": 0
+    },
+    {
+     "k": "li",
+     "t": "Your spouse's hours of employment are reduced;",
+     "lvl": 0
+    },
+    {
+     "k": "li",
+     "t": "Your spouse's employment ends for any reason other than his or her gross misconduct;",
+     "lvl": 0
+    },
+    {
+     "k": "li",
+     "t": "Your spouse becomes entitled to Medicare benefits (under Part A, Part B, or both); or",
+     "lvl": 0
+    },
+    {
+     "k": "li",
+     "t": "You become divorced or legally separated from your spouse.",
+     "lvl": 0
+    },
+    {
+     "k": "p",
+     "t": "Your dependent children will become qualified beneficiaries if they lose coverage under the Plan because of the following qualifying events:"
+    },
+    {
+     "k": "li",
+     "t": "The parent-employee dies;",
+     "lvl": 0
+    },
+    {
+     "k": "li",
+     "t": "The parent-employee's hours of employment are reduced;",
+     "lvl": 0
+    },
+    {
+     "k": "li",
+     "t": "The parent-employee's employment ends for any reason other than his or her gross misconduct;",
+     "lvl": 0
+    },
+    {
+     "k": "li",
+     "t": "The parent-employee becomes entitled to Medicare benefits (Part A, Part B, or both);",
+     "lvl": 0
+    },
+    {
+     "k": "li",
+     "t": "The parents become divorced or legally separated; or",
+     "lvl": 0
+    },
+    {
+     "k": "li",
+     "t": "The child stops being eligible for coverage under the Plan as a \"dependent child.\"",
+     "lvl": 0
+    },
+    {
+     "k": "bp",
+     "t": "For all other qualifying events (divorce or legal separation of the employee and spouse or a dependent child's losing eligibility for coverage as a dependent child), you must notify the Plan Administrator within 60 days after the qualifying event occurs. You must provide this notice to: {{plan_admin_name}} — {{plan_admin_title}} — {{plan_admin_phone}} — {{plan_admin_address}}"
+    },
+    {
+     "k": "h",
+     "t": "How is COBRA continuation coverage provided?"
+    },
+    {
+     "k": "p",
+     "t": "Once the Plan Administrator receives notice that a qualifying event has occurred, COBRA continuation coverage will be offered to each of the qualified beneficiaries. Each qualified beneficiary will have an independent right to elect COBRA continuation coverage. Covered employees may elect COBRA continuation coverage on behalf of their spouses, and parents may elect COBRA continuation coverage on behalf of their children."
+    },
+    {
+     "k": "p",
+     "t": "COBRA continuation coverage is a temporary continuation of coverage that generally lasts for 18 months due to employment termination or reduction of hours of work. Certain qualifying events, or a second qualifying event during the initial period of coverage, may permit a beneficiary to receive a maximum of 36 months of coverage."
+    },
+    {
+     "k": "p",
+     "t": "There are also ways in which this 18-month period of COBRA continuation coverage can be extended:"
+    },
+    {
+     "k": "h",
+     "t": "Disability extension of 18-month period of COBRA continuation coverage"
+    },
+    {
+     "k": "p",
+     "t": "If you or anyone in your family covered under the Plan is determined by Social Security to be disabled and you notify the Plan Administrator in a timely fashion, you and your entire family may be entitled to get up to an additional"
+    },
+    {
+     "k": "p",
+     "t": "11 months of COBRA continuation coverage, for a maximum of 29 months. The disability would have to have started at some time before the 60th day of COBRA continuation coverage and must last at least until the end of the 18-month period of COBRA continuation coverage."
+    },
+    {
+     "k": "h",
+     "t": "Second qualifying event extension of 18-month period of continuation coverage"
+    },
+    {
+     "k": "p",
+     "t": "If your family experiences another qualifying event during the 18 months of COBRA continuation coverage, the spouse and dependent children in your family can get up to 18 additional months of COBRA continuation coverage, for a maximum of 36 months, if the Plan is properly notified about the second qualifying event. This extension may be available to the spouse and any dependent children getting COBRA continuation coverage if the employee or former employee dies; becomes entitled to Medicare benefits (under Part A, Part B, or both); gets divorced or legally separated; or if the dependent child stops being eligible under the Plan as a dependent child. This extension is only available if the second qualifying event would have caused the spouse or dependent child to lose coverage under the Plan had the first qualifying event not occurred."
+    },
+    {
+     "k": "h",
+     "t": "Are there other coverage options besides COBRA Continuation Coverage?"
+    },
+    {
+     "k": "p",
+     "t": "Yes. Instead of enrolling in COBRA continuation coverage, there may be other coverage options for you and your family through the Health Insurance Marketplace, Medicaid, or other group health plan coverage options (such as a spouse's plan) through what is called a \"special enrollment period.\" Some of these options may cost less than COBRA continuation coverage. You can learn more about many of these options at www.healthcare.gov."
+    },
+    {
+     "k": "h",
+     "t": "If you have questions"
+    },
+    {
+     "k": "p",
+     "t": "Questions concerning you Plan or your COBRA continuation coverage rights should be addressed to the contact or contacts identified below. For more information about your rights under the Employee Retirement Income Security Act (ERISA), including COBRA, the Patient Protection and Affordable Care Act, and other laws affecting group health plans, contact the nearest Regional or District Office of the U.S. Department of Labor's Employee Benefits Security Administration (EBSA) in your area or visit www.dol.gov/ebsa. (Addresses and phone numbers of Regional and District EBSA Offices are available through EBSA's website.) For more information about the Marketplace, visit www.HealthCare.gov."
+    },
+    {
+     "k": "h",
+     "t": "Keep your Plan informed of address changes"
+    },
+    {
+     "k": "p",
+     "t": "To protect your family's rights, let the Plan Administrator know about any changes in the addresses of family members. You should also keep a copy for your records, of any notices you send to the Plan Administrator."
+    },
+    {
+     "k": "bp",
+     "t": "Plan contact information: {{plan_admin_name}} — {{plan_admin_title}} — {{plan_admin_phone}} — {{plan_admin_address}}"
+    }
+   ]
+  },
+  "hipaa_special": {
+   "id": "hipaa_special",
+   "items": [
+    {
+     "k": "title",
+     "t": "HIPAA Special Enrollment Rights",
+     "pb": false
+    },
+    {
+     "k": "p",
+     "t": "This notice is being provided to ensure that you understand your right to apply for group health insurance coverage. You should read this notice even if you plan to waive coverage at this time."
+    },
+    {
+     "k": "h",
+     "t": "Loss of Other Coverage"
+    },
+    {
+     "k": "p",
+     "t": "If you are declining coverage for yourself or your dependents (including your spouse) because of other health insurance or group health plan coverage, you may be able to enroll yourself and your dependents in this plan if you or your dependents lose eligibility for that other coverage (or if the employer stops contributing toward your or your dependents' other coverage). However, you must request enrollment within 30 days after your or your dependents' other coverage ends (or after the employer stops contributing toward the other coverage)."
+    },
+    {
+     "k": "p",
+     "t": "Example: You waived coverage because you were covered under a plan offered by your spouse's employer. Your spouse terminates their employment. If you notify your employer within 30 days of the date coverage ends, you and your eligible dependents may apply for coverage under our health plan."
+    },
+    {
+     "k": "h",
+     "t": "Marriage, Birth, or Adoption"
+    },
+    {
+     "k": "p",
+     "t": "If you have a new dependent as a result of a marriage, birth, adoption, or placement for adoption, you may be able to enroll yourself and your dependents. However, you must request enrollment within 30 days after the marriage, birth, or placement for adoption."
+    },
+    {
+     "k": "p",
+     "t": "Example; When you were hired by us, you were single and chose not to elect health insurance benefits. One year later, you marry. You and your eligible dependents are entitled to enroll in this group health plan. However, you must apply within 30 days from the date of your marriage."
+    },
+    {
+     "k": "h",
+     "t": "Medicaid or CHIP"
+    },
+    {
+     "k": "p",
+     "t": "If you or your dependents lose eligibility for coverage under Medicaid or the Children's Health Insurance Program (CHIP) or become eligible for a premium assistance subsidy under Medicaid or CHIP, you may be able to enroll yourself and your dependents. You must request enrollment within 60 days of the loss of Medicaid or CHIP coverage or the determination of eligibility for a premium assistance subsidy."
+    },
+    {
+     "k": "p",
+     "t": "Example: When you were hired by us, your children received health coverage under CHIP and you did not enroll them in our health plan. Because of changes in your income, your children are no longer eligible for CHIP coverage. You may enroll them in this group health plan if you apply within 60 days of the date of their loss of CHIP coverage."
+    }
+   ]
+  },
+  "hipaa_privacy": {
+   "id": "hipaa_privacy",
+   "items": [
+    {
+     "k": "title",
+     "t": "Notice of HIPAA Privacy Practices",
+     "pb": false
+    },
+    {
+     "k": "h",
+     "t": "Your Information. Your Rights. Our Responsibilities."
+    },
+    {
+     "k": "p",
+     "t": "This notice describes how medical information about you may be used and disclosed and how you can get access to this information. Please review it carefully."
+    },
+    {
+     "k": "h",
+     "t": "Your Rights"
+    },
+    {
+     "k": "p",
+     "t": "You have the right to:"
+    },
+    {
+     "k": "li",
+     "t": "Get a copy of your health and claims records",
+     "lvl": 0
+    },
+    {
+     "k": "li",
+     "t": "Correct your health and claims records",
+     "lvl": 0
+    },
+    {
+     "k": "li",
+     "t": "Request confidential communication",
+     "lvl": 0
+    },
+    {
+     "k": "li",
+     "t": "Ask us to limit the information we share",
+     "lvl": 0
+    },
+    {
+     "k": "li",
+     "t": "Get a list of those with whom we've shared your information",
+     "lvl": 0
+    },
+    {
+     "k": "li",
+     "t": "Get a copy of this privacy notice",
+     "lvl": 0
+    },
+    {
+     "k": "li",
+     "t": "Choose someone to act for you",
+     "lvl": 0
+    },
+    {
+     "k": "li",
+     "t": "File a complaint if you believe your privacy rights have been violated",
+     "lvl": 0
+    },
+    {
+     "k": "h",
+     "t": "Your Choices"
+    },
+    {
+     "k": "p",
+     "t": "You have some choices in the way that we use and share information as we:"
+    },
+    {
+     "k": "li",
+     "t": "Answer coverage questions from your family and friends",
+     "lvl": 0
+    },
+    {
+     "k": "li",
+     "t": "Provide disaster relief",
+     "lvl": 0
+    },
+    {
+     "k": "li",
+     "t": "Market our services and sell your information",
+     "lvl": 0
+    },
+    {
+     "k": "h",
+     "t": "Our Uses and Disclosures"
+    },
+    {
+     "k": "p",
+     "t": "We may use and share your information as we:"
+    },
+    {
+     "k": "li",
+     "t": "Help manage the health care treatment you receive",
+     "lvl": 0
+    },
+    {
+     "k": "li",
+     "t": "Run our organization",
+     "lvl": 0
+    },
+    {
+     "k": "li",
+     "t": "Pay for your health services",
+     "lvl": 0
+    },
+    {
+     "k": "li",
+     "t": "Administer your health plan",
+     "lvl": 0
+    },
+    {
+     "k": "li",
+     "t": "Help with public health and safety issues",
+     "lvl": 0
+    },
+    {
+     "k": "li",
+     "t": "Do research",
+     "lvl": 0
+    },
+    {
+     "k": "li",
+     "t": "Comply with the law",
+     "lvl": 0
+    },
+    {
+     "k": "li",
+     "t": "Respond to organ and tissue donation requests and work with a medical examiner or funeral director",
+     "lvl": 0
+    },
+    {
+     "k": "li",
+     "t": "Address workers' compensation, law enforcement, and other government requests",
+     "lvl": 0
+    },
+    {
+     "k": "li",
+     "t": "Respond to lawsuits and legal actions",
+     "lvl": 0
+    },
+    {
+     "k": "h",
+     "t": "Your Rights"
+    },
+    {
+     "k": "p",
+     "t": "When it comes to your health information, you have certain rights. This section explains your rights and some of our responsibilities to help you."
+    },
+    {
+     "k": "h",
+     "t": "Get a copy of health and claims records"
+    },
+    {
+     "k": "li",
+     "t": "You can ask to see or get a copy of your health and claims records and other health information we have about you. Ask us how to do this.",
+     "lvl": 0
+    },
+    {
+     "k": "li",
+     "t": "We will provide a copy or a summary of your health and claims records, usually within 30 days of your request. We may charge a reasonable, cost-based fee.",
+     "lvl": 0
+    },
+    {
+     "k": "h",
+     "t": "Ask us to correct health and claims records"
+    },
+    {
+     "k": "li",
+     "t": "You can ask us to correct your health and claims records if you think they are incorrect or incomplete. Ask us how to do this.",
+     "lvl": 0
+    },
+    {
+     "k": "li",
+     "t": "We may say \"no\" to your request, but we'll tell you why in writing within 60 days.",
+     "lvl": 0
+    },
+    {
+     "k": "h",
+     "t": "Your Rights Continued"
+    },
+    {
+     "k": "h",
+     "t": "Request confidential communications"
+    },
+    {
+     "k": "li",
+     "t": "You can ask us to contact you in a specific way (for example, home or office phone) or to send mail to a different address.",
+     "lvl": 0
+    },
+    {
+     "k": "li",
+     "t": "We will consider all reasonable requests and must say \"yes\" if you tell us you would be in danger if we do not.",
+     "lvl": 0
+    },
+    {
+     "k": "h",
+     "t": "Ask us to limit what we use or share"
+    },
+    {
+     "k": "li",
+     "t": "You can ask us not to use or share certain health information for treatment, payment, or our operations.",
+     "lvl": 0
+    },
+    {
+     "k": "li",
+     "t": "We are not required to agree to your request, and we may say \"no\" if it would affect your care.",
+     "lvl": 0
+    },
+    {
+     "k": "h",
+     "t": "Get a list of those with whom we've shared information"
+    },
+    {
+     "k": "li",
+     "t": "You can ask for a list (accounting) of the times we've shared your health information for six years prior to the date you ask, who we shared it with, and why.",
+     "lvl": 0
+    },
+    {
+     "k": "li",
+     "t": "We will include all the disclosures except for those about treatment, payment, and health care operations, and certain other disclosures (such as any you asked us to make). We'll provide one accounting a year for free but will charge a reasonable, cost-based fee if you ask for another one within 12 months.",
+     "lvl": 0
+    },
+    {
+     "k": "h",
+     "t": "Get a copy of this privacy notice"
+    },
+    {
+     "k": "li",
+     "t": "You can ask for a paper copy of this notice at any time, even if you have agreed to receive the notice electronically. We will provide you with a paper copy promptly.",
+     "lvl": 0
+    },
+    {
+     "k": "h",
+     "t": "Choose someone to act for you"
+    },
+    {
+     "k": "li",
+     "t": "If you have given someone medical power of attorney or if someone is your legal guardian, that person can exercise your rights and make choices about your health information.",
+     "lvl": 0
+    },
+    {
+     "k": "li",
+     "t": "We will make sure the person has this authority and can act for you before we take any action.",
+     "lvl": 0
+    },
+    {
+     "k": "h",
+     "t": "File a complaint if you feel your rights are violated"
+    },
+    {
+     "k": "li",
+     "t": "You can complain if you feel we have violated your rights by contacting us using the information at the end of this notice.",
+     "lvl": 0
+    },
+    {
+     "k": "li",
+     "t": "You can file a complaint with the U.S. Department of Health and Human Services Office for Civil Rights by sending a letter to 200 Independence Avenue, S.W., Washington, D.C. 20201, calling 1-877-696-6775, or visiting www.hhs.gov/ocr/privacy/hipaa/complaints/.",
+     "lvl": 0
+    },
+    {
+     "k": "li",
+     "t": "We will not retaliate against you for filing a complaint.",
+     "lvl": 0
+    },
+    {
+     "k": "h",
+     "t": "Your Choices"
+    },
+    {
+     "k": "p",
+     "t": "For certain health information, you can tell us your choices about what we share. If you have a clear preference for how we share your information in the situations described below, talk to us. Tell us what you want us to do, and we will follow your instructions. In these cases, you have both the right and choice to tell us to:"
+    },
+    {
+     "k": "h",
+     "t": "Get a copy of health and claims records"
+    },
+    {
+     "k": "li",
+     "t": "You can ask to see or get a copy of your health and claims records and other health information we have about you. Ask us how to do this.",
+     "lvl": 0
+    },
+    {
+     "k": "li",
+     "t": "We will provide a copy or a summary of your health and claims records, usually within 30 days of your request. We may charge a reasonable, cost-based fee.",
+     "lvl": 0
+    },
+    {
+     "k": "p",
+     "t": "If you are not able to tell us your preference, for example if you are unconscious, we may go ahead and share your information if we believe it is in your best interest. We may also share your information when needed to lessen a serious and imminent threat to health or safety."
+    },
+    {
+     "k": "h",
+     "t": "In these cases, we never share your information unless you give us written permission:"
+    },
+    {
+     "k": "li",
+     "t": "Marketing purposes",
+     "lvl": 0
+    },
+    {
+     "k": "li",
+     "t": "Sale of your information",
+     "lvl": 0
+    },
+    {
+     "k": "h",
+     "t": "Our Uses and Disclosures"
+    },
+    {
+     "k": "h",
+     "t": "How do we typically use or share your health information?"
+    },
+    {
+     "k": "p",
+     "t": "We typically use or share your health information in the following ways."
+    },
+    {
+     "k": "h",
+     "t": "Help manage the health care treatment you receive"
+    },
+    {
+     "k": "li",
+     "t": "We can use your health information and share it with professionals who are treating you.",
+     "lvl": 0
+    },
+    {
+     "k": "li",
+     "t": "Example: A doctor sends us information about your diagnosis and treatment plan so we can arrange additional services.",
+     "lvl": 0
+    },
+    {
+     "k": "h",
+     "t": "Run our organization"
+    },
+    {
+     "k": "p",
+     "t": "We can use and disclose your information to run our organization and contact you when necessary."
+    },
+    {
+     "k": "li",
+     "t": "We are not allowed to use genetic information to decide whether we will give you coverage and the price of that coverage. This does not apply to long term care plans.",
+     "lvl": 0
+    },
+    {
+     "k": "li",
+     "t": "Example: We use health information about you to develop better services for you.",
+     "lvl": 0
+    },
+    {
+     "k": "h",
+     "t": "Pay for your health services"
+    },
+    {
+     "k": "li",
+     "t": "We can use and disclose your health information as we pay for your health services.",
+     "lvl": 0
+    },
+    {
+     "k": "li",
+     "t": "Example: We share information about you with your dental plan to coordinate payment for your dental work.",
+     "lvl": 0
+    },
+    {
+     "k": "h",
+     "t": "Administer your plan"
+    },
+    {
+     "k": "li",
+     "t": "We may disclose your health information to your health plan sponsor for plan administration.",
+     "lvl": 0
+    },
+    {
+     "k": "li",
+     "t": "Example: Your company contracts with us to provide a health plan, and we provide your company with certain statistics to explain the premiums we charge.",
+     "lvl": 0
+    },
+    {
+     "k": "h",
+     "t": "How else can we use or share your health information?"
+    },
+    {
+     "k": "p",
+     "t": "We are allowed or required to share your information in other ways — usually in ways that contribute to the public good, such as public health and research. We have to meet many conditions in the law before we can share your information for these purposes. For more information see: www. hhs.gov/ocr/privacy/hipaa/understanding/consumers/index.html."
+    },
+    {
+     "k": "h",
+     "t": "Help with public health and safety issues"
+    },
+    {
+     "k": "p",
+     "t": "We can share health information about you for certain situations such as:"
+    },
+    {
+     "k": "li",
+     "t": "Preventing disease",
+     "lvl": 0
+    },
+    {
+     "k": "li",
+     "t": "Helping with product recalls",
+     "lvl": 0
+    },
+    {
+     "k": "li",
+     "t": "Reporting adverse reactions to medications",
+     "lvl": 0
+    },
+    {
+     "k": "li",
+     "t": "Reporting suspected abuse, neglect, or domestic violence",
+     "lvl": 0
+    },
+    {
+     "k": "li",
+     "t": "Preventing or reducing a serious threat to anyone's health or safety",
+     "lvl": 0
+    },
+    {
+     "k": "h",
+     "t": "Do research"
+    },
+    {
+     "k": "p",
+     "t": "We can use or share your information for health research."
+    },
+    {
+     "k": "h",
+     "t": "Comply with the law"
+    },
+    {
+     "k": "p",
+     "t": "We will share information about you if state or federal laws require it, including with the Department of Health and Human Services if it wants to see that we're complying with federal privacy law."
+    },
+    {
+     "k": "h",
+     "t": "Respond to organ and tissue donation requests and work with a medical examiner or funeral director"
+    },
+    {
+     "k": "li",
+     "t": "We can share health information about you with organ procurement organizations.",
+     "lvl": 0
+    },
+    {
+     "k": "li",
+     "t": "We can share health information with a coroner, medical examiner, or funeral director when an individual dies.",
+     "lvl": 0
+    },
+    {
+     "k": "h",
+     "t": "Our Uses and Disclosures Continued"
+    },
+    {
+     "k": "h",
+     "t": "Address workers' compensation, law enforcement, and other government requests"
+    },
+    {
+     "k": "p",
+     "t": "We can use or share health information about you:"
+    },
+    {
+     "k": "li",
+     "t": "For workers' compensation claims",
+     "lvl": 0
+    },
+    {
+     "k": "li",
+     "t": "For law enforcement purposes or with a law enforcement official",
+     "lvl": 0
+    },
+    {
+     "k": "li",
+     "t": "With health oversight agencies for activities authorized by law",
+     "lvl": 0
+    },
+    {
+     "k": "li",
+     "t": "For special government functions such as military, national security, and presidential protective services",
+     "lvl": 0
+    },
+    {
+     "k": "h",
+     "t": "Respond to lawsuits and legal actions"
+    },
+    {
+     "k": "p",
+     "t": "We can share health information about you in response to a court or administrative order, or in response to a subpoena."
+    },
+    {
+     "k": "h",
+     "t": "Our Responsibilities"
+    },
+    {
+     "k": "li",
+     "t": "We are required by law to maintain the privacy and security of your protected health information.",
+     "lvl": 0
+    },
+    {
+     "k": "li",
+     "t": "We will let you know promptly if a breach occurs that may have compromised the privacy or security of your information.",
+     "lvl": 0
+    },
+    {
+     "k": "li",
+     "t": "We must follow the duties and privacy practices described in this notice and give you a copy of it.",
+     "lvl": 0
+    },
+    {
+     "k": "li",
+     "t": "We will not use or share your information other than as described here unless you tell us we can in writing. If you tell us we can, you may change your mind at any time. Let us know in writing if you change your mind",
+     "lvl": 0
+    },
+    {
+     "k": "h",
+     "t": "For more information see: www.hhs.gov/ocr/privacy/hipaa/understanding/consumers/noticepp.html."
+    },
+    {
+     "k": "h",
+     "t": "Changes to the Terms of this Notice"
+    },
+    {
+     "k": "p",
+     "t": "We can change the terms of this notice, and the changes will apply to all information we have about you. The new notice will be available upon request and we will mail a copy to you."
+    },
+    {
+     "k": "p",
+     "t": "If you have any questions about this Notice or about our privacy practices, please contact:"
+    },
+    {
+     "k": "p",
+     "t": "{{plan_admin_name}} — {{plan_admin_title}} — {{plan_admin_phone}} {{plan_admin_address}}"
+    }
+   ]
+  },
+  "hipaa_availability": {
+   "id": "hipaa_availability",
+   "items": [
+    {
+     "k": "title",
+     "t": "Notice of Availability of HIPAA Privacy Practices",
+     "pb": false
+    },
+    {
+     "k": "p",
+     "t": "To: Participants in the {{employer_name}} Group Health Plan"
+    },
+    {
+     "k": "p",
+     "t": "From: {{plan_admin_name}} — {{plan_admin_title}}"
+    },
+    {
+     "k": "p",
+     "t": "Re: Availability of Notice of Privacy Practices"
+    },
+    {
+     "k": "p",
+     "t": "The Plan maintains a Notice of Privacy Practices that provides information to individuals whose protected health information (PHI) will be used or maintained by the Plan. {{plan_admin_name}} — {{plan_admin_title}} — {{plan_admin_phone}} – {{plan_admin_address}}"
+    }
+   ]
+  },
+  "newborns": {
+   "id": "newborns",
+   "items": [
+    {
+     "k": "title",
+     "t": "Newborns' and Mothers' Health Protection",
+     "pb": false
+    },
+    {
+     "k": "p",
+     "t": "Group health plans and health insurance issuers generally may not, under federal law, restrict benefits for any hospital length of stay in connection with childbirth for the mother or newborn child to less than 48 hours following a vaginal delivery, or less than 96 hours following a cesarean section. However. federal law generally does not prohibit the mother's or newborn's attending provider. after consulting with the mother. from discharging the mother or her newborn earlier than 48 hours (or 96 hours as applicable). In any case, plans and issuers may not, under federal law, require that a provider obtain authorization from the Plan or the insurance issuer for prescribing a length of stay not in excess of 48 hours (or 96 hours)."
+    }
+   ]
+  },
+  "medicare_partd": {
+   "id": "medicare_partd",
+   "items": [
+    {
+     "k": "bp",
+     "t": "If you (and/or your dependents) have Medicare or will become eligible for Medicare in the next 12 months, a Federal law gives you more choices about your prescription drug coverage. Please see below for more details and be sure to give this notice to your Medicare-eligible dependents covered under the {{employer_name}} group health plans."
+    },
+    {
+     "k": "title",
+     "t": "Important Notice from {{employer_name}} About Your Prescription Drug Coverage and Medicare",
+     "pb": false
+    },
+    {
+     "k": "p",
+     "t": "Please read this notice carefully and keep it where you can find it. This notice has information about your current prescription drug coverage with {{employer_name}} and about your options under Medicare's prescription drug coverage. This information can help you decide whether or not you want to join a Medicare drug plan. If you are considering joining, you should compare your current coverage, including which drugs are covered at what cost, with the coverage and costs of the plans offering Medicare prescription drug coverage in your area. Information about where you can get help to make decisions about your prescription drug coverage is at the end of this notice."
+    },
+    {
+     "k": "p",
+     "t": "There are two important things you need to know about your current coverage and Medicare's prescription drug coverage:"
+    },
+    {
+     "k": "li",
+     "t": "Medicare prescription drug coverage became available in 2006 to everyone with Medicare. You can get this coverage if you join a Medicare Prescription Drug Plan or join a Medicare Advantage Plan (like an HMO or PPO) that offers prescription drug coverage. All Medicare drug plans provide at least a standard level of coverage set by Medicare. Some plans may also offer more coverage for a higher monthly premium.",
+     "lvl": 0
+    },
+    {
+     "k": "li",
+     "t": "{{employer_name}} has determined that the prescription drug coverage offered by the {{medical_carrier}} medical plans is, on average for all plan participants, expected to pay out as much as standard Medicare prescription drug coverage pays and is therefore considered Creditable Coverage. Because your existing coverage is Creditable Coverage, you can keep this coverage and not pay a higher premium (a penalty) if you later decide to join a Medicare drug plan.",
+     "lvl": 0
+    },
+    {
+     "k": "h",
+     "t": "When Can You Join A Medicare Drug Plan?"
+    },
+    {
+     "k": "p",
+     "t": "You can join a Medicare drug plan when you first become eligible for Medicare and each year from October 15th to December 7th."
+    },
+    {
+     "k": "p",
+     "t": "However, if you lose your current creditable prescription drug coverage, through no fault of your own, you will also be eligible for a two (2) month Special Enrollment Period (SEP) to join a Medicare drug plan."
+    },
+    {
+     "k": "h",
+     "t": "What Happens To Your Current Coverage If You Decide to Join A Medicare Drug Plan?"
+    },
+    {
+     "k": "p",
+     "t": "If you decide to join a Medicare drug plan, your current {{employer_name}} coverage may or may not be affected. See the Contact listed below for an explanation of your plan benefits including the prescription drug coverage."
+    },
+    {
+     "k": "p",
+     "t": "If you do decide to join a Medicare drug plan and drop your current {{employer_name}} coverage, be aware that you and your dependents may or may not be able to get this coverage back."
+    },
+    {
+     "k": "h",
+     "t": "When Will You Pay A Higher Premium (Penalty) To Join A Medicare Drug Plan?"
+    },
+    {
+     "k": "p",
+     "t": "You should also know that if you drop or lose your current coverage with {{employer_name}} and don't join a Medicare drug plan within 63 continuous days after your current coverage ends, you may pay a higher premium (a penalty) to join a Medicare drug plan later."
+    },
+    {
+     "k": "p",
+     "t": "If you go 63 continuous days or longer without creditable prescription drug coverage, your monthly premium may go up by at least 1% of the Medicare base beneficiary premium per month for every month that you did not have that coverage. For example, if you go nineteen months without creditable coverage, your premium may consistently be at least 19% higher than the Medicare base beneficiary premium. You have to pay this higher premium (a penalty) as long as you have Medicare prescription drug coverage. In addition, you may have to wait until the following October to join."
+    },
+    {
+     "k": "h",
+     "t": "For More Information About This Notice Or Your Current Prescription Drug Coverage..."
+    },
+    {
+     "k": "p",
+     "t": "Contact the person listed below for further information. NOTE: You'll get this notice each year. You will also get it before the next period you can join a Medicare drug plan, and if this coverage through {{employer_name}} changes. You also may request a copy of this notice at any time."
+    },
+    {
+     "k": "h",
+     "t": "For More Information About Your Options Under Medicare Prescription Drug Coverage..."
+    },
+    {
+     "k": "p",
+     "t": "More detailed information about Medicare plans that offer prescription drug coverage is in the \"Medicare & You\" handbook. You'll get a copy of the handbook in the mail every year from Medicare. You may also be contacted directly by Medicare drug plans."
+    },
+    {
+     "k": "h",
+     "t": "For more information about Medicare prescription drug coverage:"
+    },
+    {
+     "k": "li",
+     "t": "Visit www.medicare.gov",
+     "lvl": 0
+    },
+    {
+     "k": "li",
+     "t": "Call your State Health Insurance Assistance Program (see the inside back cover of your copy of the \"Medicare & You\" handbook for their telephone number) for personalized help",
+     "lvl": 0
+    },
+    {
+     "k": "li",
+     "t": "Call 1-800-MEDICARE (1-800-633-4227). TTY users should call 1-877-486-2048.",
+     "lvl": 0
+    },
+    {
+     "k": "p",
+     "t": "If you have limited income and resources, extra help paying for Medicare prescription drug coverage is available. For information about this extra help, visit Social Security on the web at www.socialsecurity.aov or call them at 1-800-772-1213 (TTY 1-800-325-0778)."
+    },
+    {
+     "k": "bp",
+     "t": "Remember: Keep this Creditable Coverage notice. If you decide to join one of the Medicare drug plans, you may be required to provide a copy of this notice when you join to show whether or not you have maintained creditable coverage and, therefore, whether or not you are required to pay a higher premium (a penalty)."
+    },
+    {
+     "k": "contactbox"
+    }
+   ]
+  },
+  "marketplace": {
+   "id": "marketplace",
+   "items": [
+    {
+     "k": "title",
+     "t": "New Health Insurance Marketplace Coverage Options and Your Health Coverage",
+     "pb": false
+    },
+    {
+     "k": "h",
+     "t": "PART A: General Information"
+    },
+    {
+     "k": "p",
+     "t": "When key parts of the health care law take effect in 2014, there will be a new way to buy health insurance: the Health Insurance Marketplace. To assist you as you evaluate options for you and your family, this notice provides some basic information about the new Marketplace and employment-based health coverage offered by your employer."
+    },
+    {
+     "k": "h",
+     "t": "What is the Health Insurance Marketplace?"
+    },
+    {
+     "k": "p",
+     "t": "The Marketplace is designed to help you find health insurance that meets your needs and fits your budget. The Marketplace offers \"one-stop shopping\" to find and compare private health insurance options. You may also be eligible for a new kind of tax credit that lowers your monthly premium right away. Open enrollment for health insurance coverage through the Marketplace begins in October 2013 for coverage starting as early as January 1, 2014."
+    },
+    {
+     "k": "h",
+     "t": "Can I Save Money on my Health Insurance Premiums in the Marketplace?"
+    },
+    {
+     "k": "p",
+     "t": "You may qualify to save money and lower your monthly premium, but only if your employer does not offer coverage, or offers coverage that doesn't meet certain standards. The savings on your premium that you're eligible for depends on your household income."
+    },
+    {
+     "k": "h",
+     "t": "Does Employer Health Coverage Affect Eligibility for Premium Savings through the Marketplace?"
+    },
+    {
+     "k": "p",
+     "t": "Yes. If you have an offer of health coverage from your employer that meets certain standards, you will not be eligible for a tax credit through the Marketplace and may wish to enroll in your employer's health plan. However, you may be eligible for a tax credit that lowers your monthly premium, or a reduction in certain cost-sharing if your employer does not offer coverage to you at all or does not offer coverage that meets certain standards. If the cost of a plan from your employer that would cover you (and not any other members of your family) is more than 9.5% of your household income for the year, or if the coverage your employer provides does not meet the 'minimum value\" standard set by the Affordable Care Act, you may be eligible for a tax credit.'"
+    },
+    {
+     "k": "p",
+     "t": "Note: If you purchase a health plan through the Marketplace instead of accepting health coverage offered by your employer, then you may lose the employer contribution (if any) to the employer-offered coverage. Also, this employer contribution -as well as your employee contribution to employer-offered coverage- is often excluded from income for Federal and State income tax purposes. Your payments for coverage through the Marketplace are made on an after-tax basis."
+    },
+    {
+     "k": "h",
+     "t": "How Can I Get More Information?"
+    },
+    {
+     "k": "p",
+     "t": "For more information about your coverage offered by your employer, please check your summary plan description or contact: {{plan_admin_name}}"
+    },
+    {
+     "k": "p",
+     "t": "The Marketplace can help you evaluate your coverage options, including your eligibility for coverage through the Marketplace and its cost. Please visit http://HealthCare.gov for more information, including an online application for health insurance coverage and contact information for a Health Insurance Marketplace in your area."
+    },
+    {
+     "k": "p",
+     "t": "An employer—sponsored health plan meets the \"minimum value standard\" if the plan's share of the total allowed benefit costs covered by the plan is no less than 60 percent of such costs."
+    },
+    {
+     "k": "h",
+     "t": "PART B: Information About Health Coverage Offered by Your Employer"
+    },
+    {
+     "k": "p",
+     "t": "This section contains information about any health coverage offered by your employer. If you decide to complete an application for coverage in the Marketplace, you will be asked to provide this information. This information is numbered to correspond to the Marketplace application."
+    },
+    {
+     "k": "table",
+     "rows": [
+      [
+       [
+        "3. Employer name"
+       ],
+       [
+        "4. Employer Identification Number (EIN)"
+       ]
+      ],
+      [
+       [
+        "{{employer_name}}"
+       ],
+       [
+        "{{ein}}"
+       ]
+      ],
+      [
+       [
+        "5. Employer address"
+       ],
+       [
+        "6. Employer phone number"
+       ]
+      ],
+      [
+       [
+        "{{street}}"
+       ],
+       [
+        "{{plan_admin_phone}}"
+       ]
+      ],
+      [
+       [
+        "7. City"
+       ],
+       [
+        "8. State"
+       ],
+       [
+        "9. Zip code"
+       ]
+      ],
+      [
+       [
+        "{{city}}"
+       ],
+       [
+        "{{state_name}}"
+       ],
+       [
+        "{{zip}}"
+       ]
+      ],
+      [
+       [
+        "10. Who can we contact about employee health coverage at this job?"
+       ]
+      ],
+      [
+       [
+        "{{benefits_contact_name}}"
+       ]
+      ],
+      [
+       [
+        "11. Phone number (if different from above)"
+       ],
+       [
+        "12. Email address"
+       ]
+      ],
+      [
+       [],
+       [
+        "{{benefits_contact_email}}"
+       ]
+      ]
+     ],
+     "i": 243
+    },
+    {
+     "k": "p",
+     "t": "Here is some basic information about health coverage offered by this employer:"
+    },
+    {
+     "k": "li",
+     "t": "As your employer, we offer a health plan to:",
+     "lvl": 0
+    },
+    {
+     "k": "chk",
+     "t": "Some Employees. Eligible employees are: {{eligible_employees_text}}"
+    },
+    {
+     "k": "li",
+     "t": "With respect to dependents:",
+     "lvl": 0
+    },
+    {
+     "k": "chk",
+     "t": "We do offer coverage. Eligible dependents are: {{eligible_dependents_text}}"
+    },
+    {
+     "k": "chk",
+     "t": "If checked, this coverage meets the minimum value standard, and the cost of this coverage to you is intended to be affordable, based on employee wages."
+    },
+    {
+     "k": "bp",
+     "t": "Even if your employer intends your coverage to be affordable, you may still be eligible for a premium discount through the Marketplace. The Marketplace will use your household income, along with other factors, to determine whether you may be eligible for a premium discount. If, for example, your wages vary from week to week (perhaps you are an hourly employee or you work on a commission basis), if you are newly employed mid—year, or if you have other income losses, you may still qualify for a premium discount."
+    },
+    {
+     "k": "p",
+     "t": "If you decide to shop for coverage in the Marketplace, HealthCare.gov will guide you through the process. Here's the employer information you'll enter when you visit HealthCare.gov to find out if you can get a tax credit to lower your monthly premiums."
+    }
+   ]
+  }
+ }
+}

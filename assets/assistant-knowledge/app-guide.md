@@ -174,6 +174,22 @@ The coverage sections never show premiums.
 - It only narrows to a renewal window if you ask.
 - Example: "Build the renewal summary for Jane Smith".
 
+### Employee Benefits Guide (Benefits)
+**What it is:** an employer client's Employee Benefits Guide (usually 25–40 pages: cover, welcome, eligibility and enrollment, benefits at a glance, a section per benefit, employee costs, contacts, required notices, notes page) plus a 2-page employee overview, both in Word (PDF too), in Boxwood branding with the employer's logo. It runs on demand only.
+
+**How to use it:**
+1. Upload the files into their drop zones: carrier documents (quotes, plan summaries, SBCs, rate sheets; required), last year's guide (optional), the employer's contribution sheet (optional) and the employer's logo (PNG or JPEG, optional).
+2. Fill in what carrier documents don't show: employer name, plan year, open enrollment and effective dates, enrollment system and company ID, the employer's HR contact, pay basis (weekly, bi-weekly…), employee count, and notice details. Anything left blank becomes a question.
+3. Start the draft. After a few minutes it lists questions: missing facts, values to confirm, and a value-adds check (for example an EAP or wellness benefit bundled into a product, and whether to feature it).
+4. Answer every question, then build. If you don't know or don't want something in the guide, answer "leave it out". The finished documents have no highlights or notes. You can change answers and rebuild; the last documents stay available while it rebuilds.
+
+**Good to know:**
+- Carrier documents win over last year's guide on numbers. Conflicts are listed as discrepancies, and sections that changed from last year get a "What's changed" note.
+- The guide follows Boxwood's standard format. Its wording and layout change only through the questions.
+- The required notices are standard legal text and must be reviewed by compliance before the guide goes to employees. The CHIP notice must be refreshed from the current Department of Labor version.
+- COBRA is included only for groups with 20 or more employees.
+- The overview should be exactly 2 pages. If it runs over, the guide shows a warning.
+
 ### Attaching files to the Boxwood Assistant
 - Click the paperclip in the assistant (or drop files on it) to attach up to 3 files: PDF, Word (.docx), Excel (.xlsx or .xls), or a PNG/JPEG screenshot or photo, up to 150 pages in all.
 - Then ask questions about them, e.g. "What's the wind/hail deductible?" or "Does this policy exclude subcontractor work?". Answers say which file and page they came from.

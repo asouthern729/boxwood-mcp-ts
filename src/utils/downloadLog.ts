@@ -101,6 +101,7 @@ const TOOLS = [
   "policy-check",
   "coverage-comparison",
   "coverage-gap",
+  "benefits-guide",
   "pl-renewal-summary",
   "download-report"
 ]

@@ -1,0 +1,1998 @@
+{
+ "_readme": "Example config: DODD ELECTRIC, INC. 2026-2027. Copy this file, replace the content, and set \"enabled\": false on any section the employer does not offer. Strings may use {{employer.name}}-style tokens, **bold**, and ==flag for confirmation==.",
+ "employer": {
+  "name": "DODD ELECTRIC, INC.",
+  "short": "Dodd Electric",
+  "logo": "example-assets/dodd-logo.png"
+ },
+ "agency": {
+  "name": "Boxwood Insurance Group",
+  "website": "www.boxwoodins.com"
+ },
+ "plan_year": {
+  "label": "November 2026 – October 2027",
+  "year_label": "2026–2027"
+ },
+ "enrollment": {
+  "opens": "October 14",
+  "closes": "October 21",
+  "effective": "November 1, 2026",
+  "opens_short": "Oct 14",
+  "closes_short": "Oct 21",
+  "effective_short": "Nov 1, 2026",
+  "life_event_days": 30,
+  "system": {
+   "name": "Employee Navigator",
+   "url": "www.Employeenavigator.com",
+   "company_id": "DoddEle2024"
+  }
+ },
+ "overview": {
+  "who_and_how": [
+   "**Eligible:** full-time employees working 30+ hours a week, plus your spouse, children up to age 26, and disabled dependents. New hires start the 1st of the month after their hire date.",
+   "**Enroll:** log in to **Employee Navigator** (www.Employeenavigator.com), click **Time to Enroll**, and add or update your beneficiaries. New user? Company Identifier: **DoddEle2024**.",
+   "**Changes later:** only with a qualifying life event (marriage, birth/adoption, loss of other coverage, etc.). Tell HR within 30 days."
+  ]
+ },
+ "contributions": {
+  "frequency": "weekly",
+  "tier_label": "Coverage tier",
+  "table_title": "Weekly employee cost by coverage tier",
+  "overview_title": "Your weekly contribution",
+  "intro": [
+   "{{employer.name}} contributes a significant amount to the medical and prescription drug plans for employees and their dependents. Employees are responsible for the cost of coverage for all other lines of coverage, excluding Basic Life and AD&D.",
+   "Below is the **weekly cost** for {{plan_year.year_label}} coverage."
+  ],
+  "tiers": [
+   "Employee Only",
+   "Employee & Spouse",
+   "Employee & Child(ren)",
+   "Family"
+  ],
+  "columns": [
+   {
+    "group": "Medical",
+    "label": "HSA LCP",
+    "values": [
+     "$36.99",
+     "$77.69",
+     "$67.67",
+     "$112.14"
+    ]
+   },
+   {
+    "group": "Medical",
+    "label": "HSA OAP",
+    "values": [
+     "$54.42",
+     "$114.29",
+     "$99.56",
+     "$165.03"
+    ]
+   },
+   {
+    "group": "Medical",
+    "label": "PPO OAP",
+    "values": [
+     "$78.09",
+     "$164.00",
+     "$142.88",
+     "$236.88"
+    ]
+   },
+   {
+    "group": "Dental",
+    "label": "Dental",
+    "values": [
+     "$6.52",
+     "$13.55",
+     "$13.00",
+     "$23.01"
+    ]
+   },
+   {
+    "group": "Vision",
+    "label": "Vision",
+    "values": [
+     "$1.41",
+     "$2.82",
+     "$2.96",
+     "$4.66"
+    ]
+   }
+  ],
+  "chart": {
+   "group": "Medical",
+   "title": "Medical plans: weekly cost comparison"
+  },
+  "blocks": [
+   {
+    "type": "sub",
+    "text": "Voluntary benefits: weekly cost"
+   },
+   {
+    "type": "table",
+    "header": [
+     "Coverage tier",
+     "Voluntary Accident",
+     "Hospital Indemnity"
+    ],
+    "rows": [
+     [
+      "Employee Only",
+      "$2.71",
+      "$3.23"
+     ],
+     [
+      "Employee & Spouse",
+      "$4.28",
+      "$7.97"
+     ],
+     [
+      "Employee & Child(ren)",
+      "$4.61",
+      "$6.03"
+     ],
+     [
+      "Family",
+      "$6.18",
+      "$10.76"
+     ]
+    ],
+    "widths": [
+     4440,
+     3000,
+     3000
+    ],
+    "aligns": [
+     "l",
+     "c",
+     "c"
+    ]
+   }
+  ],
+  "note": "Critical Illness, Short-Term Disability, Long-Term Disability, and Voluntary Life rates are age-based and appear in their own sections.",
+  "overview_note": "Dodd Electric contributes a significant amount toward medical and prescription drug coverage. You pay the full cost of all other benefits except Basic Life & AD&D, which is employer-paid."
+ },
+ "contacts": {
+  "rows": [
+   {
+    "org": "Cigna",
+    "contact": "Member Services (medical)",
+    "phone": "(800) 997-1654",
+    "web": "Cigna.com"
+   },
+   {
+    "org": "Guardian",
+    "contact": "Customer Service (dental, vision, life, disability, accident, critical illness)",
+    "phone": "(888) 482-7342",
+    "web": "www.guardianlife.com"
+   },
+   {
+    "org": "Pinnacle Health & Benefits",
+    "contact": "Client Service Center (HSA); Mon–Fri, 7 a.m.–7 p.m. CT",
+    "phone": "888-282-2605",
+    "web": "info@health.pnfp.com"
+   },
+   {
+    "org": "Uprise Health (EAP)",
+    "contact": "Employee Assistance Program; 24-hour crisis help; access code: worklife",
+    "phone": "1-800-386-7055",
+    "web": "worklife.uprisehealth.com"
+   },
+   {
+    "org": "Employee Navigator",
+    "contact": "Online enrollment",
+    "phone": "—",
+    "web": "www.Employeenavigator.com"
+   },
+   {
+    "org": "Boxwood Insurance Group",
+    "contact": [
+     "Tim Potter",
+     "Tylar Adams"
+    ],
+    "phone": [
+     "(615) 234-1358",
+     "(615) 647-8816"
+    ],
+    "web": [
+     "tim@boxwoodins.com",
+     "tadams@boxwoodins.com"
+    ]
+   },
+   {
+    "org": "Principle HR Solutions",
+    "contact": "Shelli Meador",
+    "phone": "(615) 601-3468",
+    "web": "shelli.meador@principlehrsolutions.com"
+   },
+   {
+    "org": "DODD ELECTRIC, INC.",
+    "contact": [
+     "Camille Dodd, Administrative Manager",
+     "Brandi Anderson (health coverage questions)"
+    ],
+    "phone": [
+     "(615) 269-9994",
+     "(615) 269-9994"
+    ],
+    "web": [
+     "2508 White Avenue, Nashville, TN 37204",
+     "Brandi.anderson@doddelectric.com"
+    ]
+   }
+  ],
+  "quick": [
+   {
+    "eyebrow": "HR / ENROLLMENT HELP",
+    "lines": [
+     "**Principle HR Solutions**",
+     "Shelli Meador",
+     "(615) 601-3468"
+    ]
+   },
+   {
+    "eyebrow": "MEDICAL (CIGNA)",
+    "lines": [
+     "**Member Services**",
+     "(800) 997-1654",
+     "Cigna.com"
+    ]
+   },
+   {
+    "eyebrow": "DENTAL, VISION & MORE",
+    "lines": [
+     "**Guardian**",
+     "(888) 482-7342",
+     "www.guardianlife.com"
+    ]
+   },
+   {
+    "eyebrow": "BENEFITS ADVISORS",
+    "lines": [
+     "**Boxwood Insurance Group**",
+     "Tim Potter (615) 234-1358",
+     "Tylar Adams (615) 647-8816"
+    ]
+   }
+  ]
+ },
+ "notices": {
+  "include": [
+   "chip",
+   "whcra",
+   "cobra",
+   "hipaa_special",
+   "hipaa_privacy",
+   "hipaa_availability",
+   "newborns",
+   "medicare_partd",
+   "marketplace"
+  ],
+  "medicare_creditable": true,
+  "tokens": {
+   "employer_name": "{{employer.name}}",
+   "plan_admin_name": "Camille Dodd",
+   "plan_admin_title": "Administrative Manager",
+   "plan_admin_phone": "(615)269-9994",
+   "plan_admin_address": "2508 White Avenue, Nashville, TN 37204",
+   "benefits_contact_name": "Brandi Anderson",
+   "benefits_contact_email": "Brandi.anderson@doddelectric.com",
+   "ein": "20-1571803",
+   "notice_date": "11/1/2026",
+   "medical_carrier": "Cigna",
+   "street": "2508 White Avenue",
+   "city": "Nashville",
+   "state_name": "Tennessee",
+   "zip": "37204",
+   "eligible_employees_text": "Full-Time employees working 30 hours or more per week.",
+   "eligible_dependents_text": "Spouses, biological and step children."
+  }
+ },
+ "sections": [
+  {
+   "id": "eligibility",
+   "data": {
+    "tiles": [
+     {
+      "big": "30+",
+      "label": "hours per week",
+      "sub": "Full-time employees at {{employer.name}} are eligible",
+      "fill": "C8DED1"
+     },
+     {
+      "big": "1st",
+      "label": "of the month following hire",
+      "sub": "When your coverage becomes effective",
+      "fill": "C8DED1"
+     },
+     {
+      "big": "Age 26",
+      "label": "dependent children",
+      "sub": "Children are eligible up to age 26",
+      "fill": "C8DED1"
+     }
+    ],
+    "who": {
+     "text": "Full-time employees who work 30+ hours a week at {{employer.name}} are eligible for the benefits outlined in this guide. In addition, the following family members are eligible for medical, dental, vision, accident, critical illness, and voluntary life coverage:",
+     "inline": "Spouse  •  Children up to age 26  •  Disabled dependents"
+    },
+    "waiting": "Medical, dental, vision, life, disability, critical illness, and accident coverage become effective the 1st of the month following your date of employment.",
+    "enroll": {
+     "intro": "You will confirm your benefit elections on **Employee Navigator**. If you have already registered, use your current login credentials.",
+     "steps": [
+      {
+       "t": "Go to Employee Navigator",
+       "d": "www.Employeenavigator.com"
+      },
+      {
+       "t": "New user? Create your account",
+       "d": "Use your first and last name, the Company Identifier **DoddEle2024**, the last 4 digits of your SSN, and your birth date."
+      },
+      {
+       "t": "Click “Time to Enroll”",
+       "d": "This opens your benefit elections once you are logged in."
+      },
+      {
+       "t": "Review and update your personal information",
+       "d": "Be sure your details are current before you make your selections."
+      },
+      {
+       "t": "Make your elections and add beneficiaries",
+       "d": "Open enrollment runs **October 14 – 21**. Please add or update beneficiary information for Basic Life and Voluntary Life."
+      }
+     ]
+    },
+    "changes": {
+     "intro": "Unless you experience a life-changing qualifying event, you cannot make changes to your benefits until the next open enrollment period. Qualifying events include things like:",
+     "events": [
+      "Marriage, divorce, or legal separation",
+      "Birth or adoption of a child",
+      "Change in child’s dependent status",
+      "Death of a spouse, child, or other qualified dependent",
+      "Change in residence",
+      "Change in employment status or a change in coverage under another employer-sponsored plan",
+      "Eligibility for Medicare"
+     ],
+     "callout": {
+      "title": "You must notify Human Resources within 30 days of a qualifying event.",
+      "text": "Depending on the type of event, you may need to provide proof of the event, such as a marriage license. If you do not contact HR within 30 days of the event, you will have to wait until the next annual enrollment period to make changes."
+     }
+    }
+   }
+  },
+  {
+   "id": "glance",
+   "note": "{{employer.name}} contributes a significant amount to the medical and prescription drug plans for employees and their dependents. Employees are responsible for the cost of coverage for all other lines of coverage, excluding Basic Life and AD&D."
+  },
+  {
+   "id": "medical",
+   "carrier": "Cigna",
+   "glance": {
+    "name": "Medical",
+    "highlights": "Cigna — three plan choices: HSA LCP, HSA OAP, and PPO OAP, each with in- and out-of-network benefits",
+    "who_pays": "Shared — employer contributes"
+   },
+   "intro": [
+    "We are pleased that **Cigna Health** will continue to be our medical provider. We offer three medical plan choices: two HSA plans and one PPO plan. The medical plans offer in-network and out-of-network benefits, copays, and coinsurance. However, you will always maximize your benefits if you seek services from in-network providers. Network providers can be found at **cigna.com**."
+   ],
+   "cards_title": "Your three plan options",
+   "plans": [
+    {
+     "name": "HSA LCP",
+     "color": "dk",
+     "network": "Cigna LCP Network — includes most providers but excludes the HCA TriStar network",
+     "network_short": "Most Cigna providers; **excludes HCA TriStar**"
+    },
+    {
+     "name": "HSA OAP",
+     "color": "green",
+     "network": "Cigna’s broadest network",
+     "network_short": "Cigna’s broadest network"
+    },
+    {
+     "name": "PPO OAP",
+     "color": "mu",
+     "network": "Cigna Open Access PPO — a copay plan",
+     "network_short": "Cigna Open Access PPO"
+    }
+   ],
+   "cards": [
+    {
+     "label": "Deductible (individual / family)",
+     "values": [
+      "$4,500 / $9,000",
+      "$4,500 / $9,000",
+      "$5,000 / $10,000"
+     ],
+     "overview": true
+    },
+    {
+     "label": "Out-of-pocket max (individual / family)",
+     "values": [
+      "$6,500 / $13,000",
+      "$6,500 / $13,000",
+      "$7,350 / $14,700"
+     ],
+     "overview": true
+    },
+    {
+     "label": "Coinsurance",
+     "values": [
+      "30%",
+      "30%",
+      "30%"
+     ]
+    },
+    {
+     "label": "Primary care visit",
+     "values": [
+      "30% after deductible",
+      "30% after deductible",
+      "$25 copay"
+     ],
+     "overview": true
+    },
+    {
+     "label": "Preventive care",
+     "values": [
+      "100%",
+      "100%",
+      "100%"
+     ],
+     "overview": true,
+     "guide": false
+    },
+    {
+     "label": "HSA eligible",
+     "values": [
+      "Yes",
+      "Yes",
+      "No — copay plan"
+     ],
+     "overview": true
+    }
+   ],
+   "callouts": [
+    {
+     "title": "Heads up: HSA LCP excludes the HCA TriStar network",
+     "text": "Options 1 and 2 are eligible for the Health Savings Account. Option 3 is a copay plan and is not eligible for the Health Savings Account. Please note that Option 1, HSA LCP, excludes the HCA TriStar network."
+    }
+   ],
+   "basics": [
+    {
+     "title": "In-network & out-of-network",
+     "text": "Each plan features in- and out-of-network coverage, individual and family deductibles, coinsurance, and out-of-pocket maximums. While you can seek services from either, you will always pay less and maximize your benefits with in-network providers. Cigna has contracted rates with in-network providers and pays a higher percentage toward your covered expenses."
+    },
+    {
+     "title": "Deductible",
+     "text": "The annual deductible may apply before the plan begins to cover some of your healthcare expenses. Most expenses subject to copays do not require the deductible to be satisfied first. Copays do not go toward the deductible but do apply to the out-of-pocket maximum. Once the deductible is met, the plan pays a percentage of covered expenses (coinsurance), up to the out-of-pocket maximum."
+    },
+    {
+     "title": "Out-of-pocket maximum",
+     "text": "This is the maximum amount you will pay for healthcare expenses in a calendar year. Once you have reached it, the plan will cover the remaining eligible medical expenses at 100% for the rest of the year."
+    },
+    {
+     "title": "In-network office visits",
+     "text": "Under the PPO plan, in-network primary care visits are covered after a $25 copay and specialist visits after a $75 copay. Under the HSA plans, in-network visits to primary care physicians or specialists are covered at 70% after your deductible."
+    }
+   ],
+   "comparison": {
+    "title": "Medical plan comparison — in-network coverage",
+    "intro": "The following chart compares the benefits of the three plans that become effective **November 1, 2026**. The two HSA plans carry a lower weekly cost and deductible and pair with a Health Savings Account; the PPO plan covers office visits and prescriptions with copays.",
+    "header": [
+     "Plan",
+     [
+      "HSA LCP",
+      "(Excludes HCA Network)"
+     ],
+     "HSA OAP",
+     "PPO OAP"
+    ],
+    "rows": [
+     [
+      "Deductible (Individual/Family)",
+      "$4,500/$9,000",
+      "$4,500/$9,000",
+      "$5,000/$10,000"
+     ],
+     [
+      "Coinsurance",
+      "30%",
+      "30%",
+      "30%"
+     ],
+     [
+      "Out-of-Pocket Maximum (Individual/Family)",
+      "$6,500/$13,000",
+      "$6,500/$13,000",
+      "$7,350/$14,700"
+     ],
+     [
+      "Preventive Care",
+      "100%",
+      "100%",
+      "100%"
+     ],
+     [
+      "Office Visit (PCP/Specialist)",
+      "30%*",
+      "30%*",
+      "$25"
+     ],
+     [
+      "X-Ray & Lab",
+      "30%*",
+      "30%*",
+      "$75"
+     ],
+     [
+      "Urgent Care",
+      "30%",
+      "30%*",
+      "$50"
+     ],
+     [
+      "Emergency Room",
+      "30%*",
+      "30%*",
+      "$500 copay/30%*"
+     ],
+     [
+      "Inpatient Hospital Service",
+      "30%*",
+      "30%*",
+      "30%*"
+     ],
+     [
+      "Outpatient Hospital Service",
+      "30%*",
+      "30%*",
+      "30%*"
+     ],
+     {
+      "group": "Retail Prescription Drugs"
+     },
+     [
+      "Generic",
+      "30%*",
+      "30%*",
+      "$10"
+     ],
+     [
+      "Preferred Brand",
+      "30%*",
+      "30%*",
+      "$75"
+     ],
+     [
+      "Non-Preferred Brand",
+      "30%*",
+      "30%*",
+      "$150"
+     ],
+     [
+      "Specialty",
+      "30%*",
+      "30%*",
+      "$300"
+     ],
+     {
+      "group": "Home Delivery Prescription Drugs"
+     },
+     [
+      "Generic",
+      "30%*",
+      "30%*",
+      "$30"
+     ],
+     [
+      "Preferred Brand",
+      "30%*",
+      "30%*",
+      "$225"
+     ],
+     [
+      "Non-Preferred Brand",
+      "30%*",
+      "30%*",
+      "$450"
+     ],
+     [
+      "Specialty",
+      "30%*",
+      "30%",
+      "$900"
+     ]
+    ],
+    "footnote": "*Coinsurance shown from the member’s perspective."
+   }
+  },
+  {
+   "id": "hsa",
+   "glance": {
+    "name": "Health Savings Account",
+    "highlights": "Available with the two HSA medical plans; tax-free deposits, growth, and withdrawals for eligible expenses",
+    "who_pays": "Your contributions"
+   },
+   "overview_bullets": [
+    "Tax-free deposits, growth, and withdrawals for eligible health expenses; the balance rolls over and is yours to keep if you leave.",
+    "**2027 maximum contribution:** $4,500 individual / $9,000 family, plus $1,000 catch-up if you are 55+. (2026: $4,400 / $8,750.) You can change your contribution any time.",
+    "**Activate your Pinnacle account:** pnfp.com/hblogin or the Pinnacle Health & Benefits app. Help: 888-282-2605, Mon–Fri 7 a.m.–7 p.m. CT."
+   ],
+   "blocks": [
+    {
+     "type": "p",
+     "text": "A health savings account (HSA) is a health care account and savings account in one. The main purpose of this account is to offset the cost of a qualifying high-deductible health plan (HDHP) and provide savings for your out-of-pocket eligible health care expenses — those you and your tax dependents may have now, in the future, and during your retirement. After you set up your account, it is yours to keep, even if you change jobs or retire."
+    },
+    {
+     "type": "p",
+     "text": "Once your HSA is established, money is contributed to your account by you, or friends and family, and you can then use your HSA dollars tax-free to pay for eligible health care expenses. You save money on expenses you’re already paying for, like doctors’ office visits, prescription drugs, and much more. Best of all, you decide how and when to use your HSA dollars."
+    },
+    {
+     "type": "sub",
+     "text": "Why is it a good idea to have an HSA?"
+    },
+    {
+     "type": "p",
+     "text": "HSAs benefit everyone who has a qualified health plan, including single individuals, families, and soon-to-be retirees. You save money on taxes in three ways:",
+     "keepNext": true
+    },
+    {
+     "type": "tiles",
+     "cols": 3,
+     "bigSize": 30,
+     "ssize": 17,
+     "padV": 150,
+     "items": [
+      {
+       "eyebrow": "TAX-FREE",
+       "big": "Deposits",
+       "sub": "The money you contribute to your HSA isn’t taxed (up to the IRS annual limit).",
+       "fill": "C8DED1"
+      },
+      {
+       "eyebrow": "TAX-FREE",
+       "big": "Earnings",
+       "sub": "Your interest and any investment earnings grow tax-free.",
+       "fill": "C8DED1"
+      },
+      {
+       "eyebrow": "TAX-FREE",
+       "big": "Withdrawals",
+       "sub": "The money used toward eligible health care expenses isn’t taxed — now or in the future.",
+       "fill": "C8DED1"
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Setting aside pre-tax dollars into your HSA means you pay fewer taxes and increase your take-home pay by your tax savings. The amount you save depends on your tax bracket. **For example, if you are in the 30% tax bracket, you can save $30 on every $100 spent on eligible health care expenses when paid with your HSA funds.**"
+    },
+    {
+     "type": "p",
+     "text": "HSA funds roll over from year to year and accumulate in your account. There is no “use-it-or-lose-it” rule with HSAs, and you decide how and when to use your HSA funds, which can be used for eligible expenses you have now, in the future, or during retirement. And when you have a qualifying balance in your HSA, investment opportunities are available."
+    },
+    {
+     "type": "sub",
+     "text": "Who can open an HSA?"
+    },
+    {
+     "type": "p",
+     "text": "You can contribute to an HSA if you:",
+     "keepNext": true
+    },
+    {
+     "type": "bullets",
+     "items": [
+      "Are covered under an HSA-qualified high deductible health plan (HDHP)",
+      "Are not enrolled in Medicare, TRICARE, or TRICARE for Life",
+      "Cannot be claimed as a dependent on someone else’s tax return",
+      "Have not received Veterans Affairs (VA) benefits within the past 3 months, unless it was for a service-related disability",
+      "You (or your spouse) do not contribute to a Healthcare FSA"
+     ]
+    },
+    {
+     "type": "sub",
+     "text": "HSA contribution limits"
+    },
+    {
+     "type": "table",
+     "header": [
+      "Calendar year",
+      "Individual coverage",
+      "Family coverage",
+      "Catch-up (age 55+)"
+     ],
+     "rows": [
+      [
+       "2026",
+       "$4,400",
+       "$8,750",
+       "+ $1,000"
+      ],
+      [
+       "2027",
+       "$4,500",
+       "$9,000",
+       "+ $1,000"
+      ]
+     ],
+     "widths": [
+      3200,
+      2400,
+      2400,
+      2440
+     ],
+     "aligns": [
+      "l",
+      "c",
+      "c",
+      "c"
+     ]
+    },
+    {
+     "type": "small",
+     "text": "Source: IRS Rev. Proc. 2026-24 (2027 limits). Limits apply to the total of all contributions to your HSA from every source. You may change your contribution amount at any time throughout the year as long as you don’t exceed the annual maximum."
+    },
+    {
+     "type": "sub",
+     "text": "Activate your Pinnacle HSA account",
+     "before": 300
+    },
+    {
+     "type": "p",
+     "text": "Follow these steps the first time you log in to Pinnacle Health & Benefits, online or on your phone."
+    },
+    {
+     "type": "steps",
+     "items": [
+      {
+       "t": "Open the login page or app",
+       "d": [
+        "**Online:** go to **pnfp.com/hblogin**, or visit www.pnfp.com, select Sign In to Other Systems under Online Banking, and choose Health & Benefits.",
+        "**Mobile:** download the app from the App Store for iPhone or Android (search “Pinnacle Health & Benefits”)."
+       ]
+      },
+      {
+       "t": "Start a new account",
+       "d": [
+        "**Online:** click “Create your new username and password” under New User.",
+        "**Mobile:** open the app and tap “New User? Set up your account.”"
+       ]
+      },
+      {
+       "t": "Enter the requested information and hit NEXT",
+       "d": [
+        "**Try your legal name** — for example, use Robert, not Bob.",
+        "John Smith Jr would be entered as First name: John, Last name: Smith Jr (no period after Jr).",
+        "**Make sure your zip code is correct.** Have you moved? Try your previous zip code."
+       ]
+      },
+      {
+       "t": "Select a username and password",
+       "d": "This username and password will be the same whether you log in online or via the mobile app."
+      },
+      {
+       "t": "Set up your security questions",
+       "d": "If you have an HSA, you will be prompted to accept Terms & Conditions. This will only need to be done once. The next time you will log in as an Existing User."
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "title": "Client Service Center for Health & Benefits",
+     "text": [
+      "**Email:** info@health.pnfp.com",
+      "**Phone:** 888-282-2605  •  Monday–Friday, 7 a.m.–7 p.m. CT"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dental",
+   "glance": {
+    "name": "Dental",
+    "highlights": "Guardian — 100% preventive care; $1,000 annual maximum; Oral Health Program rolls over part of your unused maximum",
+    "who_pays": "Employee"
+   },
+   "overview": {
+    "name": "Dental (Guardian)",
+    "what": "Preventive 100%. Basic services 90% PPO / 80% non-PPO. Major services 60% / 50%. $50 / $150 deductible on basic and major. **$1,000 annual maximum.**",
+    "cost": "Weekly rates in the table on page 1"
+   },
+   "intro": [
+    "In addition to protecting your smile, the Guardian dental insurance helps pay for dental care and includes regular checkups, cleanings, and X-rays. Regular dental exams can help you and your dentist detect problems in the early stages, when treatment is more basic and costs are much lower. Keeping your teeth and gums clean and healthy will help prevent most tooth decay and periodontal disease (gum disease) and is an important part of maintaining your medical health.",
+    "Our dental coverage offers a broad network of providers and includes a **Dental Oral Health Program** that rolls over part of your unused annual maximum. As with our medical plans, you will maximize your dental benefits if you use in-network providers."
+   ],
+   "tiles": {
+    "items": [
+     {
+      "big": "100%",
+      "label": "Preventive & diagnostic",
+      "sub": "Exams, cleanings, X-rays, sealants, fluoride",
+      "fill": "C8DED1"
+     },
+     {
+      "big": "$1,000",
+      "label": "Annual maximum",
+      "sub": "PPO and Non-PPO",
+      "fill": "C8DED1"
+     },
+     {
+      "big": "$50 / $150",
+      "label": "Deductible",
+      "sub": "Individual / family; applies to Class II and III",
+      "fill": "C8DED1"
+     }
+    ],
+    "bigSize": 34
+   },
+   "blocks": [
+    {
+     "type": "sub",
+     "text": "Dental plan benefits"
+    },
+    {
+     "type": "table",
+     "header": [
+      "Type of service",
+      "Covered services",
+      "PPO",
+      "Non-PPO"
+     ],
+     "rows": [
+      [
+       "Deductible",
+       "Applies to Class II and III",
+       "$50 Individual / $150 Family",
+       "$50 Individual / $150 Family"
+      ],
+      [
+       "Class I – Preventive & Diagnostic",
+       "Exams, cleanings, X-rays, sealants, fluoride application",
+       {
+        "t": "100%",
+        "b": true,
+        "color": "2D6B47"
+       },
+       {
+        "t": "100%",
+        "b": true,
+        "color": "2D6B47"
+       }
+      ],
+      [
+       "Class II – Basic Services",
+       "Fillings, extractions, perio surgery, root canal, repairs to dentures, crowns, bridges, and inlays",
+       {
+        "t": "90%",
+        "b": true,
+        "color": "2D6B47"
+       },
+       {
+        "t": "80%",
+        "b": true,
+        "color": "2D6B47"
+       }
+      ],
+      [
+       "Class III – Major Services",
+       "Dentures and bridges, implants, inlays, onlays",
+       {
+        "t": "60%",
+        "b": true,
+        "color": "2D6B47"
+       },
+       {
+        "t": "50%",
+        "b": true,
+        "color": "2D6B47"
+       }
+      ],
+      [
+       "Annual Maximum",
+       "Per covered person",
+       "$1,000",
+       "$1,000"
+      ]
+     ],
+     "widths": [
+      2500,
+      3970,
+      1985,
+      1985
+     ],
+     "aligns": [
+      "l",
+      "l",
+      "c",
+      "c"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "vision",
+   "glance": {
+    "name": "Vision",
+    "highlights": "Guardian — VSP network; $10 exam copay; $150 frame and contact lens allowance in network",
+    "who_pays": "Employee"
+   },
+   "overview": {
+    "name": "Vision (Guardian / VSP)",
+    "what": "**$10 exam copay.** $150 frame allowance. $150 elective contact lens allowance. Exams, lenses, contacts, and frames once every 12 months.",
+    "cost": "Weekly rates in the table on page 1"
+   },
+   "intro": [
+    "Driving to work, reading a news article, and watching TV are all activities you likely perform every day. Your ability to do these activities, though, depends on your vision and eye health. Vision insurance can help you maintain your vision as well as detect various health problems.",
+    "Our Guardian vision plan is the **VSP Network**, offering access to eye care professionals in private practices and retail locations."
+   ],
+   "tiles": {
+    "items": [
+     {
+      "big": "$10",
+      "label": "Exam copay",
+      "sub": "In network",
+      "fill": "C8DED1"
+     },
+     {
+      "big": "$150",
+      "label": "Frame allowance",
+      "sub": "In network",
+      "fill": "C8DED1"
+     },
+     {
+      "big": "$150",
+      "label": "Contact lens allowance",
+      "sub": "Elective, in network",
+      "fill": "C8DED1"
+     },
+     {
+      "big": "12 mo.",
+      "label": "Benefit frequency",
+      "sub": "Exams, lenses, contacts, frames",
+      "fill": "C8DED1"
+     }
+    ],
+    "bigSize": 34
+   },
+   "blocks": [
+    {
+     "type": "sub",
+     "text": "Vision plan benefits"
+    },
+    {
+     "type": "table",
+     "header": [
+      "Benefits",
+      "In-network",
+      "Out-of-network"
+     ],
+     "rows": [
+      [
+       "Exam Copay",
+       "$10 copay",
+       "$59 allowance"
+      ],
+      [
+       "Materials Copay",
+       "$25 copay",
+       "Varies"
+      ],
+      [
+       "Frames",
+       "$150 allowance",
+       "$70 allowance"
+      ],
+      {
+       "group": "Lenses"
+      },
+      [
+       "Single Vision",
+       "$25 copay",
+       "$30 allowance"
+      ],
+      [
+       "Bifocal",
+       "$25 copay",
+       "$50 allowance"
+      ],
+      [
+       "Trifocal",
+       "$25 copay",
+       "$65 allowance"
+      ],
+      [
+       "Lenticular",
+       "$25 copay",
+       "$100 allowance"
+      ],
+      {
+       "group": "Contact lenses"
+      },
+      [
+       "Elective",
+       "$150 allowance",
+       "$120 allowance"
+      ],
+      [
+       "Therapeutic",
+       "Covered in full",
+       "$210 allowance"
+      ],
+      {
+       "group": "Frequency"
+      },
+      [
+       "Exams",
+       "12 months",
+       ""
+      ],
+      [
+       "Lenses",
+       "12 months",
+       ""
+      ],
+      [
+       "Contact Lenses",
+       "12 months",
+       ""
+      ],
+      [
+       "Frames",
+       "12 months",
+       ""
+      ]
+     ],
+     "widths": [
+      3440,
+      3500,
+      3500
+     ],
+     "aligns": [
+      "l",
+      "c",
+      "c"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cost",
+   "type": "cost"
+  },
+  {
+   "id": "life",
+   "glance": {
+    "name": "Basic Life & AD&D",
+    "highlights": "$25,000 of group life and accidental death & dismemberment coverage for all full-time employees",
+    "who_pays": "Employer"
+   },
+   "overview": {
+    "name": "Basic & Voluntary Life / AD&D",
+    "what": "**Basic:** $25,000 for every full-time employee. **Voluntary:** you up to **$300,000** ($10,000 steps); spouse up to **$250,000** ($5,000 steps); child **$10,000**. Evidence of insurability needed above $100,000 (you) / $50,000 (spouse).",
+    "cost": [
+     "Basic: paid by Dodd Electric",
+     "Voluntary: monthly, by age and amount. Child coverage $1.43 / month"
+    ]
+   },
+   "tiles": {
+    "cols": 4,
+    "bigSize": 30,
+    "items": [
+     {
+      "eyebrow": "EMPLOYER-PAID",
+      "big": "$25,000",
+      "label": "Basic Life & AD&D",
+      "sub": "For all full-time employees",
+      "fill": "C8DED1"
+     },
+     {
+      "eyebrow": "VOLUNTARY — EMPLOYEE",
+      "big": "$300,000",
+      "label": "Maximum, in $10,000 increments",
+      "fill": "F7F7F7"
+     },
+     {
+      "eyebrow": "VOLUNTARY — SPOUSE",
+      "big": "$250,000",
+      "label": "Maximum, in $5,000 increments",
+      "fill": "F7F7F7"
+     },
+     {
+      "eyebrow": "VOLUNTARY — CHILD",
+      "big": "$10,000",
+      "label": "Flat benefit per covered child",
+      "fill": "F7F7F7"
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "type": "sub",
+     "text": "Basic Life & AD&D"
+    },
+    {
+     "type": "p",
+     "text": "Life insurance can help provide for your loved ones if something were to happen to you. {{employer.name}} provides all full-time employees with $25,000 group life and accidental death and dismemberment (AD&D) insurance coverage. Coverage is reduced to 35% at age 65, 60% at age 70, 75% at age 75."
+    },
+    {
+     "type": "callout",
+     "title": "Please be sure to add and update your beneficiary information during open enrollment.",
+     "text": "",
+     "style": "important"
+    },
+    {
+     "type": "sub",
+     "text": "Voluntary Life & AD&D"
+    },
+    {
+     "type": "p",
+     "text": "While {{employer.name}} provides group life and accidental death and dismemberment (AD&D) insurance, you can purchase additional coverage for yourself and your dependents. Think about your circumstances. Are you the sole provider for your household? What other expenses do you expect in the future (for example, college tuition for your child)? Depending on your needs, you may want to consider buying supplemental coverage."
+    },
+    {
+     "type": "p",
+     "text": "You can purchase coverage for yourself in increments of $10,000 to a maximum of $300,000, and for your spouse in increments of $5,000 to a maximum of $250,000. You can also cover eligible dependent children for a flat benefit of $10,000 per covered child."
+    },
+    {
+     "type": "callout",
+     "title": "Evidence of Insurability (EOI)",
+     "text": [
+      "EOI is required for amounts over **$100,000** for employees and amounts over **$50,000** for your spouse. These amounts are lower if age 65 or older.",
+      "If you previously waived enrolling in Voluntary Life, or if you elect coverage after your initial eligibility, you must complete an Evidence of Insurability before you are approved for coverage."
+     ]
+    },
+    {
+     "type": "sub",
+     "text": "Monthly cost for every $1,000 of employee and spouse coverage"
+    },
+    {
+     "type": "table",
+     "header": [
+      "Age",
+      "<29",
+      "30-34",
+      "35-39",
+      "40-44",
+      "45-49",
+      "50-54",
+      "55-59",
+      "60-64",
+      "65-69",
+      "70-74",
+      "75-99"
+     ],
+     "rows": [
+      [
+       "Life",
+       "$0.065",
+       "$0.075",
+       "$0.11",
+       "$0.22",
+       "$0.45",
+       "$0.39",
+       "$0.75",
+       "$1.250",
+       "$1.50",
+       "$5.00",
+       "$5.00"
+      ],
+      [
+       "AD&D",
+       "$0.035",
+       "$0.035",
+       "$0.035",
+       "$0.035",
+       "$0.035",
+       "$0.035",
+       "$0.035",
+       "$0.035",
+       "$0.035",
+       "$0.035",
+       "$0.035"
+      ]
+     ],
+     "widths": [
+      1320,
+      829,
+      829,
+      829,
+      829,
+      829,
+      829,
+      829,
+      829,
+      829,
+      829,
+      829
+     ],
+     "aligns": [
+      "l",
+      "c",
+      "c",
+      "c",
+      "c",
+      "c",
+      "c",
+      "c",
+      "c",
+      "c",
+      "c",
+      "c"
+     ],
+     "size": 16,
+     "hsize": 16
+    },
+    {
+     "type": "table",
+     "header": [
+      "Dependent child coverage",
+      "Monthly cost"
+     ],
+     "rows": [
+      [
+       "$10,000 benefit per covered child",
+       "$1.43"
+      ]
+     ],
+     "widths": [
+      4000,
+      6440
+     ],
+     "aligns": [
+      "l",
+      "l"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "disability",
+   "glance": {
+    "name": "Short- & Long-Term Disability",
+    "highlights": "STD: 60% of weekly earnings up to $1,000 for up to 26 weeks after a 7-day wait. LTD: 60% of salary up to $5,000 per month from day 181",
+    "who_pays": "Employee (voluntary)"
+   },
+   "overview": {
+    "name": "Short- & Long-Term Disability",
+    "what": "**STD:** 60% of weekly pay, up to $1,000 a week, starting day 8 (after a 7-day wait), for up to 26 weeks. **LTD:** 60% of salary, up to $5,000 a month, starting day 181 until Social Security Normal Retirement.",
+    "cost": "Based on age"
+   },
+   "intro": [
+    "{{employer.name}} provides you the opportunity to elect voluntary Short-Term and Long-Term Disability insurance. Disability insurance provides income protection in the event an injury or illness prevents you from working. These plans can help during unforeseen events and cover you when you are unable to receive a steady paycheck due to being disabled."
+   ],
+   "blocks": [
+    {
+     "type": "sub",
+     "text": "How your disability coverage works"
+    },
+    {
+     "type": "timeline",
+     "items": [
+      {
+       "label": "DAYS 1–7",
+       "title": "Waiting period",
+       "text": "No benefit is paid during the 7-day waiting period.",
+       "color": "mu"
+      },
+      {
+       "label": "DAY 8 – WEEK 26",
+       "title": "Short-Term Disability",
+       "text": "60% of weekly earnings, up to $1,000 per week, for up to 26 weeks.",
+       "color": "green"
+      },
+      {
+       "label": "DAY 181 AND BEYOND",
+       "title": "Long-Term Disability",
+       "text": "60% of salary, up to $5,000 per month, until Social Security Normal Retirement.",
+       "color": "dk"
+      }
+     ]
+    },
+    {
+     "type": "sub",
+     "text": "Short-Term and Long-Term Disability compared"
+    },
+    {
+     "type": "table",
+     "header": [
+      "",
+      "Short-term Disability",
+      "Long-term Disability"
+     ],
+     "rows": [
+      [
+       "Benefits Begin",
+       "8th day for sickness or injury",
+       "181st day for sickness or injury"
+      ],
+      [
+       "Benefits Payable",
+       "60% of weekly earnings to a maximum of $1,000",
+       "60% of salary to a maximum of $5,000"
+      ],
+      [
+       "Benefit Frequency",
+       "Weekly benefit",
+       "Monthly benefit"
+      ],
+      [
+       "Maximum Benefit",
+       "$1,000",
+       "$5,000"
+      ],
+      [
+       "Benefit Duration",
+       "26 weeks",
+       "Social Security Normal Retirement"
+      ],
+      [
+       "Pre-Existing Condition",
+       "3 months look back / 12 months after 2-week limitation*",
+       "3 months look back / 12 months after exclusion"
+      ],
+      [
+       "Rates",
+       "Cost based on age",
+       "Cost based on age"
+      ]
+     ],
+     "widths": [
+      2400,
+      4020,
+      4020
+     ],
+     "aligns": [
+      "l",
+      "c",
+      "c"
+     ]
+    },
+    {
+     "type": "small",
+     "text": "*For Short-Term Disability, even if your disability is related to a pre-existing condition, Guardian will pay benefits for up to 2 weeks."
+    },
+    {
+     "type": "sub",
+     "text": "Pre-existing conditions"
+    },
+    {
+     "type": "p",
+     "text": "A pre-existing condition is any illness or injury for which you received medical treatment, consultation, care, or took medication during the **3 months before** your disability coverage began (if you were to file a claim)."
+    },
+    {
+     "type": "bullets",
+     "items": [
+      "If you become disabled due to that same condition within the first **12 months** of your coverage, the disability benefit will not be payable.",
+      "After you’ve been covered for **12 consecutive months**, that condition may no longer be considered pre-existing, and future claims for it could be covered."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "accident",
+   "glance": {
+    "name": "Voluntary Accident",
+    "highlights": "Guardian — cash benefits for ER treatment, fractures, hospital stays, ambulance, and more",
+    "who_pays": "Employee"
+   },
+   "overview": {
+    "name": "Voluntary Accident (Guardian)",
+    "what": "Cash paid for accidents, e.g. ER visit $150, hospital admission $750, fracture up to $4,000, ambulance $150 ground / $750 air.",
+    "cost": [
+     "Weekly:",
+     "You $2.71  •  + spouse $4.28",
+     "+ child(ren) $4.61  •  Family $6.18"
+    ]
+   },
+   "intro": [
+    "Accidents can happen when you least expect them. Medical insurance plans may only pay a portion of the bills. Accident coverage can be used on its own or to fill a gap left by other coverage, and pays a benefit up to a specified amount due to an accident: ER treatment, dislocation, fracture, group ambulance service, accidental death, and much more.",
+    "Guardian’s group voluntary accident coverage provides cash benefits for out-of-pocket expenses associated with an accidental injury and can help protect your hard-earned savings. Please note that voluntary accident coverage is not designed to replace lost income while you are disabled from work."
+   ],
+   "blocks": [
+    {
+     "type": "sub",
+     "text": "Off-job accident coverage"
+    },
+    {
+     "type": "pairs",
+     "items": [
+      [
+       "Accident ER Treatment",
+       "$150"
+      ],
+      [
+       "Major Diagnostic",
+       "$100"
+      ],
+      [
+       "Dislocation",
+       "Up to $3,000"
+      ],
+      [
+       "Fracture",
+       "Up to $4,000"
+      ],
+      [
+       "Initial Hospitalization",
+       "$750"
+      ],
+      [
+       "ICU Admission",
+       "$1,500"
+      ],
+      [
+       "Hospital – Daily",
+       "$150"
+      ],
+      [
+       "ICU – Daily",
+       "$300"
+      ],
+      [
+       "Ambulance – Ground",
+       "$150"
+      ],
+      [
+       "Ambulance – Air",
+       "$750"
+      ],
+      [
+       "Common Carrier Accidental Death – Employee",
+       "$20,000"
+      ],
+      [
+       "Common Carrier Accidental Death – Spouse",
+       "$10,000"
+      ],
+      [
+       "Accidental Death – Employee",
+       "$10,000"
+      ],
+      [
+       "Accidental Death – Spouse",
+       "$5,000"
+      ],
+      [
+       "Catastrophic Loss",
+       "Up to $10,000"
+      ],
+      [
+       "Dismemberment",
+       "Up to $5,000"
+      ],
+      [
+       "Burns",
+       "Up to $12,000"
+      ],
+      [
+       "Lacerations",
+       "Up to $300"
+      ],
+      [
+       "Emergency Dental Work",
+       "Up to $200"
+      ],
+      [
+       "Concussion",
+       "$100"
+      ],
+      [
+       "Coma",
+       "$7,500"
+      ],
+      [
+       "Major Surgery",
+       "$1,000"
+      ],
+      [
+       "Prosthetic Devices",
+       "==Up to $[CONFIRM]=="
+      ],
+      [
+       "Transportation",
+       "Up to $400"
+      ],
+      [
+       "Family Lodging",
+       "$100 per day"
+      ],
+      [
+       "Wellness Benefit – Health Screening",
+       "$50"
+      ]
+     ]
+    },
+    {
+     "type": "sub",
+     "text": "Weekly rates"
+    },
+    {
+     "type": "table",
+     "header": [
+      "Coverage tier",
+      "Weekly cost"
+     ],
+     "rows": [
+      [
+       "Employee Only",
+       "$2.71"
+      ],
+      [
+       "Employee & Spouse",
+       "$4.28"
+      ],
+      [
+       "Employee & Child(ren)",
+       "$4.61"
+      ],
+      [
+       "Family",
+       "$6.18"
+      ]
+     ],
+     "widths": [
+      5220,
+      5220
+     ],
+     "aligns": [
+      "l",
+      "c"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "critical_illness",
+   "glance": {
+    "name": "Critical Illness",
+    "highlights": "Guardian — lump sum of $5,000 to $20,000 after a covered diagnosis; $50 annual wellness benefit",
+    "who_pays": "Employee"
+   },
+   "overview": {
+    "name": "Critical Illness (Guardian)",
+    "what": "Lump sum of **$5,000–$20,000** after a covered diagnosis (heart attack, stroke, cancer, etc.). Spouse up to $10,000; child 25%. $50 yearly wellness benefit.",
+    "cost": "Weekly, based on age: $0.81–$8.92 per $5,000 (ages 25–69)"
+   },
+   "intro": [
+    "Critical illness can happen at any time. The signs pointing to a critical illness are not always clear and may not be preventable, but our coverage can help offer financial protection in the event you are diagnosed.",
+    "Group Voluntary Critical Illness through Guardian can help you with expenses that your medical plan might not cover. The benefit received is in the form of a **lump sum payment**, which is paid to the employee after a diagnosis is made."
+   ],
+   "tiles": {
+    "cols": 3,
+    "bigSize": 26,
+    "items": [
+     {
+      "eyebrow": "EMPLOYEE",
+      "big": "$5,000–$20,000",
+      "label": "Lump sum, in $5,000 increments",
+      "fill": "C8DED1"
+     },
+     {
+      "eyebrow": "SPOUSE",
+      "big": "$2,500–$10,000",
+      "label": "In $2,500 increments, not to exceed 50% of the employee lump sum",
+      "fill": "C8DED1"
+     },
+     {
+      "eyebrow": "CHILD",
+      "big": "25%",
+      "label": "Of the employee’s lump sum",
+      "fill": "C8DED1"
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "type": "p",
+     "text": "This coverage includes a wellness benefit that pays **$50 per covered person per year** for proof of a qualified health screening."
+    },
+    {
+     "type": "sub",
+     "text": "Covered conditions"
+    },
+    {
+     "type": "pairs",
+     "items": [
+      [
+       "Heart Attack",
+       "100%"
+      ],
+      [
+       "Stroke",
+       "100%"
+      ],
+      [
+       "Heart Failure",
+       "100%"
+      ],
+      [
+       "End Stage Kidney Failure",
+       "100%"
+      ],
+      [
+       "Major Organ Failure",
+       "100%"
+      ],
+      [
+       "Infectious Contagious Disease",
+       "30%"
+      ],
+      [
+       "Benign Brain Tumor",
+       "75%"
+      ],
+      [
+       "Invasive Cancer",
+       "100%"
+      ],
+      [
+       "Carcinoma in Situ",
+       "30%"
+      ],
+      [
+       "Wellness Benefit",
+       "$50 per covered person per year"
+      ],
+      [
+       "Pre-Existing Condition limitation",
+       "3 months prior, 12 months after"
+      ]
+     ]
+    },
+    {
+     "type": "sub",
+     "text": "Weekly rates for $5,000 and $10,000"
+    },
+    {
+     "type": "table",
+     "header": [
+      "Age bracket",
+      "$5,000 benefit",
+      "$10,000 benefit"
+     ],
+     "rows": [
+      [
+       "25-29",
+       "$0.81",
+       "$1.62"
+      ],
+      [
+       "30-34",
+       "$0.81",
+       "$1.62"
+      ],
+      [
+       "35-39",
+       "$1.20",
+       "$2.40"
+      ],
+      [
+       "40-44",
+       "$2.45",
+       "$4.89"
+      ],
+      [
+       "45-49",
+       "$2.45",
+       "$4.89"
+      ],
+      [
+       "50-54",
+       "$5.01",
+       "$10.02"
+      ],
+      [
+       "55-59",
+       "$5.01",
+       "$10.02"
+      ],
+      [
+       "60-64",
+       "$8.92",
+       "$17.84"
+      ],
+      [
+       "65-69",
+       "$8.92",
+       "$17.84"
+      ],
+      [
+       "Child Cost",
+       {
+        "t": "Included in EE cost",
+        "span": 2
+       }
+      ]
+     ],
+     "widths": [
+      3440,
+      3500,
+      3500
+     ],
+     "aligns": [
+      "l",
+      "c",
+      "c"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hospital_indemnity",
+   "glance": {
+    "name": "Hospital Indemnity",
+    "highlights": "$1,000 per admission; $100 per day of confinement up to 15 days per benefit year; portable",
+    "who_pays": "Employee"
+   },
+   "overview": {
+    "name": "Hospital Indemnity",
+    "what": "**$1,000** per admission (1 a year) and **$100 a day** for up to 15 days a year. Portable if you leave.",
+    "cost": [
+     "Weekly:",
+     "You $3.23  •  + spouse $7.97",
+     "+ child(ren) $6.03  •  Family $10.76"
+    ]
+   },
+   "intro": [
+    "Hospital Indemnity insurance can cover some of the cost associated with a hospital stay. If you are admitted to a hospital for a covered sickness or injury, you will receive payments that can be used to cover various costs, including deductibles, copayments, travel, and childcare."
+   ],
+   "tiles": {
+    "cols": 3,
+    "bigSize": 34,
+    "items": [
+     {
+      "big": "$1,000",
+      "label": "Per admission",
+      "sub": "Limited to 1 admission per insured per benefit year",
+      "fill": "C8DED1"
+     },
+     {
+      "big": "$100",
+      "label": "Per day of confinement",
+      "sub": "Limited to 15 days per insured per benefit year",
+      "fill": "C8DED1"
+     },
+     {
+      "big": "Portable",
+      "label": "Take it with you",
+      "sub": "Keep this coverage if you terminate employment",
+      "fill": "C8DED1"
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "type": "sub",
+     "text": "Benefits"
+    },
+    {
+     "type": "table",
+     "header": [
+      "Benefits",
+      "Coverage"
+     ],
+     "rows": [
+      [
+       "Hospital / ICU Admission",
+       "$1,000 per admission, limited to 1 admission per insured per benefit year"
+      ],
+      [
+       "Hospital / ICU Confinement",
+       "$100/$100 per day, limited to 15 days per insured per benefit year"
+      ],
+      [
+       "Health Screening",
+       "$50 per insured per benefit year"
+      ],
+      [
+       "Pre-Existing Condition Limitation",
+       "3 months prior, 12 months after"
+      ],
+      [
+       "Portability",
+       "Allows you to take this coverage with you if you terminate employment"
+      ]
+     ],
+     "widths": [
+      3600,
+      6840
+     ],
+     "aligns": [
+      "l",
+      "l"
+     ]
+    },
+    {
+     "type": "small",
+     "text": "A pre-existing condition includes any condition for which you received treatment, consulted a physician, or were prescribed drugs in the three months prior to becoming covered under this plan."
+    },
+    {
+     "type": "sub",
+     "text": "Weekly rates"
+    },
+    {
+     "type": "table",
+     "header": [
+      "Coverage tier",
+      "Weekly cost"
+     ],
+     "rows": [
+      [
+       "Employee Only",
+       "$3.23"
+      ],
+      [
+       "Employee & Spouse",
+       "$7.97"
+      ],
+      [
+       "Employee & Child(ren)",
+       "$6.03"
+      ],
+      [
+       "Family",
+       "$10.76"
+      ]
+     ],
+     "widths": [
+      5220,
+      5220
+     ],
+     "aligns": [
+      "l",
+      "c"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "eap",
+   "glance": {
+    "name": "Employee Assistance Program",
+    "highlights": "Counseling visits, 24/7 work-life specialists, legal and financial consultation, discounts",
+    "who_pays": "See details"
+   },
+   "overview": {
+    "name": "Employee Assistance Program",
+    "what": "Up to 3 free counseling visits per issue, 24/7 work-life specialists, legal and financial consultations, discounts. Crisis help 24 hours.",
+    "cost": "Call 1-800-386-7055 (access code: worklife)"
+   },
+   "blocks": [
+    {
+     "type": "columns",
+     "left": [
+      {
+       "type": "h3",
+       "text": "Consultative services",
+       "before": 0
+      },
+      {
+       "type": "bullets",
+       "size": 16,
+       "items": [
+        "**Face-to-face and virtual counseling** — up to 3 visits per employee, per household member, per issue, per year",
+        "**Bereavement** — support available through telephonic or face-to-face sessions; online resources available on EAP website",
+        "**Online modules and coaching** — learn, develop, and practice new skills to improve mental fitness; includes a well-being check, online modules selected specifically for you, and up to 3 coaching sessions",
+        "**EAP website resources** — includes webinars, podcasts, articles, videos, FAQs, etc.; additionally, individuals can chat online with an EAP consultant",
+        "**College planning resources** — expert assistance in finding the right college that fits your child academically, socially, and financially, provided by College Planning USA"
+       ],
+       "line": 224,
+       "after": 25
+      },
+      {
+       "type": "h3",
+       "text": "Work-life assistance and resources"
+      },
+      {
+       "type": "bullets",
+       "size": 16,
+       "items": [
+        "**Work-life services** — unlimited 24/7 access to work-life specialists (subject matter experts) in the areas of family and caregiving, health and wellness, emotional well-being, daily living, and balancing work and life responsibilities",
+        "**Child and elder care referral** — unlimited telephonic consultation with a work-life specialist (part of work-life services)",
+        "**Employee discounts** — access to discounts on a large number of products and services, from gym memberships to dental, vision, and pharmacy items, entertainment, restaurants, computers, cars, and much more",
+        "**Medical bill negotiation tools** — information and guidance on negotiating medical bills"
+       ],
+       "line": 224,
+       "after": 25
+      }
+     ],
+     "right": [
+      {
+       "type": "callout",
+       "title": "Access your EAP",
+       "style": "important",
+       "text": [
+        "**Website:** worklife.uprisehealth.com",
+        "**Access code:** worklife",
+        "**Phone:** 1-800-386-7055",
+        "24-hour crisis help available. Regular office hours: Monday through Friday, 6am to 5pm PST."
+       ]
+      },
+      {
+       "type": "h3",
+       "text": "Legal / financial assistance and resources*"
+      },
+      {
+       "type": "bullets",
+       "size": 16,
+       "items": [
+        "**Legal consultation** — unlimited telephonic support and free initial 30-minute face-to-face consultation with an attorney, with a 25% discount on attorney services thereafter; online legal forms; extensive online law library",
+        "**Financial consultation** — unlimited telephonic support for financial problems or planning needs; extensive online financial library and calculators",
+        "**ID theft** — free consultation with a trained fraud resolution specialist who will assist with ID theft resolution and education; ID theft educational materials available online",
+        "**Will preparation** — online self-service documents available on EAP website; discounted estate planning package options include: $100 attorney-assisted will package, $179 couples will package, $649 individual trust package, and $999 couples trust package\\*\\*",
+        "**Tax consultation** — tax questions only can be answered as part of the financial consultation offering",
+        "**Online self-service legal documents** — examples include, but are not limited to, living trust, will, power of attorney, and deeds"
+       ],
+       "line": 224,
+       "after": 25
+      }
+     ]
+    },
+    {
+     "type": "sub",
+     "text": "Resources for managers",
+     "before": 150
+    },
+    {
+     "type": "columns",
+     "left": [
+      {
+       "type": "bullets",
+       "size": 16,
+       "items": [
+        "**Introductory employee orientation** — complimentary webinars, with on-site orientation available for additional hourly fees",
+        "**Supervisor/employee training** — complimentary webinars, with on-site orientation available for additional hourly fees",
+        "**Critical incidence response services** — $280 per hour, per counselor; no additional fee for travel time or travel expenses"
+       ],
+       "line": 224,
+       "after": 25
+      }
+     ],
+     "right": [
+      {
+       "type": "bullets",
+       "size": 16,
+       "items": [
+        "**Supervisor/manager telephone consultation** — unlimited telephonic support",
+        "**Employee EAP referrals** — managers or supervisors can refer an employee directly at any time",
+        "**Utilization reports (to employer)** — online access to self-service reporting",
+        "**EAP promotional materials** — flyers, posters, short video clips, and newsletters provided"
+       ],
+       "line": 224,
+       "after": 25
+      }
+     ]
+    },
+    {
+     "type": "small",
+     "text": "Contact your Guardian sales consultant for more information.",
+     "bold": true,
+     "italic": false
+    },
+    {
+     "type": "small",
+     "text": "*Legal/financial assistance and resources services are not available in the state of New York.  \\*\\*Package cost paid by the employee.",
+     "size": 15
+    },
+    {
+     "type": "small",
+     "size": 13,
+     "text": "The Employee Assistance Program is a suite of services solely created and offered by Integrated Behavioral Health, Inc. (IBH), doing business as Uprise Health. Guardian is not responsible or liable for care or advice given by any provider or any service offering within the Employee Assistance Program or WillPrep Services. This information is for informational purposes only. It is not a contract. Only the plan service and administration agreements can provide the actual terms, services, limitations and exclusions. Guardian and IBH reserve the right to discontinue the Employee Assistance Program and/or WillPrep Services at any time without notice. Legal services provided through the Employee Assistance Program and WillPrep Services will not be provided in connection with or preparation for any action against Guardian, IBH, or your employer. The Employee Assistance Program, or any individual service offering within the Program, is not an insurance benefit and may not be available in all states. WillPrep Services are provided by Uprise Health, and its contractors. The Guardian Life Insurance Company of America (Guardian) does not provide any part of WillPrep Services. Guardian, its subsidiaries, agents, and employees do not provide tax, legal, or accounting advice. Consult your tax, legal, or accounting professional regarding your individual situation. The separate and distinct group insurance coverages are underwritten and issued by The Guardian Life Insurance Company of America, New York, NY. Guardian insurance coverages may not be available in all states. Guardian® is a registered trademark of The Guardian Life Insurance Company of America®. ©Copyright 2025 The Guardian Life Insurance Company of America. 6909968.2 (7/27)",
+     "line": 208
+    }
+   ]
+  },
+  {
+   "id": "contacts"
+  },
+  {
+   "id": "notices"
+  },
+  {
+   "id": "notes"
+  }
+ ]
+}

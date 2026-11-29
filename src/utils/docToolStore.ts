@@ -43,6 +43,9 @@ export type BaseJobEntry<Role extends string> = {
   generated_at: string
   finished_at?: string
   filename?: string
+  // Further documents from the same run (the Benefits Guide's guide + overview), served and
+  // deleted like `filename`.
+  files?: Record<string, string>
   sources: { id: string; filename: string; role: Role }[]
 }
 
@@ -173,6 +176,8 @@ export function createDocToolStore<Role extends string, Entry extends BaseJobEnt
     return entry
   }
 
+  // A run that goes again on the same record (the Benefits Guide's rebuild).
+  const markRunning = (id: string) => void running.add(id)
   const finishRunning = (id: string) => void running.delete(id)
   const saveFindings = (id: string, findings: unknown) => writeFileSync(findingsPath(id), JSON.stringify(findings))
 
@@ -185,9 +190,11 @@ export function createDocToolStore<Role extends string, Entry extends BaseJobEnt
     }
   }
 
+  const jobFilenames = (j: Entry): string[] => [...(j.filename ? [j.filename] : []), ...Object.values(j.files ?? {})]
+
   // Only names a run actually produced — never a path from the request.
   function reportPath(filename: string): string | null {
-    if(!listJobs().some((j) => j.filename === filename)) return null
+    if(!listJobs().some((j) => jobFilenames(j).includes(filename))) return null
     const file = path.join(OUTPUT_DIR, filename)
     return existsSync(file) ? file : null
   }
@@ -206,8 +213,8 @@ export function createDocToolStore<Role extends string, Entry extends BaseJobEnt
   function deleteJob(entry: Entry): void {
     running.delete(entry.id)
     for(const file of [jobPath(entry.id), findingsPath(entry.id)]) if(existsSync(file)) unlinkSync(file)
-    if(entry.filename) {
-      const docx = path.join(OUTPUT_DIR, entry.filename)
+    for(const filename of jobFilenames(entry)) {
+      const docx = path.join(OUTPUT_DIR, filename)
       for(const file of [docx, docx.replace(/\.docx$/i, ".pdf")]) if(existsSync(file)) unlinkSync(file)
     }
     for(const source of entry.sources) deleteAttachment(source.id)
@@ -215,8 +222,10 @@ export function createDocToolStore<Role extends string, Entry extends BaseJobEnt
 
   return {
     OUTPUT_DIR,
+    // The stored upload as it is now (before makeReadable, the original bytes).
+    attachmentFilePath: (record: Attachment) => uploadFilePath(ATTACHMENTS_DIR, record),
     saveAttachment, makeReadable, getAttachment, getOwnedAttachment, updateAttachment, deleteAttachment, readAttachmentDoc, attachmentSummary,
-    writeJob, getJob, listJobs, createJob, finishRunning, saveFindings, readFindings, reportPath, writeReport, reportSize, deleteJob,
+    writeJob, getJob, listJobs, createJob, markRunning, finishRunning, saveFindings, readFindings, reportPath, writeReport, reportSize, deleteJob,
     isRunning: (id: string) => running.has(id)
   }
 }

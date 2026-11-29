@@ -6,7 +6,7 @@
 export type AssistantPage = {
   path: string
   title: string
-  team: "Commercial" | "Personal"
+  team: "Commercial" | "Personal" | "Benefits"
   summary: string
   whenToUse: string
   outputs: ("xlsx" | "docx" | "pdf")[]
@@ -90,6 +90,24 @@ export const ASSISTANT_PAGES: AssistantPage[] = [
     whenToUse: "Reviewing a commercial account's whole program for gaps and conflicts between policies, e.g. before a renewal meeting or when taking over an account. Works from uploaded files only (PDF, Word, Excel or images); it doesn't read AMS360.",
     outputs: ["docx", "pdf"],
     mcpCapabilities: ["coverage_gap_analysis", "coverage_gap_results"]
+  },
+  {
+    path: "benefits",
+    title: "Benefits tools",
+    team: "Benefits",
+    summary: "The Employee Benefits team's home page, with a card for each benefits tool.",
+    whenToUse: "Browsing what the employee benefits tools are.",
+    outputs: [],
+    mcpCapabilities: []
+  },
+  {
+    path: "benefits/benefits-guide",
+    title: "Employee Benefits Guide",
+    team: "Benefits",
+    summary: "Builds an employer client's Employee Benefits Guide (cover, welcome, eligibility and enrollment, benefits at a glance, a section per benefit, employee costs, contacts, required notices) and a 2-page employee overview in Word, in Boxwood branding with the employer's logo. Upload carrier quotes, plan summaries, SBCs and rate sheets, plus optionally last year's guide (sections that changed get a \"What's changed\" note), the employer's contribution sheet and logo. A draft lists questions for anything the documents don't settle (dates, enrollment system, contacts, contributions, value-adds like an EAP, notice details); answer them and build. Unanswered items show as yellow flags.",
+    whenToUse: "Preparing an employer's open enrollment guide or benefits-at-a-glance summary for the new plan year, usually at renewal. The required notices must be reviewed by compliance before the guide goes to employees.",
+    outputs: ["docx", "pdf"],
+    mcpCapabilities: ["benefits_guide_draft", "benefits_guide_status", "benefits_guide_answer", "benefits_guide_build"]
   },
   {
     path: "personal",

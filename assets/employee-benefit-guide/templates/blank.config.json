@@ -1,0 +1,159 @@
+{
+ "_readme": "BLANK SKELETON. Replace every TODO with the employer's content (see example-dodd.config.json for fully worked sections). Add rows by copying the single example item in any list. Set \"enabled\": false on any section the employer does not offer. Delete sections you will not use.",
+ "employer": {
+  "name": "TODO",
+  "short": "TODO",
+  "logo": "TODO"
+ },
+ "agency": {
+  "name": "TODO",
+  "website": "TODO"
+ },
+ "plan_year": {
+  "label": "TODO",
+  "year_label": "TODO"
+ },
+ "enrollment": {
+  "opens": "TODO",
+  "closes": "TODO",
+  "effective": "TODO",
+  "opens_short": "TODO",
+  "closes_short": "TODO",
+  "effective_short": "TODO",
+  "life_event_days": 30,
+  "system": {
+   "name": "TODO",
+   "url": "TODO",
+   "company_id": "TODO"
+  }
+ },
+ "overview": {
+  "who_and_how": [
+   "**Eligible:** full-time employees working 30+ hours a week, plus your spouse, children up to age 26, and disabled dependents. New hires start the 1st of the month after their hire date.",
+   "**Enroll:** log in to **Employee Navigator** (www.Employeenavigator.com), click **Time to Enroll**, and add or update your beneficiaries. New user? Company Identifier: **DoddEle2024**.",
+   "**Changes later:** only with a qualifying life event (marriage, birth/adoption, loss of other coverage, etc.). Tell HR within 30 days."
+  ]
+ },
+ "contributions": {
+  "frequency": "TODO",
+  "tier_label": "TODO",
+  "table_title": "TODO",
+  "overview_title": "TODO",
+  "intro": [
+   "TODO"
+  ],
+  "tiers": [
+   "TODO"
+  ],
+  "columns": [
+   {
+    "group": "Medical",
+    "label": "TODO",
+    "values": [
+     "TODO"
+    ]
+   }
+  ],
+  "chart": {
+   "group": "Medical",
+   "title": "TODO"
+  },
+  "blocks": [
+   {
+    "type": "sub",
+    "text": "TODO"
+   }
+  ],
+  "note": "TODO",
+  "overview_note": "TODO"
+ },
+ "contacts": {
+  "rows": [
+   {
+    "org": "TODO",
+    "contact": "TODO",
+    "phone": "TODO",
+    "web": "TODO"
+   }
+  ],
+  "quick": [
+   {
+    "eyebrow": "TODO",
+    "lines": [
+     "TODO"
+    ]
+   }
+  ]
+ },
+ "notices": {
+  "include": [
+   "chip",
+   "whcra",
+   "cobra",
+   "hipaa_special",
+   "hipaa_privacy",
+   "hipaa_availability",
+   "newborns",
+   "medicare_partd",
+   "marketplace"
+  ],
+  "medicare_creditable": true,
+  "tokens": {
+   "employer_name": "TODO",
+   "plan_admin_name": "TODO",
+   "plan_admin_title": "TODO",
+   "plan_admin_phone": "TODO",
+   "plan_admin_address": "TODO",
+   "benefits_contact_name": "TODO",
+   "benefits_contact_email": "TODO",
+   "ein": "TODO",
+   "notice_date": "TODO",
+   "medical_carrier": "TODO",
+   "street": "TODO",
+   "city": "TODO",
+   "state_name": "TODO",
+   "zip": "TODO",
+   "eligible_employees_text": "TODO",
+   "eligible_dependents_text": "TODO"
+  }
+ },
+ "sections": [
+  {
+   "id": "eligibility",
+   "data": {
+    "tiles": [
+     {
+      "big": "TODO",
+      "label": "TODO",
+      "sub": "TODO",
+      "fill": "C8DED1"
+     }
+    ],
+    "who": {
+     "text": "TODO",
+     "inline": "TODO"
+    },
+    "waiting": "TODO",
+    "enroll": {
+     "intro": "TODO",
+     "steps": [
+      {
+       "t": "TODO",
+       "d": "TODO"
+      }
+     ]
+    },
+    "changes": {
+     "intro": "TODO",
+     "events": [
+      "TODO"
+     ],
+     "callout": {
+      "title": "TODO",
+      "text": "TODO"
+     }
+    }
+   }
+  }
+ ]
+}
