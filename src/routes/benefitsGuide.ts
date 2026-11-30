@@ -17,6 +17,8 @@ import { DocToolError } from "../utils/docToolClaude.js"
 import { currentUser, viewerSub } from "../utils/docToolUser.js"
 import { recordDownload } from "../utils/downloadLog.js"
 import { PdfConverterUnavailableError, pdfForDocx } from "../utils/docxToPdf.js"
+import { runReadOnlyQuery } from "../db.js"
+import { systemEmployeeCondition } from "../utils/employeeClassification.js"
 import { ErrorResponse } from "../utils/errorResponse.js"
 import { logger } from "../utils/logger.js"
 import { readDocumentProfile } from "../utils/policyCheckAnalysis.js"
@@ -303,6 +305,31 @@ router.get(`${ BASE }/intake-suggestions`, auth0, (req: Request<unknown, unknown
     reading: attachments.filter((a) => a.status === "processing").length
   })
 })
+
+// Active Boxwood staff for the page's Boxwood contact picker (Andrew, 2026-11-30), from AMS360's
+// afw_employee: status 'A' only (I/D are former staff, S third-party services), minus AMS360's own
+// built-in accounts, and only people with an email, since a guide contact without one is no use.
+// `me` is the signed-in user's empcode, matched on email, so the page can preselect them.
+router.get(`${ BASE }/boxwood-staff`, auth0, asyncHandler(async(req: Request, res: Response) => {
+  const [rows, user] = await Promise.all([
+    runReadOnlyQuery(`
+      SELECT e.empcode, e.firstname, e.lastname, e.title, e.email, COALESCE(e.busfullphone, e.mobilefullphone) AS phone
+      FROM afw_employee e
+      WHERE e.status = 'A' AND NOT ${ systemEmployeeCondition("e") } AND NULLIF(trim(e.email), '') IS NOT NULL
+      ORDER BY lower(e.lastname), lower(e.firstname)`),
+    currentUser(req)
+  ])
+  const clean = (value: unknown): string | null => typeof value === "string" && value.trim() ? value.trim() : null
+  const staff = rows.map((r) => ({
+    empcode: String(r.empcode),
+    name: [clean(r.firstname), clean(r.lastname)].filter(Boolean).join(" "),
+    title: clean(r.title),
+    phone: clean(r.phone),
+    email: String(r.email).trim()
+  }))
+  const email = user.email.trim().toLowerCase()
+  res.json({ staff, me: email ? staff.find((s) => s.email.toLowerCase() === email)?.empcode ?? null : null })
+}))
 
 router.get(`${ BASE }/attachments/:id`, auth0, (req: Request<{ id: string }>, res: Response) => {
   const record = getOwnedAttachment(req.params.id, viewerSub(req))
