@@ -1,4 +1,4 @@
-import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js"
+import { newMcpServer } from "../mcpServer.js"
 import { registerPolicyCheckTools } from "../tools/policyCheck.js"
 import type { PolicyCheckAttachment, PolicyCheckUser } from "./policyCheckStore.js"
 import { runScopedChatTurn, type ScopedChatTurn } from "./scopedToolChat.js"
@@ -33,7 +33,7 @@ function fileBlock(attachments: PolicyCheckAttachment[]): string {
 }
 
 export async function runPolicyCheckChatTurn(message: string, resumeSessionId: string | undefined, user: PolicyCheckUser, attachments: PolicyCheckAttachment[]): Promise<ScopedChatTurn> {
-  const server = new McpServer({ name: "boxwood-mcp-ts", version: "1.0.0" })
+  const server = newMcpServer()
   registerPolicyCheckTools(server, user)
   return runScopedChatTurn(`${ fileBlock(attachments) }${ message }`, resumeSessionId, {
     toolNames: TOOL_NAMES,

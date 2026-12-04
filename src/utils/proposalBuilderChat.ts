@@ -1,4 +1,4 @@
-import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js"
+import { newMcpServer } from "../mcpServer.js"
 import { registerCustomerLookupTool } from "../tools/customers/customerLookup.js"
 import { registerProposalBuilderTool } from "../tools/proposalBuilder.js"
 import type { ProposalAttachment } from "./proposalAttachments.js"
@@ -44,7 +44,7 @@ function preparedByBlock(savedPreparedBy: string | undefined): string {
 export async function runProposalBuilderChatTurn(
   message: string, resumeSessionId: string | undefined, user: ProposalCreator, attachments: ProposalAttachment[], savedPreparedBy?: string
 ): Promise<ScopedChatTurn> {
-  const server = new McpServer({ name: "boxwood-mcp-ts", version: "1.0.0" })
+  const server = newMcpServer()
   registerCustomerLookupTool(server)
   registerProposalBuilderTool(server, user)
 

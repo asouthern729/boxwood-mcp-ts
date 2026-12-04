@@ -1,4 +1,5 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js"
+import { instrumentServer } from "./utils/usageLog.js"
 import { registerCustomerLookupTool } from "./tools/customers/customerLookup.js"
 import { registerPolicyQueryTool } from "./tools/policies/policyQuery.js"
 import { registerInvoiceLookupTool } from "./tools/invoices/invoiceLookup.js"
@@ -23,11 +24,17 @@ import { registerBoardDeleteItemTool } from "./tools/board/boardDeleteItem.js"
 import { registerBoardDeleteCommentTool } from "./tools/board/boardDeleteComment.js"
 import { registerBoardEditCommentTool } from "./tools/board/boardEditComment.js"
 
-export function createServer() {
-  const server = new McpServer({
+// An empty server whose tool calls are logged against the current request's user, if any. Every
+// McpServer this app builds comes from here, so every tool call is in the usage log.
+export function newMcpServer() {
+  return instrumentServer(new McpServer({
     name: "boxwood-mcp-ts",
     version: "1.0.0"
-  })
+  }))
+}
+
+export function createServer() {
+  const server = newMcpServer()
 
   registerCustomerLookupTool(server)
   registerPolicyQueryTool(server)

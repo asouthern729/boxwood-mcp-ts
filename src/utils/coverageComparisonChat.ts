@@ -1,4 +1,4 @@
-import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js"
+import { newMcpServer } from "../mcpServer.js"
 import { registerCoverageComparisonTools } from "../tools/coverageComparison.js"
 import type { ComparisonAttachment, ComparisonUser } from "./coverageComparisonStore.js"
 import { runScopedChatTurn, type ScopedChatTurn } from "./scopedToolChat.js"
@@ -31,7 +31,7 @@ function fileBlock(attachments: ComparisonAttachment[]): string {
 }
 
 export async function runCoverageComparisonChatTurn(message: string, resumeSessionId: string | undefined, user: ComparisonUser, attachments: ComparisonAttachment[]): Promise<ScopedChatTurn> {
-  const server = new McpServer({ name: "boxwood-mcp-ts", version: "1.0.0" })
+  const server = newMcpServer()
   registerCoverageComparisonTools(server, user)
   return runScopedChatTurn(`${ fileBlock(attachments) }${ message }`, resumeSessionId, {
     toolNames: TOOL_NAMES,

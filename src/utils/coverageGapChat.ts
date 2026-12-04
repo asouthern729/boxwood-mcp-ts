@@ -1,4 +1,4 @@
-import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js"
+import { newMcpServer } from "../mcpServer.js"
 import { registerCoverageGapTools } from "../tools/coverageGap.js"
 import type { GapAttachment, GapUser } from "./coverageGapStore.js"
 import { runScopedChatTurn, type ScopedChatTurn } from "./scopedToolChat.js"
@@ -34,7 +34,7 @@ function contextBlock(attachments: GapAttachment[], accountNotes: string | undef
 }
 
 export async function runCoverageGapChatTurn(message: string, resumeSessionId: string | undefined, user: GapUser, attachments: GapAttachment[], accountNotes?: string): Promise<ScopedChatTurn> {
-  const server = new McpServer({ name: "boxwood-mcp-ts", version: "1.0.0" })
+  const server = newMcpServer()
   registerCoverageGapTools(server, user)
   return runScopedChatTurn(`${ contextBlock(attachments, accountNotes) }${ message }`, resumeSessionId, {
     toolNames: TOOL_NAMES,

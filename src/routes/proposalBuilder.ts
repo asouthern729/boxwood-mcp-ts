@@ -6,7 +6,7 @@ import path from "node:path"
 import auth0 from "../middleware/auth/auth0/index.js"
 import { recordDownload } from "../utils/downloadLog.js"
 import asyncHandler from "../middleware/async/index.js"
-import { fetchUserInfo } from "../utils/auth0.js"
+import { bearerToken, resolveUser } from "../utils/requestUser.js"
 import { PdfConverterUnavailableError, pdfForDocx } from "../utils/docxToPdf.js"
 import { ErrorResponse } from "../utils/errorResponse.js"
 import {
@@ -42,20 +42,11 @@ function viewerSub(req: Pick<Request, "auth0">): string {
   return sub
 }
 
-// Display name and email from Auth0 /userinfo (the access token doesn't carry them), cached per user
-// for an hour — only needed when a proposal is built.
-const userCache = new Map<string, { user: ProposalCreator; at: number }>()
-
+// Display name and email from the token's claims, else Auth0 /userinfo (src/utils/requestUser.ts).
 async function currentUser(req: Pick<Request, "auth0" | "headers">): Promise<ProposalCreator> {
   const sub = viewerSub(req)
-  const cached = userCache.get(sub)
-  if(cached && Date.now() - cached.at < 60 * 60 * 1000) return cached.user
-
-  const token = req.headers.authorization?.slice("Bearer ".length) ?? ""
-  const info = await fetchUserInfo(token)
-  const user = { sub, name: info.label ?? info.email ?? "Unknown", email: info.email ?? "" }
-  userCache.set(sub, { user, at: Date.now() })
-  return user
+  const info = await resolveUser(req.auth0!, bearerToken(req.headers), { needName: true })
+  return { sub, name: info.name ?? info.email ?? "Unknown", email: info.email ?? "" }
 }
 
 function withSize(entry: ProposalEntry) {

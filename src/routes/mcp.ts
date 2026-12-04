@@ -4,6 +4,7 @@ import { createServer } from "../mcpServer.js"
 import { verifyAccessToken } from "../utils/auth0.js"
 import { publicBaseUrl } from "../config/config.js"
 import { logger } from "../utils/logger.js"
+import { runWithUsageContext } from "../utils/usageLog.js"
 
 export const router = Router()
 
@@ -23,14 +24,17 @@ router.use("/mcp", async (req, res, next) => {
 
   try {
     req.auth0 = await verifyAccessToken(token)
-    next()
   } catch(error) {
     logger.warn({ err: error }, "Rejected invalid bearer token")
     res.status(401).header("WWW-Authenticate", WWW_AUTHENTICATE).json({
       error: "invalid_token",
       error_description: "The access token is invalid or expired"
     })
+    return
   }
+
+  // Tool calls on the server created below are logged against this caller (src/utils/usageLog.ts).
+  runWithUsageContext(req, "claude-ai", next)
 })
 
 router.post("/mcp", async (req, res) => {

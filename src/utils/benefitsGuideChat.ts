@@ -1,4 +1,4 @@
-import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js"
+import { newMcpServer } from "../mcpServer.js"
 import { registerBenefitsGuideTools } from "../tools/benefitsGuide.js"
 import type { GuideAttachment, GuideIntake, GuideUser } from "./benefitsGuideStore.js"
 import { runScopedChatTurn, type ScopedChatTurn } from "./scopedToolChat.js"
@@ -48,7 +48,7 @@ function contextBlock(attachments: GuideAttachment[], intake: GuideIntake | unde
 export async function runBenefitsGuideChatTurn(
   message: string, resumeSessionId: string | undefined, user: GuideUser, attachments: GuideAttachment[], intake?: GuideIntake
 ): Promise<ScopedChatTurn & { guideId: string | null }> {
-  const server = new McpServer({ name: "boxwood-mcp-ts", version: "1.0.0" })
+  const server = newMcpServer()
   const touched = { id: null as string | null }
   registerBenefitsGuideTools(server, user, touched)
   const turn = await runScopedChatTurn(`${ contextBlock(attachments, intake) }${ message }`, resumeSessionId, {

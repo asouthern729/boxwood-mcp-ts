@@ -2,13 +2,13 @@ import { appendFileSync, existsSync, mkdirSync, readdirSync, readFileSync } from
 import path from "node:path"
 import type { Request } from "express"
 import { stateDir } from "../config/config.js"
-import { fetchUserInfo } from "./auth0.js"
+import { bearerToken, resolveUser } from "./requestUser.js"
 import { logger } from "./logger.js"
 
 // One JSON line per document served, in <STATE_ROOT>/downloads/YYYY-MM.jsonl, so we can answer
 // "how many times was this downloaded, and by whom". nginx's access log has the path but no user and
-// only keeps 14 days. Names come from Auth0 /userinfo, which needs the downloader's own token, so
-// they're resolved here at download time rather than when a report is run later.
+// only keeps 14 days. Names come from the token's claims or Auth0 /userinfo (src/utils/requestUser.ts),
+// both needing the downloader's own token, so they're resolved here at download time.
 export type DownloadRecord = {
   at: string
   tool: string
@@ -19,26 +19,6 @@ export type DownloadRecord = {
 }
 
 const DOWNLOADS_DIR = () => stateDir("downloads")
-
-const nameCache = new Map<string, { name: string | null; at: number }>()
-const NAME_TTL_MS = 60 * 60 * 1000
-
-async function viewerName(req: Request, sub: string): Promise<string | null> {
-  const cached = nameCache.get(sub)
-  if(cached && Date.now() - cached.at < NAME_TTL_MS) return cached.name
-
-  // A failed lookup still records the download, just without a name (and isn't cached, so the next
-  // download retries).
-  try {
-    const token = req.headers.authorization?.slice("Bearer ".length) ?? ""
-    const { label } = await fetchUserInfo(token)
-    nameCache.set(sub, { name: label, at: Date.now() })
-    return label
-  } catch(error) {
-    logger.warn({ err: error, sub }, "[download] couldn't resolve name")
-    return null
-  }
-}
 
 // Downloads whose record is still waiting on the Auth0 name lookup, counted in downloadCounts so the
 // frontend's refetch right after a download already sees it.
@@ -60,7 +40,7 @@ export function recordDownload(req: Request, tool: string, filename: string): vo
         filename,
         format: path.extname(filename).slice(1).toLowerCase(),
         sub,
-        name: sub ? await viewerName(req, sub) : null
+        name: req.auth0 && sub ? (await resolveUser(req.auth0, bearerToken(req.headers), { needName: true })).name : null
       }
 
       mkdirSync(DOWNLOADS_DIR(), { recursive: true })
