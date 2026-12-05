@@ -3,6 +3,7 @@ import express from "express"
 import { hostHeaderValidation } from "@modelcontextprotocol/sdk/server/middleware/hostHeaderValidation.js"
 import { allowedHosts } from "./config/config.js"
 import { logger } from "./utils/logger.js"
+import { runReadOnlyQuery } from "./db.js"
 import errorHandler from "./middleware/error/index.js"
 import csp from "./middleware/csp/index.js"
 import inputSanitation from "./middleware/inputSanitation/index.js"
@@ -31,10 +32,31 @@ import { router as siteRouter } from "./routes/site.js"
 
 const app = express()
 
-// Liveness probe for the container HEALTHCHECK. Registered ahead of the Host-header check, which
-// would reject the probe's Host of 127.0.0.1 in production.
-app.get("/healthz", (_req, res) => {
-  res.type("text/plain").send("ok\n")
+// Health probe for the container HEALTHCHECK: healthy only if the database answers a one-row read of
+// afw_employee. Registered ahead of the Host-header check, which would reject the probe's Host of
+// 127.0.0.1 in production. The probe gives up after 3s, so the check does too, a little sooner.
+const HEALTH_DB_TIMEOUT_MS = 2_500
+
+app.get("/healthz", async (_req, res) => {
+  let timer: NodeJS.Timeout | undefined
+
+  try {
+    const rows = await Promise.race([
+      runReadOnlyQuery("SELECT empcode FROM afw_employee LIMIT 1"),
+      new Promise<never>((_resolve, reject) => {
+        timer = setTimeout(() => reject(new Error(`timed out after ${ HEALTH_DB_TIMEOUT_MS }ms`)), HEALTH_DB_TIMEOUT_MS)
+      })
+    ])
+
+    if(rows.length !== 1) throw new Error("afw_employee returned no rows")
+
+    res.type("text/plain").send("ok\n")
+  } catch(err) {
+    logger.error({ err }, "healthz: database check failed")
+    res.status(503).type("text/plain").send("db unavailable\n")
+  } finally {
+    clearTimeout(timer)
+  }
 })
 
 // What createMcpExpressApp({ allowedHosts }) sets up, done by hand so /healthz can come first.
