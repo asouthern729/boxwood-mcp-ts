@@ -13,7 +13,7 @@ import { stateDir } from "../config/config.js"
 // The wrapper, not the job, records the run so a job that crashes before writing anything still
 // shows up as failed.
 
-type Schedule = { days: "weekdays" | "first-of-month"; hour: number; minute: number }
+type Schedule = { days: "weekdays" | "fridays" | "first-of-month"; hour: number; minute: number }
 
 // Mirrors the crontab (times America/Chicago). Change both together.
 export const JOBS = {
@@ -23,7 +23,8 @@ export const JOBS = {
   "cl-renewal-summaries": { label: "CL Renewal Summaries", schedule: { days: "weekdays", hour: 9, minute: 0 } },
   "renewal-premium-summary-refresh": { label: "Renewal Premium Spreadsheet refresh", schedule: { days: "weekdays", hour: 9, minute: 0 } },
   "monthly-renewal-premium-summaries": { label: "Monthly Renewal Premium Spreadsheets", schedule: { days: "first-of-month", hour: 8, minute: 30 } },
-  "monthly-risk-profiles": { label: "Monthly Pre-Renewal Reviews", schedule: { days: "first-of-month", hour: 8, minute: 30 } }
+  "monthly-risk-profiles": { label: "Monthly Pre-Renewal Reviews", schedule: { days: "first-of-month", hour: 8, minute: 30 } },
+  "weekly-usage-report": { label: "Weekly Usage Report", schedule: { days: "fridays", hour: 17, minute: 0 } }
 } as const satisfies Record<string, { label: string; schedule: Schedule }>
 
 export type JobId = keyof typeof JOBS
@@ -111,7 +112,7 @@ function chicagoParts(date: Date): { year: number; month: number; day: number; h
 }
 
 // The instant a Chicago wall-clock time happens. Two passes settle the offset across a DST change.
-function chicagoToUtc(year: number, month: number, day: number, hour: number, minute: number): Date {
+export function chicagoToUtc(year: number, month: number, day: number, hour: number, minute: number): Date {
   const wall = Date.UTC(year, month - 1, day, hour, minute)
   let guess = wall
   for(let i = 0; i < 2; i++) {
@@ -125,6 +126,7 @@ function chicagoToUtc(year: number, month: number, day: number, hour: number, mi
 function runsOn(schedule: Schedule, year: number, month: number, day: number): boolean {
   if(schedule.days === "first-of-month") return day === 1
   const weekday = new Date(Date.UTC(year, month - 1, day)).getUTCDay()
+  if(schedule.days === "fridays") return weekday === 5
   return weekday >= 1 && weekday <= 5
 }
 
@@ -157,6 +159,7 @@ export function nextRun(schedule: Schedule, now: Date): Date | null {
 function scheduleLabel(schedule: Schedule): string {
   const hour12 = schedule.hour % 12 || 12
   const time = `${ hour12 }:${ String(schedule.minute).padStart(2, "0") }${ schedule.hour < 12 ? "am" : "pm" } CT`
+  if(schedule.days === "fridays") return `Fridays at ${ time }`
   return schedule.days === "weekdays" ? `Weekdays at ${ time }` : `1st of each month at ${ time }`
 }
 

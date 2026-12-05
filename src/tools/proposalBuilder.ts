@@ -7,6 +7,7 @@ import { logger } from "../utils/logger.js"
 import { getAttachment, getOwnedAttachment, markAttachmentsUsed, type ProposalAttachment } from "../utils/proposalAttachments.js"
 import { archiveProposal, readProposalManifest, type ProposalCreator } from "../utils/proposalBuilderArchive.js"
 import { buildProposal } from "../utils/proposalBuilderGenerate.js"
+import { noteScope } from "../utils/usageLog.js"
 
 const DOCX_MIME_TYPE = "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
 
@@ -48,6 +49,7 @@ export function registerProposalBuilderTool(server: McpServer, user: ProposalCre
       }
     },
     async ({ attachment_ids, proposal_filename, client_name, prepared_by, omit_sections }) => {
+      noteScope("uploaded")
       const refuse = (reason: string) => {
         logger.warn({ sub: user.sub, attachment_ids, proposal_filename, reason }, "proposal_builder refused")
         return errorResult(new Error(reason))

@@ -5,6 +5,7 @@ import { logger } from "../utils/logger.js"
 import type { GapAnalysis } from "../utils/coverageGapAnalysis.js"
 import { GapRefused, startGapAnalysis } from "../utils/coverageGapRun.js"
 import { getJob, listJobs, readFindings, type GapUser } from "../utils/coverageGapStore.js"
+import { noteScope } from "../utils/usageLog.js"
 
 // Coverage Gap (Andrew, 2026-11-25): the page's chat tools. Only registered on that chat's own
 // server (utils/coverageGapChat.ts), bound to the signed-in staff member — not on the general MCP
@@ -22,6 +23,7 @@ export function registerCoverageGapTools(server: McpServer, user: GapUser) {
       }
     },
     async ({ attachment_ids, notes, client_name }) => {
+      noteScope("uploaded")
       try {
         const entry = startGapAnalysis(user, attachment_ids, { notes, clientName: client_name })
         return textResult({ started: true, analysis_id: entry.id, message: "The gap analysis is running. It takes a few minutes; the Word report will appear in the list on this page." })
@@ -42,6 +44,7 @@ export function registerCoverageGapTools(server: McpServer, user: GapUser) {
       }
     },
     async ({ analysis_id }) => {
+      noteScope("uploaded")
       try {
         const entry = analysis_id ? getJob(analysis_id) : listJobs().find((j) => j.created_by.sub === user.sub)
         if(!entry || entry.created_by.sub !== user.sub) return errorResult(new Error("No gap analysis of yours was found."))

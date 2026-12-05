@@ -6,6 +6,7 @@ import { logger } from "../../utils/logger.js"
 import { errorResult, textResult } from "../../utils/mcpHelpers.js"
 import { downloadWindow, fetchPlRenewalChangeGroups } from "../../utils/plRenewalPremiumChange.js"
 import { archivePlRenewalChange } from "../../utils/plRenewalPremiumChangeArchive.js"
+import { noteCustomers } from "../../utils/usageLog.js"
 
 const DATE_ONLY_PATTERN = /^\d{4}-\d{2}-\d{2}$/
 const XLSX_MIME_TYPE = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
@@ -41,6 +42,8 @@ export function registerPlRenewalPremiumChangeTool(server: McpServer) {
 
         const workbooks = []
         const skipped = []
+
+        noteCustomers(groups.slice(0, MAX_WORKBOOKS_PER_CALL).map((group) => group.custid))
 
         for(const group of groups.slice(0, MAX_WORKBOOKS_PER_CALL)) {
           const archived = await archivePlRenewalChange(group)

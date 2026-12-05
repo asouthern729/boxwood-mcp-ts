@@ -5,6 +5,7 @@ import { realCertHolderCondition } from "../../utils/certificateDataQuality.js"
 import { systemEmployeeCondition } from "../../utils/employeeClassification.js"
 import { logger } from "../../utils/logger.js"
 import { errorResult, groupByKey, textResult } from "../../utils/mcpHelpers.js"
+import { noteCustomers, noteScope } from "../../utils/usageLog.js"
 
 const INCLUDE_OPTIONS = ["holder_history"] as const
 
@@ -203,6 +204,9 @@ export function registerCertificateLookupTool(server: McpServer) {
     async ({ crtid, custid, crtno, certformtype, holder_name, group_by, group_sort, sort, offset, include, limit }) => {
       try {
         if(group_by !== "none") {
+          // A grouped count over the book, unless it's scoped to one customer.
+          if(custid) noteCustomers([custid])
+          else noteScope("book")
           const dim = GROUP_BY_DIMENSIONS[group_by as GroupByDimension]
           const conditions: string[] = []
           const params: unknown[] = []
@@ -306,6 +310,7 @@ export function registerCertificateLookupTool(server: McpServer) {
         }
 
         const crtids = certificates.map((row) => row.crtid)
+        noteCustomers(certificates.map((row) => row.custid))
 
         const includedData: Partial<Record<Include, Map<string, unknown[]>>> = {}
 

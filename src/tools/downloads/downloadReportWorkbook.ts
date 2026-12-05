@@ -6,6 +6,7 @@ import { buildDownloadReportWorkbook } from "../../utils/downloadWorkbook.js"
 import { getDownload, storeDownload } from "../../utils/downloadStore.js"
 import { errorResult } from "../../utils/mcpHelpers.js"
 import { logger } from "../../utils/logger.js"
+import { noteScope } from "../../utils/usageLog.js"
 
 const XLSX_MIME_TYPE = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
 
@@ -30,6 +31,7 @@ export function registerDownloadReportWorkbookTool(server: McpServer) {
       }
     },
     async ({ report_token, verdicts }) => {
+      noteScope("book")
       try {
         const entry = getDownload(report_token)
 

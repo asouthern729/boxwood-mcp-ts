@@ -9,6 +9,7 @@ import { systemEmployeeCondition } from "../../utils/employeeClassification.js"
 import { agencyWallClockParts, bindableAgencyDate, formatTimestampColumn, mostRecentAgencySyncWindow } from "../../utils/localTime.js"
 import { logger } from "../../utils/logger.js"
 import { errorResult, groupByKey, textResult } from "../../utils/mcpHelpers.js"
+import { noteScope } from "../../utils/usageLog.js"
 
 const REPORT_JSON_MIME_TYPE = "application/json"
 
@@ -1458,6 +1459,7 @@ export function registerDownloadReportTool(server: McpServer) {
       }
     },
     async ({ since, until, csr_code, lookback_days, synced_since }) => {
+      noteScope("book")
       try {
         const defaultWindow = mostRecentAgencySyncWindow()
         const sinceDate = resolveWindowBound(since, () => defaultWindow.since)

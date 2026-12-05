@@ -4,6 +4,7 @@ import { runReadOnlyQuery } from "../db.js"
 import { systemEmployeeCondition } from "../utils/employeeClassification.js"
 import { logger } from "../utils/logger.js"
 import { errorResult, textResult } from "../utils/mcpHelpers.js"
+import { noteScope } from "../utils/usageLog.js"
 
 // Book (policy/premium) and claims metrics are always computed as two separate aggregate
 // queries and merged by key in JS, never joined into one query — joining afw_custlosshist
@@ -174,6 +175,7 @@ export function registerBookSummaryTool(server: McpServer) {
       }
     },
     async ({ group_by, producer_code, csr_code, carrier_code, typeofbus }) => {
+      noteScope("book")
       try {
         const dim = DIMENSIONS[group_by]
 

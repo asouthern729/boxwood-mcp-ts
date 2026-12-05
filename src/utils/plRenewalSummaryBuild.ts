@@ -19,6 +19,8 @@ export type PlRenewalSummaryBuild =
     kind: "ok"
     buffer: Buffer
     filename: string
+    // The AMS360 customer(s) the summary was built for, for the usage log.
+    custids: string[]
     clientName: string
     // "Last, First" for the tool page list and chat (the document itself prints clientName).
     clientSortName: string
@@ -117,5 +119,5 @@ export async function buildAndArchivePlRenewalSummary(filters: ClPolicyFilters):
   const { buffer, entry, ...built } = await buildPlRenewalSummary(resolution.matches, resolution.clientName, Boolean(filters.polno))
   archivePlRenewalSummary(buffer, entry)
 
-  return { kind: "ok", buffer, filename: entry.filename, ...built }
+  return { kind: "ok", buffer, filename: entry.filename, custids: [...new Set(resolution.matches.map((m) => m.custid))], ...built }
 }

@@ -5,6 +5,7 @@ import { storeDownload } from "../../utils/downloadStore.js"
 import { errorResult, textResult } from "../../utils/mcpHelpers.js"
 import { logger } from "../../utils/logger.js"
 import { buildAndArchivePlRenewalSummary } from "../../utils/plRenewalSummaryBuild.js"
+import { noteCustomers } from "../../utils/usageLog.js"
 
 const DOCX_MIME_TYPE = "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
 
@@ -33,6 +34,7 @@ export function registerPlRenewalSummaryTool(server: McpServer) {
 
         if(built.kind === "error") return errorResult(built.error)
         if(built.kind === "ambiguous") return textResult(built.payload)
+        noteCustomers(built.custids)
 
         const token = storeDownload(built.buffer, built.filename, DOCX_MIME_TYPE)
         const policyLabel = built.combining ? `${ built.polnos.length } policies: ${ built.polnos.join(", ") }` : `policy ${ built.polnos[0] }`

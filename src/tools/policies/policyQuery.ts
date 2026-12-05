@@ -4,6 +4,7 @@ import { runReadOnlyQuery } from "../../db.js"
 import { logger } from "../../utils/logger.js"
 import { errorResult, groupByKey, textResult } from "../../utils/mcpHelpers.js"
 import { SECTION_443_INCLUDE_OPTIONS, SECTION_443_INCLUDE_QUERIES } from "./policyQuerySection443Includes.js"
+import { noteCustomers } from "../../utils/usageLog.js"
 
 const INCLUDE_OPTIONS = [
   "transactions",
@@ -372,6 +373,7 @@ export function registerPolicyQueryTool(server: McpServer) {
         }
 
         const polids = policies.map((row) => row.polid)
+        noteCustomers(policies.map((row) => row.custid))
 
         const includedData: Partial<Record<Include, Map<string, unknown[]>>> = {}
 

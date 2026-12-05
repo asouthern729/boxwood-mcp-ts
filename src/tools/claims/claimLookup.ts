@@ -3,6 +3,7 @@ import * as z from "zod"
 import { runReadOnlyQuery } from "../../db.js"
 import { logger } from "../../utils/logger.js"
 import { errorResult, groupByKey, textResult } from "../../utils/mcpHelpers.js"
+import { noteCustomers } from "../../utils/usageLog.js"
 
 const INCLUDE_OPTIONS = ["loss_history", "payments", "contacts", "injured", "property_damage", "remarks", "risk_info"] as const
 
@@ -163,6 +164,7 @@ export function registerClaimLookupTool(server: McpServer) {
         }
 
         const claimids = claims.map((row) => row.claimid)
+        noteCustomers(claims.map((row) => row.custid))
 
         const includedData: Partial<Record<Include, Map<string, unknown[]>>> = {}
 

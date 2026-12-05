@@ -4,6 +4,7 @@ import { runReadOnlyQuery } from "../../db.js"
 import { realCertHolderCondition } from "../../utils/certificateDataQuality.js"
 import { logger } from "../../utils/logger.js"
 import { errorResult, groupByKey, textResult } from "../../utils/mcpHelpers.js"
+import { noteCustomers } from "../../utils/usageLog.js"
 
 const INCLUDE_OPTIONS = [
   "contacts",
@@ -256,6 +257,7 @@ export function registerCustomerLookupTool(server: McpServer) {
         }
 
         const custids = customers.map((row) => row.custid)
+        noteCustomers(custids)
 
         const includedData: Partial<Record<Include, Map<string, unknown[]>>> = {}
 

@@ -5,6 +5,7 @@ import { logger } from "../utils/logger.js"
 import type { Comparison } from "../utils/coverageComparisonAnalysis.js"
 import { ComparisonRefused, startComparison } from "../utils/coverageComparisonRun.js"
 import { getJob, listJobs, readFindings, type ComparisonUser } from "../utils/coverageComparisonStore.js"
+import { noteScope } from "../utils/usageLog.js"
 
 // CL Coverage Comparison (Andrew, 2026-11-22): the page's chat tools. Only registered on that
 // chat's own server (utils/coverageComparisonChat.ts), bound to the signed-in staff member — not
@@ -24,6 +25,7 @@ export function registerCoverageComparisonTools(server: McpServer, user: Compari
       }
     },
     async ({ attachment_ids, notes, client_name, set_a_label, set_b_label }) => {
+      noteScope("uploaded")
       try {
         const entry = startComparison(user, attachment_ids, { notes, clientName: client_name, setALabel: set_a_label, setBLabel: set_b_label })
         return textResult({ started: true, comparison_id: entry.id, message: "The comparison is running. It takes a few minutes; the Word document will appear in the list on this page." })
@@ -44,6 +46,7 @@ export function registerCoverageComparisonTools(server: McpServer, user: Compari
       }
     },
     async ({ comparison_id }) => {
+      noteScope("uploaded")
       try {
         const entry = comparison_id ? getJob(comparison_id) : listJobs().find((c) => c.created_by.sub === user.sub)
         if(!entry || entry.created_by.sub !== user.sub) return errorResult(new Error("No comparison of yours was found."))

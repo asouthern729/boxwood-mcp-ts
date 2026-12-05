@@ -3,6 +3,7 @@ import * as z from "zod"
 import { runReadOnlyQuery } from "../db.js"
 import { logger } from "../utils/logger.js"
 import { errorResult, textResult } from "../utils/mcpHelpers.js"
+import { noteScope } from "../utils/usageLog.js"
 
 const INCLUDE_OPTIONS = ["customers", "policies", "claims", "invoices"] as const
 
@@ -309,6 +310,7 @@ export function registerEmployeeLookupTool(server: McpServer) {
       }
     },
     async ({ empcode, name, status, is_producer, is_csr, sort, offset, include, include_limit, limit }) => {
+      noteScope("book")
       try {
         let sql: string
         let params: unknown[]

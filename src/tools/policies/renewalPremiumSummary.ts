@@ -3,6 +3,7 @@ import * as z from "zod"
 import { errorResult, textResult } from "../../utils/mcpHelpers.js"
 import { logger } from "../../utils/logger.js"
 import { generateRenewalPremiumSummary, NoCommercialPoliciesError } from "../../utils/renewalPremiumSummaryGenerate.js"
+import { noteCustomers } from "../../utils/usageLog.js"
 
 export function registerRenewalPremiumSummaryTool(server: McpServer) {
   server.registerTool(
@@ -34,6 +35,7 @@ export function registerRenewalPremiumSummaryTool(server: McpServer) {
           custid,
           renewalWithinDays: renewal_within_days
         })
+        noteCustomers([custid])
 
         if(result.status === "no_policies_in_window") {
           return textResult({

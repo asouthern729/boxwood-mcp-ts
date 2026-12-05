@@ -3,6 +3,7 @@ import * as z from "zod"
 import { runReadOnlyQuery } from "../../db.js"
 import { logger } from "../../utils/logger.js"
 import { errorResult, textResult } from "../../utils/mcpHelpers.js"
+import { noteScope } from "../../utils/usageLog.js"
 
 // polsubtype = 'S' is a marketing/submission shell, not a real bound term (see policies SKILL.md) —
 // excluded unconditionally, regardless of include_already_renewed below.
@@ -93,6 +94,7 @@ export function registerUpcomingRenewalsTool(server: McpServer) {
       }
     },
     async ({ within_days, start_date, end_date, producer_code, csr_code, carrier_code, typeofbus, book_type, include_already_renewed, group_by, limit, offset }) => {
+      noteScope("book")
       try {
         if((start_date && !end_date) || (end_date && !start_date)) {
           return errorResult(new Error("Pass both start_date and end_date together, not just one."))

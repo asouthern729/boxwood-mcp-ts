@@ -5,6 +5,7 @@ import { logger } from "../utils/logger.js"
 import { GuideRefused, saveAnswers, startBuild, startDraft } from "../utils/benefitsGuideRun.js"
 import { CREDITABLE, PAY_BASES, getJob, listJobs, type GuideEntry, type GuideUser } from "../utils/benefitsGuideStore.js"
 import { COMPLIANCE_NOTICE } from "../utils/benefitsGuideAnalysis.js"
+import { noteScope } from "../utils/usageLog.js"
 
 // Employee Benefits Guide (Andrew, 2026-11-28): the Benefits page chat's tools, registered only on
 // that chat's own server (utils/benefitsGuideChat.ts) and bound to the signed-in staff member.
@@ -70,6 +71,7 @@ export function registerBenefitsGuideTools(server: McpServer, user: GuideUser, t
       }
     },
     async ({ attachment_ids, intake }) => {
+      noteScope("uploaded")
       try {
         const entry = startDraft(user, attachment_ids, intake ?? {})
         touched.id = entry.id
@@ -87,6 +89,7 @@ export function registerBenefitsGuideTools(server: McpServer, user: GuideUser, t
       inputSchema: { guide_id: z.string().optional() }
     },
     async ({ guide_id }) => {
+      noteScope("uploaded")
       const entry = guide_id ? getJob(guide_id) : listJobs().find((j) => j.created_by.sub === user.sub)
       if(!entry || entry.created_by.sub !== user.sub) return errorResult(new Error("No guide of yours was found."))
       touched.id = entry.id
@@ -104,6 +107,7 @@ export function registerBenefitsGuideTools(server: McpServer, user: GuideUser, t
       }
     },
     async ({ guide_id, answers }) => {
+      noteScope("uploaded")
       try {
         const entry = saveAnswers(user, guide_id, answers)
         touched.id = entry.id
@@ -124,6 +128,7 @@ export function registerBenefitsGuideTools(server: McpServer, user: GuideUser, t
       }
     },
     async ({ guide_id, answers }) => {
+      noteScope("uploaded")
       try {
         const entry = startBuild(user, guide_id, answers ?? {})
         touched.id = entry.id

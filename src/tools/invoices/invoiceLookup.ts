@@ -3,6 +3,7 @@ import * as z from "zod"
 import { runReadOnlyQuery } from "../../db.js"
 import { logger } from "../../utils/logger.js"
 import { errorResult, groupByKey, textResult } from "../../utils/mcpHelpers.js"
+import { noteCustomers } from "../../utils/usageLog.js"
 
 const INCLUDE_OPTIONS = ["activity"] as const
 
@@ -143,6 +144,7 @@ export function registerInvoiceLookupTool(server: McpServer) {
         }
 
         const polids = invoices.map((row) => row.polid).filter((id) => id !== null)
+        noteCustomers(invoices.map((row) => row.custid))
 
         const includedData: Partial<Record<Include, Map<string, unknown[]>>> = {}
 

@@ -5,6 +5,7 @@ import { logger } from "../utils/logger.js"
 import type { PolicyCheckFindings } from "../utils/policyCheckAnalysis.js"
 import { CheckRefused, startCheck } from "../utils/policyCheckRun.js"
 import { getCheck, listChecks, readFindings, type PolicyCheckUser } from "../utils/policyCheckStore.js"
+import { noteScope } from "../utils/usageLog.js"
 
 // Policy Check (Andrew, 2026-11-22): the Policy Check page's chat tools. Only registered on that
 // chat's own server (utils/policyCheckChat.ts), bound to the signed-in staff member — not on the
@@ -24,6 +25,7 @@ export function registerPolicyCheckTools(server: McpServer, user: PolicyCheckUse
       }
     },
     async ({ attachment_ids, notes, client_name }) => {
+      noteScope("uploaded")
       try {
         const entry = startCheck(user, attachment_ids, { notes, clientName: client_name })
         return textResult({ started: true, check_id: entry.id, message: "The check is running. It takes a few minutes; the report will appear in the list on this page." })
@@ -44,6 +46,7 @@ export function registerPolicyCheckTools(server: McpServer, user: PolicyCheckUse
       }
     },
     async ({ check_id }) => {
+      noteScope("uploaded")
       try {
         const entry = check_id ? getCheck(check_id) : listChecks().find((c) => c.created_by.sub === user.sub)
         if(!entry || entry.created_by.sub !== user.sub) return errorResult(new Error("No check of yours was found."))

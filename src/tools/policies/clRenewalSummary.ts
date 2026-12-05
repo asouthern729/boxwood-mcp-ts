@@ -8,6 +8,7 @@ import { splitBondOnly } from "../../utils/policyLineOfBusiness.js"
 import { logger } from "../../utils/logger.js"
 import { resolveClPolicies } from "../../utils/clPolicyData.js"
 import { generateClRenewalSummary } from "../../utils/clRenewalSummaryGenerate.js"
+import { noteCustomers } from "../../utils/usageLog.js"
 
 const DOCX_MIME_TYPE = "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
 
@@ -37,6 +38,7 @@ export function registerClRenewalSummaryTool(server: McpServer) {
 
         if(resolution.kind === "error") return errorResult(resolution.error)
         if(resolution.kind === "ambiguous") return textResult(resolution.payload)
+        noteCustomers(resolution.matches.map((m) => m.custid))
 
         const { clientName } = resolution
         // Bonds have no coverage records in AMS360: left out, and never a document on their own.

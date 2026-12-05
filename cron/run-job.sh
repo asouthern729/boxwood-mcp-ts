@@ -4,7 +4,7 @@
 # recorded for its tool page (recordJobRun.ts) and a non-zero exit emails the log tail (sendAlert.ts).
 #
 #   run-job.sh morning-download | premium-change | renewal-summary | cl-renewal-summaries |
-#              renewal-premium-summary-refresh | monthly
+#              renewal-premium-summary-refresh | monthly | weekly-usage-report
 set -uo pipefail
 cd /app
 
@@ -50,7 +50,9 @@ case "${1:-}" in
     risk_code=$?
     [ "$code" -ne 0 ] && exit "$code"
     exit "$risk_code" ;;
+  weekly-usage-report)
+    run weekly-usage-report usage-report/weekly-usage-report.log tsx scripts/weeklyUsageReport.ts ;;
   *)
-    echo "usage: $0 morning-download|premium-change|renewal-summary|cl-renewal-summaries|renewal-premium-summary-refresh|monthly" >&2
+    echo "usage: $0 morning-download|premium-change|renewal-summary|cl-renewal-summaries|renewal-premium-summary-refresh|monthly|weekly-usage-report" >&2
     exit 2 ;;
 esac

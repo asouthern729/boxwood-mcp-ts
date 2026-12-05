@@ -5,6 +5,7 @@ import { resolveSince, resolveUntil } from "../../utils/dateRange.js"
 import { systemEmployeeCondition } from "../../utils/employeeClassification.js"
 import { logger } from "../../utils/logger.js"
 import { errorResult, textResult } from "../../utils/mcpHelpers.js"
+import { noteCustomers, noteScope } from "../../utils/usageLog.js"
 
 const DOMAIN_OPTIONS = ["policy_transaction", "policy", "claim", "invoice", "activity"] as const
 
@@ -174,6 +175,10 @@ export function registerActivityFeedTool(server: McpServer) {
           hasMore = true
           rows = rows.slice(0, limit)
         }
+
+        // Scoped to a customer or policy it's about that account; otherwise it's a feed over the book.
+        if(custid || polid) noteCustomers(rows.map((row) => row.custid))
+        else noteScope("book")
 
         const response: { breakdown?: Record<string, unknown>[]; results: unknown[]; has_more: boolean } = {
           results: rows,

@@ -9,6 +9,7 @@ CRON_TZ=America/Chicago
 0 9 * * 1-5   /app/cron/run-job.sh cl-renewal-summaries
 0 9 * * 1-5   /app/cron/run-job.sh renewal-premium-summary-refresh
 30 8 1 * *    /app/cron/run-job.sh monthly
+0 17 * * 5    /app/cron/run-job.sh weekly-usage-report
 
 # Keep 30 days of dated download reports.
 15 8 * * *    find /var/lib/boxwood-mcp/output/download-report -maxdepth 1 -type f -name '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]_download_report.xlsx' -mtime +30 -delete
