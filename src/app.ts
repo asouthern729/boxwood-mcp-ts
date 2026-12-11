@@ -37,6 +37,13 @@ const app = express()
 // 127.0.0.1 in production. The probe gives up after 3s, so the check does too, a little sooner.
 const HEALTH_DB_TIMEOUT_MS = 2_500
 
+// Docker never restarts a container for being unhealthy, only when its process exits. So if the
+// database check has failed without a break for this long (the probe runs every 30s), exit and let
+// `restart: unless-stopped` start a fresh process with a fresh pool. Postgres being down outright
+// would just restart-loop us, which is harmless and shows up in the host watchdog's alerts.
+const HEALTH_EXIT_AFTER_MS = 3 * 60_000
+let healthFailingSince: number | undefined
+
 app.get("/healthz", async (_req, res) => {
   let timer: NodeJS.Timeout | undefined
 
@@ -50,10 +57,19 @@ app.get("/healthz", async (_req, res) => {
 
     if(rows.length !== 1) throw new Error("afw_employee returned no rows")
 
+    healthFailingSince = undefined
     res.type("text/plain").send("ok\n")
   } catch(err) {
-    logger.error({ err }, "healthz: database check failed")
+    healthFailingSince ??= Date.now()
+    const failingForMs = Date.now() - healthFailingSince
+    logger.error({ err, failingForMs }, "healthz: database check failed")
     res.status(503).type("text/plain").send("db unavailable\n")
+
+    if(failingForMs >= HEALTH_EXIT_AFTER_MS) {
+      logger.fatal({ failingForMs }, "healthz: database unreachable for too long; exiting so Docker restarts the container")
+      // Give pino's transport worker a moment to flush the line above.
+      setTimeout(() => process.exit(1), 500)
+    }
   } finally {
     clearTimeout(timer)
   }
