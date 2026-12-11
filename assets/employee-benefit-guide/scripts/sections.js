@@ -38,13 +38,19 @@ function cover(ctx) {
   if (ctx.employerLogo) { const s = B.pngSize(ctx.employerLogo); const w = 235; e.push(new Paragraph({ spacing: { before: 0, after: 220 }, children: [img(ctx.employerLogo, w, Math.round(w * s.h / s.w), { title: `${emp.name} logo`, desc: `${emp.name} logo` })] })); }
   e.push(tiles([
     { eyebrow: 'OPEN ENROLLMENT BEGINS', big: en.opens, sub: 'Review your options in this guide' },
-    { eyebrow: 'OPEN ENROLLMENT ENDS', big: en.closes, sub: `Make your elections in ${(en.system && en.system.name) || 'the enrollment system'}` },
+    { eyebrow: 'OPEN ENROLLMENT ENDS', big: en.closes, sub: `Make elections in ${(en.system && en.system.name) || 'the enrollment system'}` },
     { eyebrow: 'NEW ELECTIONS EFFECTIVE', big: en.effective, sub: `Your ${py.year_label} benefits begin` },
-  ], { cols: 3, bigSize: 30, padV: 160 }), spacer(260));
-  e.push(new Paragraph({ spacing: { before: 0, after: 60 }, children: [new TextRun({ text: 'PRESENTED BY', font: 'Arial', bold: true, color: C.mu, size: 15, characterSpacing: 60 })] }));
-  const bs = B.pngSize(ctx.agencyLogo);
-  e.push(new Paragraph({ spacing: { before: 0, after: 40 }, children: [img(ctx.agencyLogo, 200, Math.round(200 * bs.h / bs.w), { title: 'Agency logo', desc: 'Agency logo' })] }), small(ctx.cfg.agency.website, { after: 0 }));
+  ], { cols: 3, bigSize: 30, padV: 160, eyeAfter: 100 }), spacer(260));
   return e;
+}
+// "Presented by" sits in the cover's first-page footer so it stays at the bottom of the page however tall the cover runs
+function coverFooter(ctx) {
+  const bs = B.pngSize(ctx.agencyLogo);
+  return [
+    new Paragraph({ spacing: { before: 0, after: 60 }, children: [new TextRun({ text: 'PRESENTED BY', font: 'Arial', bold: true, color: C.mu, size: 15, characterSpacing: 60 })] }),
+    new Paragraph({ spacing: { before: 0, after: 40 }, children: [img(ctx.agencyLogo, 200, Math.round(200 * bs.h / bs.w), { title: 'Agency logo', desc: 'Agency logo' })] }),
+    small(ctx.cfg.agency.website, { after: 0 }),
+  ];
 }
 function welcome(ctx) {
   const { cfg, r } = ctx; const w = cfg.welcome || {}, en = cfg.enrollment, emp = cfg.employer, py = cfg.plan_year;
@@ -62,7 +68,7 @@ function welcome(ctx) {
     { eyebrow: 'STEP TWO', big: en.closes_short || en.closes, label: 'Open enrollment ends', fill: C.tint },
     { eyebrow: 'COVERAGE STARTS', big: en.effective_short || en.effective, label: 'New elections effective', fill: C.tint },
     { eyebrow: 'LIFE EVENTS', big: `${en.life_event_days || 30} days`, label: 'to notify HR of a qualifying event', fill: C.alt },
-  ], { cols: 4, bigSize: 34, lsize: 17, padV: 150 }), spacer(160));
+  ], { cols: 4, bigSize: 34, lsize: 17, padV: 150, eyeAfter: 100 }), spacer(160));
   e.push(callout(w.callout_title || 'Why open enrollment matters', (w.callout || [
     'Open enrollment allows employees to make changes to their benefits without experiencing a Qualified Life Event as defined by the IRS. The decisions you make during open enrollment can have a significant impact on your life and finances, so it is important to weigh your options carefully.',
     'If you have questions about any of the benefits mentioned in this guide, please don\u2019t hesitate to reach out to HR.']).map(r), { fill: C.alt }), spacer(160));
@@ -121,7 +127,7 @@ function planCards(sec) {
   const n = sec.plans.length, w = Math.floor(W / n), colors = [C.dk, C.green, C.mu, C.lt];
   const hdr = (p, i) => new TableCell({ width: { size: w, type: WidthType.DXA }, shading: fill(p.color ? B.colorOf(p.color) : colors[i % 4]), borders: gutter('FFFFFF', 30), margins: { top: 160, bottom: 140, left: 180, right: 140 },
     children: [new Paragraph({ spacing: { before: 0, after: 40 }, children: [new TextRun({ text: p.name, font: 'Arial', bold: true, color: C.white, size: 26 })] }), new Paragraph({ spacing: { before: 0, after: 0, line: 232 }, children: [new TextRun({ text: p.network || '', font: 'Arial', color: C.white, size: 16 })] })] });
-  const m = (label, val) => [new Paragraph({ spacing: { before: 0, after: 10 }, children: [new TextRun({ text: label.toUpperCase(), font: 'Arial', bold: true, color: C.mu, size: 14, characterSpacing: 20 })] }), new Paragraph({ spacing: { before: 0, after: 0 }, children: [new TextRun({ text: val, font: 'Arial', bold: true, color: C.dk, size: 21 })] })];
+  const m = (label, val) => [new Paragraph({ spacing: { before: 0, after: 60 }, children: [new TextRun({ text: label.toUpperCase(), font: 'Arial', bold: true, color: C.mu, size: 14, characterSpacing: 20 })] }), new Paragraph({ spacing: { before: 0, after: 0 }, children: [new TextRun({ text: val, font: 'Arial', bold: true, color: C.dk, size: 21 })] })];
   const mc = arr => new TableCell({ width: { size: w, type: WidthType.DXA }, shading: fill(C.alt), borders: gutter('FFFFFF', 30), margins: { top: 90, bottom: 90, left: 180, right: 140 }, children: arr });
   const rows = [new TableRow({ cantSplit: true, children: sec.plans.map(hdr) })];
   (sec.cards || []).filter(c => c.guide !== false).forEach(c => rows.push(new TableRow({ cantSplit: true, children: sec.plans.map((_, i) => mc(m(c.label, c.values[i] || ''))) })));
@@ -184,4 +190,4 @@ function notes(sec, ctx) {
   for (let i = 0; i < 22; i++) e.push(new Paragraph({ spacing: { before: 0, after: 0, line: 520, lineRule: 'exact' }, border: { bottom: { style: BorderStyle.SINGLE, size: 4, color: C.bd, space: 1 } }, children: [] }));
   return e;
 }
-module.exports = { cover, welcome, contents, eligibility, glance, medical, generic, cost, contacts, notes, contributionsTable, DEFAULT_BLURBS, DEFAULT_TITLES, NO_NUMBER };
+module.exports = { cover, coverFooter, welcome, contents, eligibility, glance, medical, generic, cost, contacts, notes, contributionsTable, DEFAULT_BLURBS, DEFAULT_TITLES, NO_NUMBER };

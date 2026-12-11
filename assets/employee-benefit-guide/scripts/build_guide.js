@@ -79,7 +79,7 @@ const yr = cfg.plan_year.year_label.replace(/\u2013|-/g, '-');
 const mkDoc = (title, children, o) => new Document({ creator: ag.name, title, compatibility: { version: 15 }, styles, numbering,
   sections: [{ properties: { titlePage: !!o.titlePage, page: { size: { width: 12240, height: 15840 }, margin: o.margin }, },
     headers: o.header ? { default: o.header, first: new Header({ children: [new Paragraph({ children: [] })] }) } : undefined,
-    footers: { default: o.footer, first: o.titlePage ? new Footer({ children: [new Paragraph({ children: [] })] }) : undefined }, children }] });
+    footers: { default: o.footer, first: o.titlePage ? new Footer({ children: o.firstFooter || [new Paragraph({ children: [] })] }) : undefined }, children }] });
 // Boxwood tools app: bookmark renumbering (was fix_bookmarks.py) done here with jszip, since the
 // server image has no Python. Same rule: each bookmarkStart gets the next id, its bookmarkEnd the same.
 async function save(doc, name) {
@@ -93,7 +93,7 @@ async function save(doc, name) {
   console.log('wrote', out); return out; }
 
 (async () => {
-  if (only !== 'overview') await save(mkDoc(`${cfg.employer.name} ${yr} Employee Benefits Guide`, body, { titlePage: true, margin: { top: 1080, right: 900, bottom: 1000, left: 900, header: 450, footer: 420 }, header: mkHeader(`${yr} EMPLOYEE BENEFITS GUIDE`), footer: mkFooter() }), `${slug}_${yr}_Benefits_Guide.docx`);
+  if (only !== 'overview') await save(mkDoc(`${cfg.employer.name} ${yr} Employee Benefits Guide`, body, { titlePage: true, firstFooter: S.coverFooter(ctx), margin: { top: 1080, right: 900, bottom: 1000, left: 900, header: 450, footer: 420 }, header: mkHeader(`${yr} EMPLOYEE BENEFITS GUIDE`), footer: mkFooter() }), `${slug}_${yr}_Benefits_Guide.docx`);
   if (only !== 'guide') await save(mkDoc(`${cfg.employer.name} ${yr} Benefits at a Glance`, O.overviewElements(cfg, ctx), { margin: { top: 800, right: 900, bottom: 800, left: 900, header: 400, footer: 380 }, footer: mkFooter('Employee overview') }), `${slug}_${yr}_Benefits_Overview.docx`);
   if (warnings.length) { console.log('\nWARNINGS:'); warnings.forEach(w => console.log(' - ' + w)); }
 })();

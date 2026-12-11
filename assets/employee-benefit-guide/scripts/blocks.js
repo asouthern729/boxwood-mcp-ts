@@ -39,7 +39,7 @@ function timeline(items) {
   const n = items.length, w = Math.floor(W / n);
   return mkTable(Array(n).fill(w), [new TableRow({ cantSplit: true, children: items.map(it => new TableCell({
     width: { size: w, type: WidthType.DXA }, shading: fill(colorOf(it.color)), borders: gutter('FFFFFF', 30), margins: { top: 140, bottom: 140, left: 180, right: 140 },
-    children: [new Paragraph({ spacing: { before: 0, after: 30 }, children: [new TextRun({ text: it.label || '', font: 'Arial', bold: true, color: C.tint, size: 15, characterSpacing: 30 })] }),
+    children: [new Paragraph({ spacing: { before: 0, after: 60 }, children: [new TextRun({ text: it.label || '', font: 'Arial', bold: true, color: C.tint, size: 15, characterSpacing: 30 })] }),
       new Paragraph({ spacing: { before: 0, after: 30 }, children: [new TextRun({ text: it.title || '', font: 'Arial', bold: true, color: C.white, size: 26 })] }),
       new Paragraph({ spacing: { before: 0, after: 0, line: 236 }, children: [new TextRun({ text: it.text || '', font: 'Arial', color: C.white, size: 17 })] })] })) })]);
 }

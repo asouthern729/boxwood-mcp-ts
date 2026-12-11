@@ -165,11 +165,11 @@ function tiles(items, o = {}) {
       const it = slice[k];
       if (!it) return new TableCell({ width: { size: w, type: WidthType.DXA }, borders: gutter(), children: [new Paragraph({ children: [] })] });
       const kids = [];
-      if (it.eyebrow) kids.push(new Paragraph({ spacing: { before: 0, after: 30 }, children: [new TextRun({ text: it.eyebrow, font: 'Arial', bold: true, color: it.eyeColor || C.green, size: 15, characterSpacing: 30 })] }));
-      if (it.big) kids.push(new Paragraph({ alignment: o.center ? AlignmentType.CENTER : undefined, spacing: { before: 0, after: 20, line: 240 }, children: [new TextRun({ text: it.big, font: 'Arial', bold: true, color: it.bigColor || C.dk, size: it.bigSize || o.bigSize || 36 })] }));
+      if (it.eyebrow) kids.push(new Paragraph({ spacing: { before: 0, after: o.eyeAfter ?? 60 }, children: [new TextRun({ text: it.eyebrow, font: 'Arial', bold: true, color: it.eyeColor || C.green, size: 15, characterSpacing: 30 })] }));
+      if (it.big) kids.push(new Paragraph({ alignment: o.center ? AlignmentType.CENTER : undefined, spacing: { before: it.eyebrow ? 0 : (o.bigBefore ?? 80), after: 20, line: 240 }, children: [new TextRun({ text: it.big, font: 'Arial', bold: true, color: it.bigColor || C.dk, size: it.bigSize || o.bigSize || 36 })] }));
       if (it.label) kids.push(new Paragraph({ alignment: o.center ? AlignmentType.CENTER : undefined, spacing: { before: 0, after: 20, line: 240 }, children: rich(it.label, { size: o.lsize || 18, color: it.lcolor || C.body, b: true }) }));
       if (it.sub) (Array.isArray(it.sub) ? it.sub : [it.sub]).forEach(s => kids.push(s instanceof Paragraph ? s : new Paragraph({ alignment: o.center ? AlignmentType.CENTER : undefined, spacing: { before: 0, after: 20, line: 236 }, children: rich(s, { size: o.ssize || 16, color: it.scolor || C.mu }) })));
-      return new TableCell({ width: { size: w, type: WidthType.DXA }, shading: fill(it.fill || o.fill || C.tint), borders: gutter('FFFFFF', 30), verticalAlign: VerticalAlign.CENTER,
+      return new TableCell({ width: { size: w, type: WidthType.DXA }, shading: fill(it.fill || o.fill || C.tint), borders: gutter('FFFFFF', 30), verticalAlign: o.valign || VerticalAlign.TOP,
         margins: { top: o.padV ?? 140, bottom: o.padV ?? 140, left: 160, right: 140 }, children: kids });
     }) }));
   }
