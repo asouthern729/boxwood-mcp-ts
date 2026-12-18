@@ -55,7 +55,8 @@ function combineSum(values: (number | null)[]): number | null {
 }
 
 // The manifest's last_refresh_reason, e.g. "1 current premium updated, 2 renewal premiums added".
-// Renewal only ever fills a blank cell, so it's always "added"; Current replaces a value, so "updated".
+// Renewal fills a blank cell (or replaces the tool's own $0 placeholder), so it's "added"; Current
+// replaces a value, so "updated".
 function refreshReason(changes: RenewalPremiumSummaryRefreshChange[]): string {
   const count = (field: "current" | "renewal") => changes.filter((c) => c.field === field).length
   const phrase = (n: number, noun: string, verb: string) => `${ n } ${ noun }${ n === 1 ? "" : "s" } ${ verb }`
@@ -167,12 +168,15 @@ export async function refreshRenewalPremiumSummary(filename: string, options: Re
       cellMapEntry.current = lastWrittenCurrent
     }
 
-    // Renewal is left blank for hand entry until a successor term's premium is actually known, and
-    // only ever fills a cell that's still genuinely blank — never overwrites anything already there
-    // (an employee's entry, or what the tool itself wrote earlier), even if AMS360's figure changes.
-    if(eReading.kind === "blank" && freshRenewal !== null) {
-      edits.push({ ref: `E${ row }`, value: freshRenewal })
-      changes.push({ row, polnos, field: "renewal", old_value: null, new_value: freshRenewal })
+    // Renewal is left blank for hand entry until a successor term exists, and only ever fills a cell
+    // that's still genuinely blank — never overwrites anything already there (an employee's entry,
+    // or what the tool itself wrote earlier), even if AMS360's figure changes. One exception: a $0
+    // the tool wrote for a renewal term with no premium on it yet (computeCurrentRenewal) gives way
+    // to a real premium once AMS360 has one, while the cell still holds exactly that $0.
+    const toolWroteZero = cellMapEntry.renewal === 0 && eReading.kind === "number" && eReading.value === 0
+    if((eReading.kind === "blank" && freshRenewal !== null) || (toolWroteZero && freshRenewal !== null && freshRenewal !== 0)) {
+      edits.push({ ref: `E${ row }`, value: freshRenewal! })
+      changes.push({ row, polnos, field: "renewal", old_value: eReading.kind === "blank" ? null : 0, new_value: freshRenewal! })
       cellMapEntry.renewal = freshRenewal
     } else if(cellMapEntry.renewal === undefined) {
       cellMapEntry.renewal = eReading.kind === "number" ? eReading.value : null

@@ -35,7 +35,9 @@ const ACCOUNT_POLICIES_QUERY = `
       p.changeddate
     ) AS premium_as_of,
     lasttxn.annualizedpremium AS last_written_premium,
-    successor.fulltermpremium AS successor_fulltermpremium
+    successor.fulltermpremium AS successor_fulltermpremium,
+    successor.last_written_premium AS successor_last_written_premium,
+    successor.polid AS successor_polid
   FROM afw_basicpolinfo p
   LEFT JOIN afw_customer c ON c.custid = p.custid
   LEFT JOIN afw_company co ON co.cocode = p.cocode
@@ -48,7 +50,14 @@ const ACCOUNT_POLICIES_QUERY = `
     LIMIT 1
   ) lasttxn ON true
   LEFT JOIN LATERAL (
-    SELECT s.fulltermpremium
+    -- Its last non-zero transaction premium too: a renewal term's header can read 0 while its own
+    -- transaction carries the real premium, the same gap as Current's (see last_written_premium).
+    SELECT s.polid, s.fulltermpremium,
+      (SELECT t.annualizedpremium
+        FROM afw_policytransaction t
+        WHERE t.polid = s.polid AND t.annualizedpremium IS NOT NULL AND t.annualizedpremium != 0
+        ORDER BY t.effdate DESC, t.changeddate DESC
+        LIMIT 1) AS last_written_premium
     FROM afw_basicpolinfo s
     WHERE s.priorpolid = p.polid AND s.status != 'D'
     ORDER BY s.poleffdate DESC
@@ -77,6 +86,8 @@ type AccountPolicy = {
   premium_as_of: string | null
   last_written_premium: string | number | null
   successor_fulltermpremium: string | number | null
+  successor_last_written_premium: string | number | null
+  successor_polid: string | null
 }
 
 function formatDate(value: string | null): string {

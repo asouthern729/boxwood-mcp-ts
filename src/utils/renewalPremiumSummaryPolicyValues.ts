@@ -27,7 +27,9 @@ export const ACCOUNT_POLICY_PREMIUMS_QUERY = `
     -- the client's actual, already-known Renewal premium, which the template otherwise always
     -- leaves blank for hand entry. Only ever the most recently effective successor, in the rare case
     -- more than one somehow exists.
-    successor.fulltermpremium AS successor_fulltermpremium
+    successor.fulltermpremium AS successor_fulltermpremium,
+    successor.last_written_premium AS successor_last_written_premium,
+    successor.polid AS successor_polid
   FROM afw_basicpolinfo p
   LEFT JOIN LATERAL (
     SELECT t.annualizedpremium
@@ -40,7 +42,14 @@ export const ACCOUNT_POLICY_PREMIUMS_QUERY = `
     LIMIT 1
   ) lasttxn ON true
   LEFT JOIN LATERAL (
-    SELECT s.fulltermpremium
+    -- Its last non-zero transaction premium too: a renewal term's header can read 0 while its own
+    -- transaction carries the real premium, the same gap as Current's (see last_written_premium).
+    SELECT s.polid, s.fulltermpremium,
+      (SELECT t.annualizedpremium
+        FROM afw_policytransaction t
+        WHERE t.polid = s.polid AND t.annualizedpremium IS NOT NULL AND t.annualizedpremium != 0
+        ORDER BY t.effdate DESC, t.changeddate DESC
+        LIMIT 1) AS last_written_premium
     FROM afw_basicpolinfo s
     WHERE s.priorpolid = p.polid AND s.status != 'D'
     ORDER BY s.poleffdate DESC
@@ -60,6 +69,8 @@ export type AccountPolicyPremiums = {
   fulltermpremium: string | number | null
   last_written_premium: string | number | null
   successor_fulltermpremium: string | number | null
+  successor_last_written_premium: string | number | null
+  successor_polid: string | null
 }
 
 // AMS360's synced money-shaped fields are inconsistently text vs. numeric — returns a real number
@@ -81,14 +92,18 @@ export type PolicyCurrentRenewal = {
 }
 
 // Same Current/Renewal derivation as the full-generation tool (fulltermpremium, falling back to the
-// last real transaction premium when the header itself reads 0/null; Renewal only ever comes from an
-// already-bound successor term's own fulltermpremium, never invented).
+// last real transaction premium when the header itself reads 0/null). Renewal only ever comes from an
+// already-bound successor term, never invented: its fulltermpremium, else its own last non-zero
+// transaction premium, else $0 — a renewal term in AMS360 with no premium on it reads $0, not blank
+// (Andrew, 2026-12-18). null only while there's no successor term at all.
 export function computeCurrentRenewal(policy: AccountPolicyPremiums): PolicyCurrentRenewal {
   const rawCurrent = toNumber(policy.fulltermpremium)
   const fallbackCurrent = toNumber(policy.last_written_premium)
   const usedFallback = (rawCurrent === null || rawCurrent === 0) && fallbackCurrent !== null && fallbackCurrent !== 0
   const current = usedFallback ? fallbackCurrent : rawCurrent
-  const renewal = toNumber(policy.successor_fulltermpremium) || null
+  const renewal = policy.successor_polid
+    ? toNumber(policy.successor_fulltermpremium) || toNumber(policy.successor_last_written_premium) || 0
+    : null
 
   return { current, renewal, usedFallback, fallbackAmount: usedFallback ? fallbackCurrent : null }
 }

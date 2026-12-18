@@ -20,7 +20,10 @@ import { readCells, type CellReading } from "./xlsxCellPatch.js"
 // - A Total row always, even on a single line (Andrew, 2026-12-18), styled apart by dataTable. A
 //   column's total only prints once every row has that figure, so no partial total reaches a client:
 //   until then the Renewal total reads "Renewals pending" (Andrew, 2026-12-18 — the same as the tools
-//   app's spreadsheet preview), and Current/% Change read "—".
+//   app's spreadsheet preview), and Current/% Change read "—". A line with a $0 Current and no
+//   renewal yet doesn't hold up the Renewal total: it's a policy with no premium in AMS360, whose
+//   renewal is expected to be $0 too, so it counts as $0 (Andrew, 2026-12-18). The line itself still
+//   shows "—" until AMS360 has its renewal term.
 // - The spreadsheet's figures are what the tool wrote from AMS360 (AMS360 is the trigger — see
 //   premiumSections in renewalPremiumSummaryArchive.ts). They win over an uploaded quote's premium;
 //   the quote's figure is kept only as internal provenance (not printed).
@@ -86,7 +89,7 @@ function linkedRows(polids: string[]): SheetRow[] {
 const rowTitle = (row: RenewalPremiumSummaryCellMapEntry) => row.kind === "known" ? lobLabel(row.code) : row.title ?? row.polnos.join(", ")
 
 // The page's version, bumped when its layout changes so every linked summary rebuilds once.
-const PAGE_VERSION = 2
+const PAGE_VERSION = 3
 
 function signatureOf(rows: SheetRow[]): string {
   return JSON.stringify([PAGE_VERSION, rows.map((r) => [r.sheet.filename, r.row.row, rowTitle(r.row), r.row.carrier ?? null, r.row.current ?? null, r.row.renewal ?? null])])
@@ -109,7 +112,7 @@ export async function linkedPremiumSummary(polids: string[], quoteLines: SlotLin
 
   const rows = await pageRows(sheetRows)
   const current = totalOf(rows.map((r) => r.current))
-  const renewal = totalOf(rows.map((r) => r.renewal))
+  const renewal = totalOf(rows.map((r) => r.renewal ?? (r.current === 0 ? 0 : null)))
 
   const quoted = quoteLines.filter((l) => l.comment && l.premium?.amount != null).map((l) => `${ l.title }: ${ money(l.premium!.amount!) }`)
   const sheets = [...new Set(sheetRows.map((r) => r.sheet.client_name + " (" + r.sheet.renewal_date_label + ")"))]
