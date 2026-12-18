@@ -9,8 +9,8 @@ import { premiumSignature } from "./renewalSummaryPremiums.js"
 
 // Keeps each CL Renewal Summary's Premium Summary page in step with its linked Renewal Premium
 // Spreadsheet (renewalSummaryPremiums.ts). Called after a spreadsheet is generated or refreshed: every
-// upcoming summary sharing its policy terms whose page would now read differently — newly complete,
-// a premium changed, or no longer complete — is rebuilt in place (uploaded quotes kept), the same
+// upcoming summary sharing its policy terms whose page would now read differently — a premium
+// added or changed, or a row gained or lost — is rebuilt in place (uploaded quotes kept), the same
 // rebuild the daily job does when a renewal lands. A failed rebuild is logged, never thrown: the
 // spreadsheet's own change already succeeded.
 export async function syncLinkedRenewalSummaries(sheet: RenewalPremiumSummaryManifestEntry): Promise<string[]> {

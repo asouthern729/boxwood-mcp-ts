@@ -179,8 +179,8 @@ export async function buildClRenewalSummary(
     { role: "Agency", name: "Boxwood Insurance Group, LLC", phone: AGENCY_PHONE, email: "www.boxwoodins.com" }
   ]
 
-  // The Premium Summary page, from the linked Renewal Premium Spreadsheet once every line's renewal
-  // premium is in (renewalSummaryPremiums.ts) — none until then.
+  // The Premium Summary page, from the linked Renewal Premium Spreadsheet whether or not every renewal
+  // premium is in yet (renewalSummaryPremiums.ts) — none only while there's no spreadsheet.
   const premiums = await linkedPremiumSummary(matches.map((m) => m.polid), lines)
 
   const { buffer, includedSections } = await buildClProposalDoc({

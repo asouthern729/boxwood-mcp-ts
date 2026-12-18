@@ -224,7 +224,7 @@ function premiumSummary(lines: SlotLine[]): ProposalPremiumSummary | undefined {
     return line.premium?.current ? `${ title } (current)` : title
   }
 
-  const rows: [string, string, string][] = lines.map((l) => [
+  const rows = lines.map((l) => [
     label(l),
     l.carrier,
     l.premium?.amount != null ? money(l.premium.amount, true) : l.premium && !l.premium.current ? "See quote options" : "Not shown"
@@ -244,8 +244,10 @@ function premiumSummary(lines: SlotLine[]): ProposalPremiumSummary | undefined {
   // reviewer remarks, so they stay in the internal `comment` (never printed), not in the client's document.
   const quoteNotes = lines.filter((l) => l.premium?.note).map((l) => `${ label(l) }: ${ l.premium!.note }`)
   return {
+    headers: ["Line of Business", "Carrier", "Annual Premium"],
+    fractions: [0.36, 0.44, 0.2],
     rows,
-    total: money(total, true),
+    totalRow: ["TOTAL PROGRAM PREMIUM", "", money(total, true)],
     notes,
     comment: `Premiums added by Claude from the uploaded files — please verify each against its quote before sending.${ quoteNotes.length > 0 ? ` Quote notes: ${ quoteNotes.join(" | ") }` : "" }`
   }

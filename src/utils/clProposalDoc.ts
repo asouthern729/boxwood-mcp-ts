@@ -65,8 +65,12 @@ export type WhyBoxwoodPoint = { lead: string; text: string }
 
 export type ServiceTeamMember = { role: string; name: string; phone: string; email: string }
 
-// Skill Section 4. Rows are [line of business, carrier, annual premium]; notes print under the table.
-export type ProposalPremiumSummary = { rows: [string, string, string][]; total: string; notes: string[]; comment?: string }
+// Skill Section 4: the premium table and its total row, with notes printed under it. Each caller sets
+// its columns — the Proposal Builder's Line of Business | Carrier | Annual Premium (the skill's), the
+// CL Renewal Summary's the Renewal Premium Spreadsheet's (renewalSummaryPremiums.ts).
+// exactWidths: the columns take exactly their fractions of the text width, rather than dataTable's
+// content-driven sizing (where fractions only share out the space left after each column's longest word).
+export type ProposalPremiumSummary = { headers: string[]; fractions: number[]; exactWidths?: boolean; rightAlign?: boolean[]; rows: string[][]; totalRow: string[]; notes: string[]; comment?: string }
 
 export type ClProposalInput = {
   clientName: string
@@ -225,9 +229,9 @@ function lineSection(line: ProposalLine, index: number, total: number, breakBefo
 }
 
 // Skill Section 4 puts "Bind Conditions & Notes" under the Premium Summary, on a page of its own.
-// The CL Renewal Summary dropped the premium table (Patrick, 2026-10-07) and now prints it only once
-// its linked Renewal Premium Spreadsheet has every renewal premium (Andrew, 2026-11-21 —
-// renewalSummaryPremiums.ts); without it, its notes keep that page by themselves.
+// The CL Renewal Summary dropped the premium table (Patrick, 2026-10-07), then brought it back from its
+// linked Renewal Premium Spreadsheet (renewalSummaryPremiums.ts) — printed whenever that spreadsheet
+// exists, complete or not (Patrick, 2026-12-17); without one, its notes keep that page by themselves.
 function bindConditions(input: ClProposalInput, breakBefore: boolean): Block[] {
   const premium = input.premiumSummary
   if(input.bindConditions.items.length === 0 && !premium) return []
@@ -242,7 +246,7 @@ function bindConditions(input: ClProposalInput, breakBefore: boolean): Block[] {
   // One page: the premium table, then the notes under a sub-heading.
   return [
     ...sectionOpener({ eyebrowText: "Premium Summary", title: "Your investment,", accent: "summarized.", pageBreak: breakBefore }),
-    dataTable(["Line of Business", "Carrier", "Annual Premium"], premium.rows, { fractions: [0.36, 0.44, 0.2], totalRow: ["TOTAL PROGRAM PREMIUM", "", premium.total], keepBlank: true }),
+    dataTable(premium.headers, premium.rows, { fractions: premium.fractions, widths: premium.exactWidths ? premium.fractions.map((f) => Math.floor(f * TEXT_WIDTH)) : undefined, rightAlign: premium.rightAlign, totalRow: premium.totalRow, keepBlank: true }),
     ...premium.notes.map(footnote),
     ...(items.length > 0 ? [subHeader("Bind Conditions & Notes"), ...items] : [])
   ]

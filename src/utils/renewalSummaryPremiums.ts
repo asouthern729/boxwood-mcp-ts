@@ -5,98 +5,129 @@ import type { SlotLine } from "./clProposalLines.js"
 import { spreadsheetPolids } from "./documentLinks.js"
 import { RENEWAL_PREMIUM_SUMMARY_OUTPUT_DIR, readManifest as readPremiumManifest, type RenewalPremiumSummaryManifestEntry } from "./renewalPremiumSummaryArchive.js"
 import { lobLabel, type RenewalPremiumSummaryCellMapEntry } from "./renewalPremiumSummaryWorkbook.js"
-import { readCells } from "./xlsxCellPatch.js"
+import { readCells, type CellReading } from "./xlsxCellPatch.js"
 
 // The CL Renewal Summary's Premium Summary page, filled from its linked Renewal Premium Spreadsheet
 // (Andrew, 2026-11-21 — reversing Patrick's 2026-10-07 "no premium page", per his call today).
 //
-// - Rows are the spreadsheet's rows for this summary's policy terms (shared polids — documentLinks.ts):
-//   Line of Business | Carrier | Annual Premium (the renewal premium), plus a total. Premiums are per
-//   policy, and a package policy is several sections, so they're never put on the sections.
-// - Printed only when complete: every one of the summary's terms is on a spreadsheet row and every
-//   such row has its renewal premium. Until then there's no page, so no partial total reaches a client.
-// - The spreadsheet's figures are the tool-written AMS360 renewal premiums (AMS360 is the trigger —
-//   see premiumSections in renewalPremiumSummaryArchive.ts). They win over an uploaded quote's
-//   premium; the quote's figure is kept only as internal provenance (not printed).
+// - Rows are the spreadsheet's rows for this summary's policy terms (shared polids — documentLinks.ts),
+//   in the spreadsheet's columns minus Policy #: Coverage | Carrier | Current | Renewal | % Change
+//   (Patrick, "CL Ren Summary Change", 2026-12-17). Premiums are per policy, and a package policy is
+//   several sections, so they're never put on the sections.
+// - Printed whenever a linked spreadsheet exists, complete or not: account managers want the page in
+//   every summary even when it's blank or incomplete (same email). A summary with no spreadsheet yet
+//   has no page; generating the spreadsheet syncs it in (renewalSummaryPremiumSync.ts).
+// - A Total row always, even on a single line (Andrew, 2026-12-18), styled apart by dataTable. A
+//   column's total only prints once every row has that figure, so no partial total reaches a client:
+//   until then the Renewal total reads "Renewals pending" (Andrew, 2026-12-18 — the same as the tools
+//   app's spreadsheet preview), and Current/% Change read "—".
+// - The spreadsheet's figures are what the tool wrote from AMS360 (AMS360 is the trigger — see
+//   premiumSections in renewalPremiumSummaryArchive.ts). They win over an uploaded quote's premium;
+//   the quote's figure is kept only as internal provenance (not printed).
 //
-// signature captures what the page shows (rows and total), so a spreadsheet change only rebuilds the
+// signature captures what the page shows (rows and totals), so a spreadsheet change only rebuilds the
 // summaries whose page would actually change (renewalSummaryPremiumSync.ts).
 
 export type LinkedPremiums = { summary?: ProposalPremiumSummary; signature: string | null }
 
 const money = (n: number) => n.toLocaleString("en-US", { style: "currency", currency: "USD", minimumFractionDigits: 2, maximumFractionDigits: 2 })
+// As the tools app's spreadsheet view prints it.
+const percent = (n: number) => `${ n > 0 ? "+" : "" }${ n.toFixed(1) }%`
+const change = (current: number | null, renewal: number | null) => current && renewal !== null ? percent((renewal - current) / current * 100) : "—"
+const amount = (n: number | null) => n === null ? "—" : money(n)
+const RENEWALS_PENDING = "Renewals pending"
 
 type SheetRow = { sheet: RenewalPremiumSummaryManifestEntry; row: RenewalPremiumSummaryCellMapEntry }
+type PageRow = { title: string; carrier: string; current: number | null; renewal: number | null }
 
-// Carrier text for rows archived before cell_map recorded it, read from each workbook's column D.
-async function carriersOf(rows: SheetRow[]): Promise<Map<SheetRow, string>> {
-  const out = new Map<SheetRow, string>()
+// Rows archived before cell_map recorded carrier/current/renewal read them from the workbook's
+// columns D/C/E instead.
+async function pageRows(rows: SheetRow[]): Promise<PageRow[]> {
+  const missing = (r: SheetRow) => r.row.carrier === undefined || r.row.current === undefined || r.row.renewal === undefined
   const bySheet = new Map<string, SheetRow[]>()
-  for(const r of rows) {
-    if(r.row.carrier !== undefined) out.set(r, r.row.carrier)
-    else bySheet.set(r.sheet.filename, [...(bySheet.get(r.sheet.filename) ?? []), r])
-  }
+  for(const r of rows.filter(missing)) bySheet.set(r.sheet.filename, [...(bySheet.get(r.sheet.filename) ?? []), r])
+
+  const read = new Map<SheetRow, Map<string, CellReading>>()
   for(const [filename, sheetRows] of bySheet) {
-    const cells = await readCells(readFileSync(path.join(RENEWAL_PREMIUM_SUMMARY_OUTPUT_DIR, filename)), 1, sheetRows.map((r) => `D${ r.row.row }`))
-    for(const r of sheetRows) {
-      const cell = cells.get(`D${ r.row.row }`)
-      out.set(r, cell?.kind === "text" ? cell.text : "—")
-    }
+    const cells = await readCells(readFileSync(path.join(RENEWAL_PREMIUM_SUMMARY_OUTPUT_DIR, filename)), 1, sheetRows.flatMap((r) => ["C", "D", "E"].map((col) => `${ col }${ r.row.row }`)))
+    for(const r of sheetRows) read.set(r, cells)
   }
-  return out
+
+  return rows.map((r) => {
+    const cells = read.get(r)
+    const cell = (col: string) => cells?.get(`${ col }${ r.row.row }`)
+    const num = (col: string) => {
+      const c = cell(col)
+      return c?.kind === "number" ? c.value : null
+    }
+    const text = cell("D")
+    return {
+      title: rowTitle(r.row),
+      carrier: r.row.carrier ?? (text?.kind === "text" ? text.text : "—"),
+      current: r.row.current !== undefined ? r.row.current : num("C"),
+      renewal: r.row.renewal !== undefined ? r.row.renewal : num("E")
+    }
+  })
 }
 
-// The rows and total the page would show, or null when it isn't complete — cheap (no workbook reads),
-// for deciding whether a summary needs rebuilding.
-function completeRows(polids: string[]): SheetRow[] | null {
-  if(polids.length === 0) return null
+// The spreadsheet rows for these terms — cheap (no workbook reads), for deciding whether a summary
+// needs rebuilding. Empty when no linked spreadsheet has them.
+function linkedRows(polids: string[]): SheetRow[] {
+  if(polids.length === 0) return []
   const wanted = new Set(polids)
-  const sheets = readPremiumManifest()
+  return readPremiumManifest()
     .filter((sheet) => existsSync(path.join(RENEWAL_PREMIUM_SUMMARY_OUTPUT_DIR, sheet.filename)))
     .filter((sheet) => [...spreadsheetPolids(sheet)].some((polid) => wanted.has(polid)))
-
-  const rows = sheets.flatMap((sheet) => (sheet.cell_map ?? [])
-    .filter((row) => row.polids?.some((polid) => wanted.has(polid)))
-    .map((row) => ({ sheet, row })))
-
-  const covered = new Set(rows.flatMap((r) => r.row.polids ?? []))
-  if(!polids.every((polid) => covered.has(polid))) return null
-  if(rows.some((r) => r.row.renewal === null || r.row.renewal === undefined)) return null
-  return rows
+    .flatMap((sheet) => (sheet.cell_map ?? [])
+      .filter((row) => row.polids?.some((polid) => wanted.has(polid)))
+      .map((row) => ({ sheet, row })))
 }
 
 const rowTitle = (row: RenewalPremiumSummaryCellMapEntry) => row.kind === "known" ? lobLabel(row.code) : row.title ?? row.polnos.join(", ")
 
+// The page's version, bumped when its layout changes so every linked summary rebuilds once.
+const PAGE_VERSION = 2
+
 function signatureOf(rows: SheetRow[]): string {
-  return JSON.stringify(rows.map((r) => [r.sheet.filename, r.row.row, rowTitle(r.row), r.row.carrier ?? null, r.row.renewal]))
+  return JSON.stringify([PAGE_VERSION, rows.map((r) => [r.sheet.filename, r.row.row, rowTitle(r.row), r.row.carrier ?? null, r.row.current ?? null, r.row.renewal ?? null])])
 }
 
 // What a summary for these terms would print now — just the signature, for change detection.
 export function premiumSignature(polids: string[]): string | null {
-  const rows = completeRows(polids)
-  return rows ? signatureOf(rows) : null
+  const rows = linkedRows(polids)
+  return rows.length > 0 ? signatureOf(rows) : null
 }
+
+// A column's total, or null until every row has its figure.
+const totalOf = (values: (number | null)[]) => values.every((v) => v !== null) ? values.reduce<number>((sum, v) => sum + v!, 0) : null
 
 // The Premium Summary page for a CL Renewal Summary built from these terms. quoteLines: the document's
 // lines, whose uploaded-quote premiums (if any) are recorded in the internal `comment` (not printed).
 export async function linkedPremiumSummary(polids: string[], quoteLines: SlotLine[]): Promise<LinkedPremiums> {
-  const rows = completeRows(polids)
-  if(!rows) return { signature: null }
+  const sheetRows = linkedRows(polids)
+  if(sheetRows.length === 0) return { signature: null }
 
-  const carriers = await carriersOf(rows)
-  const tableRows: [string, string, string][] = rows.map((r) => [rowTitle(r.row), carriers.get(r) ?? "—", money(r.row.renewal!)])
-  const total = rows.reduce((sum, r) => sum + r.row.renewal!, 0)
+  const rows = await pageRows(sheetRows)
+  const current = totalOf(rows.map((r) => r.current))
+  const renewal = totalOf(rows.map((r) => r.renewal))
 
   const quoted = quoteLines.filter((l) => l.comment && l.premium?.amount != null).map((l) => `${ l.title }: ${ money(l.premium!.amount!) }`)
-  const sheets = [...new Set(rows.map((r) => r.sheet.client_name + " (" + r.sheet.renewal_date_label + ")"))]
+  const sheets = [...new Set(sheetRows.map((r) => r.sheet.client_name + " (" + r.sheet.renewal_date_label + ")"))]
 
   return {
     summary: {
-      rows: tableRows,
-      total: money(total),
-      notes: ["Annual renewal premiums as recorded in AMS360. All amounts are subject to change at binding and to audit."],
-      comment: `Premiums from the Renewal Premium Spreadsheet (${ sheets.join("; ") }) — the AMS360 renewal premiums. Check them against the spreadsheet before sending.${ quoted.length > 0 ? ` Uploaded quote premiums, for comparison: ${ quoted.join(" | ") }.` : "" }`
+      headers: ["Coverage", "Carrier", "Current", "Renewal", "% Change"],
+      fractions: [0.24, 0.25, 0.15, 0.22, 0.14],
+      exactWidths: true,
+      rightAlign: [false, false, true, true, true],
+      rows: rows.map((r) => [r.title, r.carrier || "—", amount(r.current), amount(r.renewal), change(r.current, r.renewal)]),
+      totalRow: ["TOTAL", "", amount(current), renewal === null ? RENEWALS_PENDING : money(renewal), change(current, renewal)],
+      notes: [
+        "Current premiums are for the expiring policy term. A renewal premium shows — until the renewal has been received; the total reads \"Renewals pending\" until every renewal is in.",
+        "All amounts are subject to change at binding and to audit."
+      ],
+      comment: `Premiums from the Renewal Premium Spreadsheet (${ sheets.join("; ") }) — the AMS360 premiums. Check them against the spreadsheet before sending.${ quoted.length > 0 ? ` Uploaded quote premiums, for comparison: ${ quoted.join(" | ") }.` : "" }`
     },
-    signature: signatureOf(rows)
+    signature: signatureOf(sheetRows)
   }
 }
