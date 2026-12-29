@@ -92,6 +92,15 @@ export const ASSISTANT_PAGES: AssistantPage[] = [
     mcpCapabilities: ["coverage_gap_analysis", "coverage_gap_results"]
   },
   {
+    path: "commercial/aor-packet",
+    title: "AOR Packet",
+    team: "Commercial",
+    summary: "Builds the Agent of Record (AOR/BOR) packet a client signs to move their policies or quotes to Boxwood. Upload the other agency's policies, declarations pages or quotes; the page reads them into a form to review and correct, then builds a filled ACORD 36 (PDF) per carrier, the client's coverage acknowledgment letter (Word), a broker of record letter for anything placed through a wholesaler, and, on a quote, an appointment letter per carrier.",
+    whenToUse: "A client is moving to Boxwood from another agency: taking over policies mid-term, on a quote, or at renewal. Nothing is signed or sent from the page.",
+    outputs: ["pdf", "docx"],
+    mcpCapabilities: ["aor_packet_draft", "aor_packet_status", "aor_packet_update", "aor_packet_build"]
+  },
+  {
     path: "benefits",
     title: "Benefits tools",
     team: "Benefits",
