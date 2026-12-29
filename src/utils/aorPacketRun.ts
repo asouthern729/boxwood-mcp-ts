@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs"
 import path from "node:path"
 import { ACORD_ROWS, UnprintableText, buildAcknowledgment, buildAcord36, buildAppointmentLetter, buildWholesalerLetter } from "./aorPacketBuild.js"
-import { readPacketDetails, usDate } from "./aorPacketRead.js"
+import { carrierName, readPacketDetails, usDate } from "./aorPacketRead.js"
 import {
   createJob, finishRunning, getJob, getOwnedAttachment, listJobs, readAttachmentDoc, removeReport, writeJob, writeReport,
   type PacketAttachment, type PacketDetails, type PacketDocument, type PacketEntry, type PacketUser, type Scenario
@@ -115,7 +115,8 @@ export function ownedPacket(user: Pick<PacketUser, "sub">, id: string): PacketEn
   return entry as PacketEntry & { details: PacketDetails }
 }
 
-// Dates come back as MM/DD/YYYY; anything that isn't a date is refused by name, never dropped.
+// Dates come back as MM/DD/YYYY; anything that isn't a date is refused by name, never dropped. Carrier
+// names follow the same rule as the read, so one typed on the page can't get around it.
 function checkedDetails(details: PacketDetails): PacketDetails {
   const date = (value: string, what: string) => {
     if(!value) return ""
@@ -129,6 +130,7 @@ function checkedDetails(details: PacketDetails): PacketDetails {
     effective_date: date(details.effective_date, "The AOR effective date"),
     carriers: details.carriers.map((c) => ({
       ...c,
+      name: carrierName(c.name),
       address: c.address.filter(Boolean),
       policies: c.policies.map((p) => {
         const name = p.number || p.line || "a policy"
@@ -207,6 +209,31 @@ function blanksIn(details: PacketDetails): string[] {
   return blanks
 }
 
+// Client, carrier and wholesaler names can run to 300 characters each and a filename to 255 bytes, so
+// each part is cut to fit. The documents themselves print the names in full.
+const filenamePart = (value: string, max: number) => sanitizeForFilename(value).slice(0, max).replace(/_+$/, "")
+
+// Writes every file, or leaves none of them behind.
+function writeAll(files: { filename: string; data: Buffer }[]): void {
+  try {
+    for(const { filename, data } of files) writeReport(filename, data)
+  } catch(error) {
+    removeAll(files.map((f) => f.filename))
+    throw error
+  }
+}
+
+// Clean-up only: a file that can't be removed is logged, never a failed build.
+function removeAll(filenames: string[]): void {
+  for(const filename of filenames) {
+    try {
+      removeReport(filename)
+    } catch(error) {
+      logger.warn({ err: error, filename }, "aor_packet: couldn't remove a document")
+    }
+  }
+}
+
 // A refused build saves nothing, `given` included, so the page's form and the record never disagree.
 export async function buildPacket(user: PacketUser, id: string, given?: PacketDetails, baseVersion?: number): Promise<PacketEntry> {
   const start = currentPacket(user, id, baseVersion)
@@ -218,14 +245,14 @@ export async function buildPacket(user: PacketUser, id: string, given?: PacketDe
     ? { ...details, carriers: details.carriers.map((c) => ({ ...c, policies: c.policies.map((p) => ({ ...p, number: p.number || "Quote" })) })) }
     : details
 
-  const built: { document: PacketDocument; data: Buffer }[] = []
+  const built: { document: Omit<PacketDocument, "filename">; stem: string; data: Buffer }[] = []
   const taken = new Set<string>()
   const add = (kind: PacketDocument["kind"], label: string, carrier: string | null, formats: PacketDocument["formats"], data: Buffer) => {
-    const base = sanitizeForFilename([details.client.name, label].join(" "))
+    const base = `${ filenamePart(details.client.name, 60) }_${ filenamePart(label, 120) }`
     let stem = base
     for(let n = 2; taken.has(stem.toLowerCase()); n++) stem = `${ base }_${ n }`
     taken.add(stem.toLowerCase())
-    built.push({ document: { kind, label, carrier, filename: `${ stem }_${ id.slice(0, 8) }.${ formats[0] }`, formats }, data })
+    built.push({ document: { kind, label, carrier, formats }, stem, data })
   }
 
   try {
@@ -250,17 +277,21 @@ export async function buildPacket(user: PacketUser, id: string, given?: PacketDe
 
   // Refused if it was deleted, or its details changed, while this built.
   const latest = currentPacket(user, id, start.details_version)
-  for(const filename of Object.values(latest.files ?? {})) removeReport(filename)
-  for(const { document, data } of built) writeReport(document.filename, data)
+  const builds = (latest.builds ?? 0) + 1
+  const documents = built.map(({ document, stem }) => ({ ...document, filename: `${ stem }_${ id.slice(0, 8) }_${ builds }.${ document.formats[0] }` }))
+  // The last documents go only once the new ones are written and on the record.
+  writeAll(documents.map(({ filename }, i) => ({ filename, data: built[i].data })))
   const entry = writeJob({
     ...withDetails(latest, details),
     stage: "built",
-    documents: built.map((b) => b.document),
-    files: Object.fromEntries(built.map((b, i) => [`doc${ i + 1 }`, b.document.filename])),
+    documents,
+    files: Object.fromEntries(documents.map((d, i) => [`doc${ i + 1 }`, d.filename])),
+    builds,
     blanks: blanksIn(printed),
     built_from: JSON.stringify(details),
     finished_at: new Date().toISOString()
   })
+  removeAll(Object.values(latest.files ?? {}))
   logger.info({ sub: user.sub, packet: id, scenario, documents: built.length }, "aor_packet: built")
   return entry
 }

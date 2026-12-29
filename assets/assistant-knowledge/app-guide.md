@@ -125,7 +125,7 @@ The coverage sections never show premiums.
 - **ACORD 36** (PDF, still fillable): one per carrier. More than 7 policies with a carrier go onto another form.
 - **AOR Acknowledgment** (Word only, so it can be edited): the client acknowledges Boxwood hasn't fully reviewed the coverage yet. One letter covers every carrier.
 - **Broker of Record Letter** (Word or PDF): replaces the ACORD 36 for a policy placed through a wholesaler such as RT Specialty or CRC.
-- **Appointment Letter** (Word or PDF): one per carrier, only when the AOR is on a quote.
+- **Appointment Letter** (Word or PDF): one per carrier, only when the AOR is on a quote. A quote placed through a wholesaler gets the Broker of Record Letter instead.
 
 **How to use it:**
 1. Upload the other agency's policies, declarations pages or quotes (PDF, Word, Excel or images) and have them read.

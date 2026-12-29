@@ -37,7 +37,7 @@ const validIds = (ids: unknown): ids is string[] => Array.isArray(ids) && ids.le
 
 // The details go back only to the packet's owner; colleagues see the list and the documents.
 function publicEntry(entry: PacketEntry, viewer: string) {
-  const { details, built_from: _built, files: _files, review_notes, blanks, documents, ...rest } = entry
+  const { details, built_from: _built, builds: _builds, files: _files, review_notes, blanks, documents, ...rest } = entry
   const own = entry.created_by.sub === viewer
   return {
     ...rest,

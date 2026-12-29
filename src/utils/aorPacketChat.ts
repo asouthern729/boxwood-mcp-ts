@@ -7,7 +7,7 @@ import { runScopedChatTurn, type ScopedChatTurn } from "./scopedToolChat.js"
 // corrections to its details, and build.
 const TOOL_NAMES = ["aor_packet_draft", "aor_packet_status", "aor_packet_update", "aor_packet_build"].map((n) => `mcp__boxwood__${ n }`)
 
-const SYSTEM_PROMPT = `You are the assistant on Boxwood's "AOR Packet" page. When a client moves to Boxwood from another agency, staff upload that agency's policies, declarations pages or quotes and get the Agent of Record packet for the client to sign: a filled ACORD 36 (PDF) for each carrier, an acknowledgment letter (Word only), a broker of record letter instead of an ACORD 36 for anything placed through a wholesaler, and, on a quote, an appointment letter for each carrier.
+const SYSTEM_PROMPT = `You are the assistant on Boxwood's "AOR Packet" page. When a client moves to Boxwood from another agency, staff upload that agency's policies, declarations pages or quotes and get the Agent of Record packet for the client to sign: a filled ACORD 36 (PDF) for each carrier, an acknowledgment letter (Word only), a broker of record letter instead of an ACORD 36 for anything placed through a wholesaler, and, on a quote, an appointment letter for each carrier not placed through a wholesaler.
 
 It works in steps: the files are read into the details form on the page, staff review and correct it, then they build. The client signs these documents and the acknowledgment protects Boxwood, so a wrong policy number, name or date matters.
 

@@ -12,6 +12,10 @@ export type PacketAttachment = DocToolAttachment<PacketRole>
 export const SCENARIOS = ["mid_term", "quote", "renewal"] as const
 export type Scenario = typeof SCENARIOS[number]
 
+// The most the details form can save; a read that finds more is refused rather than cut short.
+export const MAX_CARRIERS = 30
+export const MAX_POLICIES_PER_CARRIER = 60
+
 const text = z.string().trim().max(300)
 
 const PolicySchema = z.object({
@@ -25,7 +29,7 @@ const CarrierSchema = z.object({
   current_agency: text,
   current_producer: text,
   wholesaler: text,
-  policies: z.array(PolicySchema).max(60)
+  policies: z.array(PolicySchema).max(MAX_POLICIES_PER_CARRIER)
 })
 
 // What the packet is built from: the skill's job.json. Unknown values are "".
@@ -34,7 +38,7 @@ export const DetailsSchema = z.object({
   date: text,
   effective_date: text,
   client: z.object({ name: text, street: text, city: text, state: text, zip: text, signer: text, title: text }),
-  carriers: z.array(CarrierSchema).max(30)
+  carriers: z.array(CarrierSchema).max(MAX_CARRIERS)
 })
 
 export type PacketDetails = z.infer<typeof DetailsSchema>
@@ -60,6 +64,8 @@ export type PacketEntry = BaseJobEntry<PacketRole> & {
   documents: PacketDocument[]
   // The details the current documents were built from, so the page can say when they're out of date.
   built_from?: string
+  // Finished builds so far. Part of the filenames, so a rebuild never writes over the current documents.
+  builds?: number
 }
 
 const store = createDocToolStore<PacketRole, PacketEntry>("aor-packet")

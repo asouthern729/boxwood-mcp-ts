@@ -1,7 +1,7 @@
 import * as z from "zod"
 import { runReadOnlyQuery } from "../db.js"
-import type { PacketDetails } from "./aorPacketStore.js"
-import { analyzeDocuments } from "./docToolClaude.js"
+import { MAX_CARRIERS, MAX_POLICIES_PER_CARRIER, type PacketDetails } from "./aorPacketStore.js"
+import { DocToolError, analyzeDocuments } from "./docToolClaude.js"
 import { logger } from "./logger.js"
 import type { ReadableDoc } from "./uploadNormalize.js"
 
@@ -57,7 +57,7 @@ export function usDate(value: string): string | null {
 
 // Ansur writes for Frankenmuth, and the ACORD 36 names Frankenmuth even when every policy is Ansur's
 // (Andrew, 2026-12-29: clients only know it as Frankenmuth).
-const carrierName = (name: string) => (/\bansur\b/i.test(name) ? "Frankenmuth Insurance" : name)
+export const carrierName = (name: string) => (/\bansur\b/i.test(name) ? "Frankenmuth Insurance" : name)
 
 const clean = (value: string) => value.replace(/\s+/g, " ").trim().slice(0, 300)
 
@@ -107,7 +107,12 @@ export async function readPacketDetails(documents: PacketDocumentInput[]): Promi
     return parsed ?? ""
   }
 
-  const carriers = raw.carriers.filter((c) => c.policies.length > 0).map((c) => {
+  const found = raw.carriers.filter((c) => c.policies.length > 0)
+  const crowded = found.find((c) => c.policies.length > MAX_POLICIES_PER_CARRIER)
+  if(crowded) throw new DocToolError(`These files hold ${ crowded.policies.length } policies with ${ carrierName(clean(crowded.name)) }; a packet can take ${ MAX_POLICIES_PER_CARRIER } per carrier. Split the files into smaller packets.`)
+  if(found.length > MAX_CARRIERS) throw new DocToolError(`These files hold policies from ${ found.length } carriers; a packet can take ${ MAX_CARRIERS }. Split the files into smaller packets.`)
+
+  const carriers = found.map((c) => {
     const companies = [...new Set(c.policies.map((p) => clean(p.writing_company)).filter(Boolean))]
     const name = carrierName(clean(c.name))
     if(companies.length > 1 || name !== clean(c.name)) notes.push(`${ name }: one ACORD 36 covers policies written by ${ companies.join(" and ") }.`)
