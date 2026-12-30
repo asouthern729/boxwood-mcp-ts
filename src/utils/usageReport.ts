@@ -57,7 +57,11 @@ const TOOL_LABELS: Record<string, string> = {
   benefits_guide_draft: "Benefits Guide",
   benefits_guide_status: "Benefits Guide",
   benefits_guide_answer: "Benefits Guide",
-  benefits_guide_build: "Benefits Guide"
+  benefits_guide_build: "Benefits Guide",
+  premium_audit_draft: "Premium Audit",
+  premium_audit_status: "Premium Audit",
+  premium_audit_update: "Premium Audit",
+  premium_audit_build: "Premium Audit"
 }
 
 export const toolLabel = (tool: string) => TOOL_LABELS[tool] ?? (tool.startsWith("board_") ? "Roadmap board" : tool)

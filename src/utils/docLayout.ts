@@ -18,7 +18,8 @@ import { columnWidths } from "./proposalStyle.js"
 export type Block = Paragraph | Table
 
 // keepBlank: blank cells stay blank instead of "—" (write-in columns, coverages a vehicle doesn't carry).
-export type TablePiece = { kind: "table"; headers: string[]; rows: string[][]; fractions?: number[]; keepBlank?: boolean }
+// boldRows: total rows within the body. rightAlign: by column, for figures that aren't all dollars.
+export type TablePiece = { kind: "table"; headers: string[]; rows: string[][]; fractions?: number[]; keepBlank?: boolean; boldRows?: number[]; rightAlign?: boolean[] }
 // render(startsPage, breakBefore): startsPage when the piece opens a page (a new docx section), so
 // leading space can be dropped; breakBefore when it must force one itself (pageBreakBefore — a
 // break paragraph would leave an empty line at the top of the page).
@@ -32,7 +33,7 @@ export function blocksPiece(height: number, render: (startsPage: boolean, breakB
 
 const sticky = (p: Piece | undefined) => p?.kind === "blocks" && Boolean(p.keepWithNext)
 
-export function tablePiece(headers: string[], rows: string[][], opts: { fractions?: number[]; keepBlank?: boolean } = {}): TablePiece {
+export function tablePiece(headers: string[], rows: string[][], opts: { fractions?: number[]; keepBlank?: boolean; boldRows?: number[]; rightAlign?: boolean[] } = {}): TablePiece {
   return { kind: "table", headers, rows, ...opts }
 }
 
@@ -80,7 +81,8 @@ export function createLayout(textWidth: number) {
   function renderTable(t: TablePiece, from = 0, to = t.rows.length): Table {
     return dataTable(t.headers, t.rows.slice(from, to), {
       fractions: t.fractions, keepBlank: t.keepBlank, tableWidth: textWidth,
-      rightAlign: moneyColumns(t.rows, t.headers.length), widths: tableWidths(t)
+      rightAlign: t.rightAlign ?? moneyColumns(t.rows, t.headers.length), widths: tableWidths(t),
+      cellStyle: t.boldRows && ((row) => (t.boldRows!.includes(from + row) ? { bold: true } : undefined))
     })
   }
 

@@ -101,6 +101,15 @@ export const ASSISTANT_PAGES: AssistantPage[] = [
     mcpCapabilities: ["aor_packet_draft", "aor_packet_status", "aor_packet_update", "aor_packet_build"]
   },
   {
+    path: "commercial/premium-audit",
+    title: "Premium Audit",
+    team: "Commercial",
+    summary: "Turns a carrier's finished premium audit into a Word document that explains the result to the client: estimated vs. audited exposures and premium for each line, what drove the change, what they owe or get back, and what happens next. Upload the carrier's audit statement or worksheet, plus the declarations page or Boxwood's comparison sheet if there is one; the page reads them into a form to review and correct, and won't build until the figures add up.",
+    whenToUse: "A premium audit came back with an additional or return premium and the client needs it explained. It works from uploaded files. It's for a term that has ended, not for renewals or new quotes.",
+    outputs: ["docx", "pdf"],
+    mcpCapabilities: ["premium_audit_draft", "premium_audit_status", "premium_audit_update", "premium_audit_build"]
+  },
+  {
     path: "benefits",
     title: "Benefits tools",
     team: "Benefits",
