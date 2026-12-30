@@ -127,14 +127,17 @@ export function auditIssues(d: AuditDetails): AuditCheck[] {
   return [...issues, ...d.lines.flatMap((l, line) => lineIssues(l).map((message) => ({ line, message })))]
 }
 
-const figures = ({ narrative: _narrative, ...rest }: AuditLine) => JSON.stringify(rest)
+// Only what the explanation is about: filling in an address or a policy number doesn't date it.
+const figures = (l: AuditLine) => JSON.stringify([
+  l.estimated_premium, l.audited_premium, l.classes.map((c) => [c.code, c.basis, c.estimated, c.audited, c.audited_premium]), l.fees.map((f) => f.amount)
+])
 
 // Worth a look, but staff may be right to build anyway.
 export function auditWarnings(d: AuditDetails, drafted: AuditDetails | null): AuditCheck[] {
   const warnings: AuditCheck[] = []
   d.lines.forEach((l, line) => {
     const first = drafted?.lines.find((x) => x.narrative === l.narrative)
-    if(l.narrative && first && figures(first) !== figures(l)) warnings.push({ line, message: "This line changed after its What Changed and Why text was written. Read the text again." })
+    if(l.narrative && first && figures(first) !== figures(l)) warnings.push({ line, message: "This line's figures changed after its What Changed and Why text was written. Read the text again." })
     if(l.classes.length > 0 && !showsClassPremium(l)) warnings.push({ line, message: "The carrier doesn't show premium by class, so the audited premium couldn't be checked against its parts." })
     if(l.classes.some((c) => c.estimate_source === "calculated" && c.estimated !== null)) warnings.push({ line, message: "Some estimated exposures were calculated from the premium and rate. The document says so. Replace them with the declarations page's figures if you have it." })
   })

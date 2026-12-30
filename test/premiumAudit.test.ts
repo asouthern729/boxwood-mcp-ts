@@ -99,7 +99,9 @@ describe("premium audit figures", () => {
 
   it("warns when a line's figures change but its explanation doesn't", () => {
     const first = details()
-    const edited = details({ lines: [line({ carrier: "Another Mutual" })] })
+    const addressed = details({ lines: [line({ carrier: "Another Mutual", classes: line().classes.map((c) => ({ ...c, location: "125 3rd Ave N, Franklin" })) })] })
+    const edited = details({ lines: [line({ audited_premium: 3400 })] })
+    assert.deepEqual(auditWarnings(addressed, first), [])
     assert.deepEqual(auditWarnings(first, first), [])
     assert.match(auditWarnings(edited, first)[0].message, /Read the text again/)
   })
