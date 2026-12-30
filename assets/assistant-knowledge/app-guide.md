@@ -140,6 +140,26 @@ The coverage sections never show premiums.
 - The signer's name, title and Boxwood's agency code can be left blank and filled in later.
 - The page shows Boxwood's rules on file for some carriers (Frankenmuth, wholesalers). They may be old, so confirm with the underwriter.
 
+### Premium Audit (Commercial)
+**What it is:** a Word document (PDF too) that explains a finished premium audit to the client. It runs on demand only.
+- For each line of business: estimated vs. audited exposures by class, the premium before and after the audit, and a short What Changed and Why.
+- Several lines in one document get a summary with the net amount due or returned.
+- It ends with what happens next: who bills or refunds, how to dispute the result, and how to avoid a surprise next year.
+- It never shows rates, commission or a prepared date.
+
+**How to use it:**
+1. Upload the carrier's audit statement or worksheet (PDF, Word, Excel or images). Add the declarations page or Boxwood's comparison sheet if you have it, since some carriers don't print the estimated exposures.
+2. Have the files read, then check the form against the carrier's statement. The page lists anything it wasn't sure of.
+3. Fix whatever the page says must be fixed. It won't build while a figure is missing or the premium doesn't add up.
+4. Tick the box if the policy was financed, then build. Change the form and build again if something is wrong.
+
+**Good to know:**
+- A location shown only as a number ("Loc. 001") needs its street address and town before it will build.
+- When the carrier doesn't print the estimated exposures, they may be calculated from its premium and rate. The document then says those figures are approximate. Replace them with the declarations page's figures if you can.
+- Workers' comp charges (expense constant, terrorism, experience modification and so on) print as one Workers Comp Fees total.
+- For surplus lines, the billed taxes and fees get their own Total Amount Due section.
+- The "Disputing the result" wording is approved text and shouldn't be edited.
+
 ### Download Change Report (Personal)
 **What it is:** the archive of the daily morning download review (.xlsx).
 - Overnight carrier policy transactions and claims, turned into action items with one tab per rep, flagged rows and accuracy checks.
