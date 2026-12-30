@@ -209,14 +209,17 @@ export function createDocToolStore<Role extends string, Entry extends BaseJobEnt
     return existsSync(file) ? statSync(file).size : undefined
   }
 
+  // One report and the PDF cached beside it.
+  function removeReport(filename: string): void {
+    const docx = path.join(OUTPUT_DIR, filename)
+    for(const file of [docx, docx.replace(/\.docx$/i, ".pdf")]) if(existsSync(file)) unlinkSync(file)
+  }
+
   // Removes the run, its report (and cached PDF), its findings and the files it was built from.
   function deleteJob(entry: Entry): void {
     running.delete(entry.id)
     for(const file of [jobPath(entry.id), findingsPath(entry.id)]) if(existsSync(file)) unlinkSync(file)
-    for(const filename of jobFilenames(entry)) {
-      const docx = path.join(OUTPUT_DIR, filename)
-      for(const file of [docx, docx.replace(/\.docx$/i, ".pdf")]) if(existsSync(file)) unlinkSync(file)
-    }
+    for(const filename of jobFilenames(entry)) removeReport(filename)
     for(const source of entry.sources) deleteAttachment(source.id)
   }
 
@@ -225,7 +228,7 @@ export function createDocToolStore<Role extends string, Entry extends BaseJobEnt
     // The stored upload as it is now (before makeReadable, the original bytes).
     attachmentFilePath: (record: Attachment) => uploadFilePath(ATTACHMENTS_DIR, record),
     saveAttachment, makeReadable, getAttachment, getOwnedAttachment, updateAttachment, deleteAttachment, readAttachmentDoc, attachmentSummary,
-    writeJob, getJob, listJobs, createJob, markRunning, finishRunning, saveFindings, readFindings, reportPath, writeReport, reportSize, deleteJob,
+    writeJob, getJob, listJobs, createJob, markRunning, finishRunning, saveFindings, readFindings, reportPath, writeReport, reportSize, removeReport, deleteJob,
     isRunning: (id: string) => running.has(id)
   }
 }

@@ -82,6 +82,7 @@ const TOOLS = [
   "coverage-comparison",
   "coverage-gap",
   "benefits-guide",
+  "aor-packet",
   "pl-renewal-summary",
   "download-report"
 ]

@@ -120,6 +120,26 @@ The coverage sections never show premiums.
 
 **List:** switch between "My Proposals" and "All Proposals". Each section is labeled "From a carrier quote" or "From an AMS360 proposal".
 
+### AOR Packet (Commercial)
+**What it is:** the Agent of Record (also called Broker of Record, BOR) packet a client signs to move policies or quotes from another agency to Boxwood. It runs on demand only.
+- **ACORD 36** (PDF, still fillable): one per carrier. More than 7 policies with a carrier go onto another form.
+- **AOR Acknowledgment** (Word only, so it can be edited): the client acknowledges Boxwood hasn't fully reviewed the coverage yet. One letter covers every carrier.
+- **Broker of Record Letter** (Word or PDF): replaces the ACORD 36 for a policy placed through a wholesaler such as RT Specialty or CRC.
+- **Appointment Letter** (Word or PDF): one per carrier, only when the AOR is on a quote. A quote placed through a wholesaler gets the Broker of Record Letter instead.
+
+**How to use it:**
+1. Upload the other agency's policies, declarations pages or quotes (PDF, Word, Excel or images) and have them read.
+2. Check every value in the form against the documents, especially policy numbers, names and dates. The page lists anything it wasn't sure of.
+3. Fill in what documents can't show: the scenario, the AOR effective date, the signer's name and title, and the wholesaler Boxwood will use, if any.
+4. Build. The page lists what was left blank. Change the form and build again if something is wrong.
+
+**The three scenarios:** mid-term (Boxwood services the policy now and it stays with the carrier to renewal), quote (AOR on a quote before the renewal date) and renewal (Boxwood takes over at the renewal date).
+
+**Good to know:**
+- Boxwood never signs for the client, and nothing is sent from the page. Staff send the packet themselves.
+- The signer's name, title and Boxwood's agency code can be left blank and filled in later.
+- The page shows Boxwood's rules on file for some carriers (Frankenmuth, wholesalers). They may be old, so confirm with the underwriter.
+
 ### Download Change Report (Personal)
 **What it is:** the archive of the daily morning download review (.xlsx).
 - Overnight carrier policy transactions and claims, turned into action items with one tab per rep, flagged rows and accuracy checks.
