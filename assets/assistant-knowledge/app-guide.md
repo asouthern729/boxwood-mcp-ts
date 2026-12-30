@@ -144,7 +144,7 @@ The coverage sections never show premiums.
 **What it is:** a Word document (PDF too) that explains a finished premium audit to the client. It runs on demand only.
 - For each line of business: estimated vs. audited exposures by class, the premium before and after the audit, and a short What Changed and Why.
 - Several lines in one document get a summary with the net amount due or returned.
-- It ends with what happens next: who bills or refunds, how to dispute the result, and how to avoid a surprise next year.
+- It ends with what happens next: who sends the bill, how to dispute the result, and how to avoid a surprise next year.
 - It never shows rates, commission or a prepared date.
 
 **How to use it:**

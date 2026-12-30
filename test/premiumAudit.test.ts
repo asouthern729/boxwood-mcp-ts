@@ -111,11 +111,12 @@ describe("premium audit wording", () => {
 
   it("always carries the approved dispute text, and only the other steps that apply", () => {
     assert.deepEqual(leads(details({ financed: true })), ["The invoice.", "If the policy was financed.", "Disputing the result.", "Reducing next year's surprise.", "Updating the estimate."])
-    assert.deepEqual(leads(details({ financed: true, lines: [comp()] })), ["The credit.", "Disputing the result."])
+    assert.deepEqual(leads(details({ financed: true, lines: [comp()] })), ["Disputing the result."])
+    assert.deepEqual(leads(details({ lines: [comp({ carrier: "The Travelers Indemnity Company" })] })), ["The credit.", "Disputing the result."])
     for(const d of [details(), details({ lines: [comp()] })]) assert.equal(nextSteps(d).find((s) => s.lead === "Disputing the result.")?.text, DISPUTE)
     const mixed = nextSteps(details({ lines: [line(), comp()] }))
     assert.match(mixed[0].text, /directly from Example Mutual\./)
-    assert.match(mixed[1].text, /directly from Example Indemnity\./)
+    assert.doesNotMatch(mixed.map((s) => s.text).join(" "), /Example Indemnity/)
   })
 
   it("uses examples that fit the account and states a single line's result up front", () => {

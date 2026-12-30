@@ -3,7 +3,8 @@ import type { AuditDetails, AuditLine, Basis } from "./premiumAuditStore.js"
 
 // The Premium Audit Review's standing wording, from Patrick's premium-audit-summary skill
 // (references/plain-english.md §3-4). "Disputing the result" is Boxwood-approved text: word for word,
-// no edits. The credit bullet is ours: the skill only words the bill.
+// no edits. On a return the skill has a next step only for Travelers (carrier-formats.md §7), so other
+// carriers get none (Andrew, 2026-12-30: defer to the skill).
 
 const joinNames = (names: string[], word = "and") => (names.length < 3 ? names.join(` ${ word } `) : `${ names.slice(0, -1).join(", ") }, ${ word } ${ names.at(-1) }`)
 
@@ -47,11 +48,12 @@ export type NextStep = { lead: string; text: string; points?: string[] }
 
 export function nextSteps(d: AuditDetails): NextStep[] {
   const carriers = (matches: (change: number) => boolean) => joinNames([...new Set(d.lines.filter((l) => matches(premiumChange(l))).map((l) => l.carrier))])
-  const billing = carriers((c) => c > 0), returning = carriers((c) => c < 0)
+  const billing = carriers((c) => c > 0)
+  const travelersReturn = d.lines.some((l) => premiumChange(l) < 0 && /\btravelers\b/i.test(l.carrier))
   const steps: NextStep[] = []
 
   if(billing) steps.push({ lead: "The invoice.", text: `The additional premium is billed by the carrier, not the agency. Watch for it directly from ${ billing }. Terms are typically due on receipt or within 30 days depending on the carrier and whether the policy was financed.` })
-  if(returning) steps.push({ lead: "The credit.", text: `The return premium is issued by the carrier, not the agency. Watch for it directly from ${ returning }.` })
+  if(travelersReturn) steps.push({ lead: "The credit.", text: "Travelers credits the return premium under separate cover." })
   if(billing && d.financed) steps.push({ lead: "If the policy was financed.", text: "An audit balance is usually billed separately and is not automatically added to the existing finance agreement." })
   steps.push({ lead: "Disputing the result.", text: "If the audited figures don't match your records, let us know quickly. Carriers allow a limited window to request a re-audit, and it's far easier to correct before the balance ages." })
   if(d.lines.some((l) => l.classes.some((c) => c.basis === "Subcontracted Cost"))) {
