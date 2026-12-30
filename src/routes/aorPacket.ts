@@ -274,17 +274,19 @@ router.delete(`${ BASE }/attachments/:id`, auth0, (req: Request<{ id: string }>,
 // ---------- Chat ----------
 
 router.post(`${ BASE }/chat`, auth0, asyncHandler(async(req: Request, res: Response, next: NextFunction) => {
-  const { message, session_id, attachment_ids = [] } = req.body ?? {}
+  const { message, session_id, attachment_ids = [], open_packet_ids = [] } = req.body ?? {}
   if(typeof message !== "string" || !message.trim() || message.length > MAX_CHAT_MESSAGE_LENGTH) {
     return next(new ErrorResponse(`message is required and must be ${ MAX_CHAT_MESSAGE_LENGTH } characters or fewer`, 400))
   }
   if(session_id !== undefined && typeof session_id !== "string") return next(new ErrorResponse("session_id must be a string", 400))
   if(!validIds(attachment_ids)) return next(new ErrorResponse(`attachment_ids must be an array of at most ${ MAX_ATTACHMENTS_PER_TURN } ids`, 400))
+  if(!validIds(open_packet_ids)) return next(new ErrorResponse(`open_packet_ids must be an array of at most ${ MAX_ATTACHMENTS_PER_TURN } ids`, 400))
 
   const user = await currentUser(req)
+  const open = [...new Set(open_packet_ids)].map((id) => getJob(id)).filter((p): p is PacketEntry => p !== null && p.created_by.sub === user.sub)
   const attachments = attachment_ids.map((id) => getOwnedAttachment(id, user.sub)).filter((a): a is PacketAttachment => a !== null && !a.job_id)
   const started = Date.now()
-  const turn = await runAorPacketChatTurn(message.trim(), session_id, user, attachments)
+  const turn = await runAorPacketChatTurn(message.trim(), session_id, user, attachments, open)
   logger.info({ sub: user.sub, session_id: turn.sessionId, tool_calls: turn.toolCalls.map((c) => c.name), ms: Date.now() - started }, "[aor_packet_chat] turn finished")
   res.status(200).json({ reply: turn.reply, session_id: turn.sessionId, tool_calls: turn.toolCalls, packet_id: turn.packetId })
 }))

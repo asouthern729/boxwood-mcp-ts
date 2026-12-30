@@ -1,6 +1,6 @@
 import { newMcpServer } from "../mcpServer.js"
 import { registerAorPacketTools } from "../tools/aorPacket.js"
-import type { PacketAttachment, PacketUser } from "./aorPacketStore.js"
+import type { PacketAttachment, PacketEntry, PacketUser } from "./aorPacketStore.js"
 import { runScopedChatTurn, type ScopedChatTurn } from "./scopedToolChat.js"
 
 // The AOR Packet page's chat. Each turn lists the files on the page so Claude can start a draft, take
@@ -11,7 +11,9 @@ const SYSTEM_PROMPT = `You are the assistant on Boxwood's "AOR Packet" page. Whe
 
 It works in steps: the files are read into the details form on the page, staff review and correct it, then they build. The client signs these documents and the acknowledgment protects Boxwood, so a wrong policy number, name or date matters.
 
-Each message may start with a "[Files on the page]" block (id, filename, status). Use those ids — never invent them.
+Each message may start with a "[Files on the page]" block (id, filename, status). Use those ids — never invent them. A "[Packets open on the page]" block lists the packets the person has open right now.
+
+- Which packet they mean: the client they name, otherwise the one open on the page, even if this chat was about another packet before. If several are open, or none is and it isn't clear from this chat, ask which client before reading or changing anything. Name the client whenever you say you saved or built something.
 
 - Start a draft with aor_packet_draft only when the person asks. Mention first if the files seem to be for different clients.
 - The documents never say these; ask once, together, for whichever are missing: the scenario (mid-term: service now and stay with the carrier to renewal; quote: AOR on a quote before the renewal date; renewal: take over at the renewal date), the AOR effective date, the signer's name and title (may stay blank), and which wholesaler Boxwood will use for anything placed through one. Never pick the scenario yourself.
@@ -23,7 +25,12 @@ Each message may start with a "[Files on the page]" block (id, filename, status)
 
 Keep replies brief — this is a small chat panel.`
 
-function contextBlock(attachments: PacketAttachment[]): string {
+function packetsBlock(open: PacketEntry[]): string {
+  if(open.length === 0) return ""
+  return `[Packets open on the page]\n${ open.map((p) => `- packet_id ${ p.id }: ${ p.client_name ?? "client not known yet" }`).join("\n") }\n\n`
+}
+
+function filesBlock(attachments: PacketAttachment[]): string {
   if(attachments.length === 0) return ""
   const lines = attachments.map((a) => {
     const status = a.status === "processing" ? "still being read" : a.status === "done" ? "read" : `couldn't be read: ${ a.error }`
@@ -34,11 +41,13 @@ function contextBlock(attachments: PacketAttachment[]): string {
   return `[Files on the page]\n${ lines.join("\n") }\n\n`
 }
 
-export async function runAorPacketChatTurn(message: string, resumeSessionId: string | undefined, user: PacketUser, attachments: PacketAttachment[]): Promise<ScopedChatTurn & { packetId: string | null }> {
+export const contextBlock = (attachments: PacketAttachment[], open: PacketEntry[]) => `${ filesBlock(attachments) }${ packetsBlock(open) }`
+
+export async function runAorPacketChatTurn(message: string, resumeSessionId: string | undefined, user: PacketUser, attachments: PacketAttachment[], open: PacketEntry[] = []): Promise<ScopedChatTurn & { packetId: string | null }> {
   const server = newMcpServer()
   const touched = { id: null as string | null }
   registerAorPacketTools(server, user, touched)
-  const turn = await runScopedChatTurn(`${ contextBlock(attachments) }${ message }`, resumeSessionId, {
+  const turn = await runScopedChatTurn(`${ contextBlock(attachments, open) }${ message }`, resumeSessionId, {
     toolNames: TOOL_NAMES,
     systemPrompt: SYSTEM_PROMPT,
     logLabel: "aor_packet_chat",

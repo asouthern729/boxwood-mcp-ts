@@ -405,6 +405,38 @@ it("advertises the packet chat tools and applies only the supplied client edits 
   assert.deepEqual(store.getJob(entry.id), saved)
 })
 
+it("asks which packet instead of guessing when the person has several", async (t) => {
+  const someone = { ...owner, sub: "staff:several" }
+  const [clientTransport, serverTransport] = InMemoryTransport.createLinkedPair()
+  const server = new McpServer({ name: "packet-test-server", version: "1.0.0" })
+  const client = new Client({ name: "packet-test-client", version: "1.0.0" })
+  const touched = { id: null as string | null }
+  t.after(async () => {
+    await client.close()
+    await server.close()
+  })
+  registerAorPacketTools(server, someone, touched)
+  await server.connect(serverTransport)
+  await client.connect(clientTransport)
+  const status = async (args = {}) => {
+    const result = await client.callTool({ name: "aor_packet_status", arguments: args })
+    return JSON.parse((result.content as { text: string }[])[0].text)
+  }
+
+  const older = draft(details(), { created_by: someone, client_name: "Older Client" })
+  assert.equal((await status()).packet_id, older.id)
+  touched.id = null
+
+  const newer = draft(details(), { created_by: someone, client_name: "Newer Client", generated_at: "2026-12-30T12:00:00Z" })
+  const several = await status()
+  assert.deepEqual(several.choose_one.map((c: { packet_id: string }) => c.packet_id), [newer.id, older.id])
+  assert.equal(several.details, undefined)
+  assert.equal(touched.id, null)
+
+  assert.equal((await status({ packet_id: older.id })).packet_id, older.id)
+  assert.equal(touched.id, older.id)
+})
+
 it("includes AOR packet downloads in the counter from zero and excludes previews", () => {
   const previousStateRoot = process.env.STATE_ROOT
   process.env.STATE_ROOT = path.join(root, "state")

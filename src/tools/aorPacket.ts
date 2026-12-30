@@ -18,6 +18,9 @@ const ChangesSchema = {
   carriers: DetailsSchema.shape.carriers.optional().describe("Replaces the whole list, so include every carrier and policy, changed or not, exactly as aor_packet_status returned them")
 }
 
+// Newest first; an older packet can still be opened on the page.
+const MAX_CHOICES = 25
+
 function summary(entry: PacketEntry) {
   return {
     packet_id: entry.id,
@@ -65,12 +68,21 @@ export function registerAorPacketTools(server: McpServer, user: PacketUser, touc
   server.registerTool(
     "aor_packet_status",
     {
-      description: "Reads one of the person's AOR packets: its details, things to check, carrier rules that apply, documents built and what they leave blank. Without packet_id, uses their most recent one.",
+      description: "Reads one of the person's AOR packets: its details, things to check, carrier rules that apply, documents built and what they leave blank. Without packet_id, returns their only packet, or a list to choose from when they have several.",
       inputSchema: { packet_id: z.string().optional() }
     },
     async ({ packet_id }) => {
       noteScope("uploaded")
-      const entry = packet_id ? getJob(packet_id) : listJobs().find((j) => j.created_by.sub === user.sub)
+      const own = packet_id ? [] : listJobs().filter((j) => j.created_by.sub === user.sub)
+      // Never guess between packets: a correction could land on the wrong client's.
+      if(own.length > 1) {
+        return textResult({
+          choose_one: own.slice(0, MAX_CHOICES).map((j) => ({ packet_id: j.id, client: j.client_name, status: j.status, stage: j.stage, created: j.generated_at })),
+          ...(own.length > MAX_CHOICES ? { older_packets_not_listed: own.length - MAX_CHOICES } : {}),
+          message: "They have several packets. Use the one for the client they named; if they didn't name one, ask which."
+        })
+      }
+      const entry = packet_id ? getJob(packet_id) : own[0]
       if(!entry || entry.created_by.sub !== user.sub) return errorResult(new Error("No AOR packet of yours was found."))
       touched.id = entry.id
       return textResult(summary(entry))
