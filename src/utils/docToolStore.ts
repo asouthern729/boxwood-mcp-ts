@@ -37,6 +37,8 @@ export type BaseJobEntry<Role extends string> = {
   client_name: string | null
   status: JobStatus
   error?: string
+  // What actually went wrong, for whoever looks into it on the server. Routes never return it.
+  cause?: string
   created_by: DocToolUser
   prepared_by: string
   notes?: string

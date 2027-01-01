@@ -83,7 +83,7 @@ export function registerAorPacketTools(server: McpServer, user: PacketUser, touc
         })
       }
       const entry = packet_id ? getJob(packet_id) : own[0]
-      if(!entry || entry.created_by.sub !== user.sub) return errorResult(new Error("No AOR packet of yours was found."))
+      if(!entry || entry.created_by.sub !== user.sub) return errorResult("No AOR packet of yours was found.")
       touched.id = entry.id
       return textResult(summary(entry))
     }

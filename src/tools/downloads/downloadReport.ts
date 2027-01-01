@@ -10,6 +10,7 @@ import { agencyWallClockParts, bindableAgencyDate, formatTimestampColumn, mostRe
 import { logger } from "../../utils/logger.js"
 import { errorResult, groupByKey, textResult } from "../../utils/mcpHelpers.js"
 import { noteScope } from "../../utils/usageLog.js"
+import { UserFacingError } from "../../utils/errorResponse.js"
 
 const REPORT_JSON_MIME_TYPE = "application/json"
 
@@ -72,7 +73,7 @@ function resolveWindowBound(value: string | undefined, fallback: () => Date): Da
   const absolute = value.match(ABSOLUTE_PATTERN)
 
   if(!absolute) {
-    throw new Error(`Invalid time value: "${ value }" — expected an ISO-ish agency-local timestamp ("2026-08-28T08:00"), or relative shorthand like "24h"/"7d"`)
+    throw new UserFacingError(`Invalid time value: "${ value }" — expected an ISO-ish agency-local timestamp ("2026-08-28T08:00"), or relative shorthand like "24h"/"7d"`)
   }
 
   const [, year, month, day, hour, minute, second] = absolute

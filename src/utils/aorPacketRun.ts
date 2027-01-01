@@ -9,11 +9,12 @@ import {
 import { sanitizeForFilename } from "./docArchive.js"
 import { DocToolError, MAX_TOTAL_PAGES } from "./docToolClaude.js"
 import { logger } from "./logger.js"
+import { UserFacingError, errorCause } from "./errorResponse.js"
 
 // AOR packets: the draft reads the uploads in the background (a minute or more); the build fills
 // Patrick's templates from the reviewed details and takes under a second, so it runs in the request.
 
-export class PacketRefused extends Error {}
+export class PacketRefused extends UserFacingError {}
 // The draft is still reading; the route answers 409.
 export class PacketBusy extends PacketRefused {}
 // The details changed since the caller read them (the page's chat, or a second tab); also a 409.
@@ -60,7 +61,7 @@ async function executeDraft(entry: PacketEntry, attachments: PacketAttachment[],
     logger.error({ err: error, packet: entry.id }, "aor_packet: draft failed")
     if(getJob(entry.id)) {
       const message = error instanceof DocToolError ? error.message : "Something went wrong reading these files. Try again; if it keeps failing, let Andrew know."
-      writeJob({ ...entry, status: "failed", error: message, finished_at: new Date().toISOString() })
+      writeJob({ ...entry, status: "failed", error: message, cause: errorCause(error), finished_at: new Date().toISOString() })
     }
   } finally {
     finishRunning(entry.id)

@@ -34,8 +34,8 @@ export function completeQuoteUpload(archiveFilename: string, record: QuoteUpload
   return writeUploadRecord(documentDir(archiveFilename), { ...record, status: "done", extraction })
 }
 
-export function failQuoteUpload(archiveFilename: string, record: QuoteUpload, error: string): QuoteUpload {
-  return writeUploadRecord(documentDir(archiveFilename), { ...record, status: "error", error })
+export function failQuoteUpload(archiveFilename: string, record: QuoteUpload, error: string, cause?: string): QuoteUpload {
+  return writeUploadRecord(documentDir(archiveFilename), { ...record, status: "error", error, ...(cause ? { cause } : {}) })
 }
 
 // Oldest first, so when two quotes cover the same line the later upload wins (clQuoteMerge.ts).

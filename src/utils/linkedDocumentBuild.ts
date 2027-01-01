@@ -9,6 +9,7 @@ import { resolveTargetMonthWindow } from "./monthlyRenewalWindow.js"
 import { splitBondOnly } from "./policyLineOfBusiness.js"
 import { readManifest as readPremiumManifest } from "./renewalPremiumSummaryArchive.js"
 import { NoCommercialPoliciesError, generateRenewalPremiumSummary, renewalMonthOf } from "./renewalPremiumSummaryGenerate.js"
+import { UserFacingError } from "./errorResponse.js"
 
 // Builds the missing half of a linked pair from the dashboard (Andrew, 2026-11-21): from a Renewal
 // Premium Spreadsheet's preview, its CL Renewal Summary; from a summary's, its spreadsheet. Each uses
@@ -25,7 +26,7 @@ import { NoCommercialPoliciesError, generateRenewalPremiumSummary, renewalMonthO
 // is already there (created: false) — a second click, or a document that appeared since the page
 // loaded, opens it rather than building a duplicate.
 
-export class LinkedBuildError extends Error {
+export class LinkedBuildError extends UserFacingError {
   constructor(message: string, readonly status: 404 | 409) {
     super(message)
   }

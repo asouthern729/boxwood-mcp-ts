@@ -5,7 +5,7 @@ import path from "node:path"
 import auth0 from "../middleware/auth/auth0/index.js"
 import { recordDownload } from "../utils/downloadLog.js"
 import asyncHandler from "../middleware/async/index.js"
-import { ErrorResponse } from "../utils/errorResponse.js"
+import { ErrorResponse, errorCause } from "../utils/errorResponse.js"
 import { PdfConverterUnavailableError, pdfForDocx } from "../utils/docxToPdf.js"
 import {
   CL_RENEWAL_SUMMARY_OUTPUT_DIR, deleteClRenewalSummary, readClRenewalSummaryManifest
@@ -166,7 +166,7 @@ async function processQuoteUpload(filename: string, upload: QuoteUpload, file: B
     const message = error instanceof QuoteExtractionError || error instanceof ClRenewalSummaryRebuildError
       ? error.message
       : "Something went wrong reading this quote. Try uploading it again."
-    failQuoteUpload(filename, upload, message)
+    failQuoteUpload(filename, upload, message, errorCause(error))
   }
 }
 

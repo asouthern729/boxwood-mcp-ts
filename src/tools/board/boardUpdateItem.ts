@@ -5,6 +5,7 @@ import { logger } from "../../utils/logger.js"
 import { errorResult, textResult } from "../../utils/mcpHelpers.js"
 import { resolveBoardItem } from "./resolveBoardItem.js"
 import { toLocalizedPlain } from "./localizeBoardTimestamps.js"
+import { UserFacingError } from "../../utils/errorResponse.js"
 
 export function registerBoardUpdateItemTool(server: McpServer) {
   server.registerTool(
@@ -25,7 +26,7 @@ export function registerBoardUpdateItemTool(server: McpServer) {
     async ({ id, name, new_name, status, priority, notes }) => {
       try {
         if(new_name === undefined && status === undefined && priority === undefined && notes === undefined) {
-          throw new Error("Provide at least one of new_name, status, priority, or notes to update")
+          throw new UserFacingError("Provide at least one of new_name, status, priority, or notes to update")
         }
 
         const item = await resolveBoardItem(id, name)

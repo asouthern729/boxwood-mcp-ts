@@ -5,8 +5,9 @@ import { fetchCurrentRenewalByPolno } from "./renewalPremiumSummaryPolicyValues.
 import type { NumericCellEdit } from "./xlsxCellPatch.js"
 import { patchNumericCells, readCells } from "./xlsxCellPatch.js"
 import { syncLinkedRenewalSummaries } from "./renewalSummaryPremiumSync.js"
+import { UserFacingError } from "./errorResponse.js"
 
-export class RenewalPremiumSummaryRefreshError extends Error {}
+export class RenewalPremiumSummaryRefreshError extends UserFacingError {}
 
 export type RenewalPremiumSummaryRefreshChange = {
   row: number

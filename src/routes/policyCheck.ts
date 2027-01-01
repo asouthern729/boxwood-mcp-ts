@@ -7,7 +7,7 @@ import asyncHandler from "../middleware/async/index.js"
 import { currentUser, viewerSub } from "../utils/docToolUser.js"
 import { recordDownload } from "../utils/downloadLog.js"
 import { PdfConverterUnavailableError, pdfForDocx } from "../utils/docxToPdf.js"
-import { ErrorResponse } from "../utils/errorResponse.js"
+import { ErrorResponse, errorCause } from "../utils/errorResponse.js"
 import { logger } from "../utils/logger.js"
 import { PolicyCheckError, ROLES, readDocumentProfile, type PolicyCheckRole } from "../utils/policyCheckAnalysis.js"
 import { runPolicyCheckChatTurn } from "../utils/policyCheckChat.js"
@@ -34,7 +34,7 @@ const ATTACHMENT_NOT_FOUND = { error: "not_found", error_description: "This file
 const isRole = (value: unknown): value is PolicyCheckRole => typeof value === "string" && (ROLES as readonly string[]).includes(value)
 
 function publicEntry(entry: CheckEntry) {
-  const { notes: _notes, ...rest } = entry
+  const { notes: _notes, cause: _cause, ...rest } = entry
   return { ...rest, ...(entry.filename ? { sizeBytes: reportSize(entry.filename) } : {}) }
 }
 
@@ -146,7 +146,7 @@ async function readProfile(record: PolicyCheckAttachment): Promise<void> {
     logger.error({ err: error, attachment: record.id }, "policy_check attachment read failed")
     const message = error instanceof PolicyCheckError ? error.message : "Something went wrong reading this file. Try uploading it again."
     const latest = getOwnedAttachment(record.id, record.owner_sub) ?? record
-    updateAttachment({ ...latest, status: "error", error: message })
+    updateAttachment({ ...latest, status: "error", error: message, cause: errorCause(error) })
   }
 }
 

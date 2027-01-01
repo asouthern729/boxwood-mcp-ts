@@ -3,6 +3,7 @@ import path from "node:path"
 import { AlignmentType, BorderStyle, Document, ImageRun, Packer, Paragraph, ShadingType, Table, TableCell, TableLayoutType, TableRow, TextRun, WidthType } from "docx"
 import { PDFDocument, PDFTextField, StandardFonts, type PDFFont } from "pdf-lib"
 import type { PacketCarrier, PacketDetails, PacketPolicy, Scenario } from "./aorPacketStore.js"
+import { UserFacingError } from "./errorResponse.js"
 
 // The AOR packet's documents, a port of Patrick's boxwood-aor-packet skill (scripts/build_aor_packet.py):
 // ACORD 36 PDFs, the client's acknowledgment letter, wholesaler broker of record letters and carrier
@@ -23,7 +24,7 @@ export const ACORD_ROWS = 7
 
 // ---------- ACORD 36 ----------
 
-export class UnprintableText extends Error {}
+export class UnprintableText extends UserFacingError {}
 
 function assertPrintable(font: PDFFont, value: string): void {
   for(const char of value.replace(/\n/g, "")) {

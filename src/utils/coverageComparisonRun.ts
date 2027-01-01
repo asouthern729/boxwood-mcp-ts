@@ -7,11 +7,12 @@ import {
   createJob, finishRunning, getJob, getOwnedAttachment, readAttachmentDoc, saveFindings, writeJob, writeReport,
   type ComparisonAttachment, type ComparisonEntry, type ComparisonUser
 } from "./coverageComparisonStore.js"
+import { UserFacingError, errorCause } from "./errorResponse.js"
 
 // Starts and runs one CL Coverage Comparison in the background (a few minutes — longer than nginx
 // lets a request wait). Same shape as policyCheckRun.ts, without the AMS360 step.
 
-export class ComparisonRefused extends Error {}
+export class ComparisonRefused extends UserFacingError {}
 
 // The Premium Summary's total row (or the sum of the numeric rows when there's no total row).
 function premiumTotals(c: Comparison): ComparisonEntry["premium"] {
@@ -67,7 +68,7 @@ async function executeComparison(entry: ComparisonEntry, attachments: Comparison
     logger.error({ err: error, comparison: entry.id }, "coverage_comparison: failed")
     if(getJob(entry.id)) {
       const message = error instanceof DocToolError ? error.message : "Something went wrong running this comparison. Try again; if it keeps failing, let Andrew know."
-      writeJob({ ...entry, status: "failed", error: message, finished_at: new Date().toISOString() })
+      writeJob({ ...entry, status: "failed", error: message, cause: errorCause(error), finished_at: new Date().toISOString() })
     }
   } finally {
     finishRunning(entry.id)

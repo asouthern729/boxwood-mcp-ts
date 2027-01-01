@@ -1,3 +1,5 @@
+import { UserFacingError } from "./errorResponse.js"
+
 const RELATIVE_PATTERN = /^(\d+)(h|d)$/i
 
 export function resolveSince(value: string): Date {
@@ -21,7 +23,7 @@ function parseTimestamp(value: string, field: string): Date {
   const parsed = new Date(value)
 
   if(Number.isNaN(parsed.getTime())) {
-    throw new Error(`Invalid ${ field } value: "${ value }" — expected an ISO timestamp, or relative shorthand like "24h"/"7d" for since`)
+    throw new UserFacingError(`Invalid ${ field } value: "${ value }" — expected an ISO timestamp, or relative shorthand like "24h"/"7d" for since`)
   }
 
   return parsed

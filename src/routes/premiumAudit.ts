@@ -14,7 +14,7 @@ import { DocToolError } from "../utils/docToolClaude.js"
 import { currentUser, viewerSub } from "../utils/docToolUser.js"
 import { PdfConverterUnavailableError, pdfForDocx } from "../utils/docxToPdf.js"
 import { recordDownload } from "../utils/downloadLog.js"
-import { ErrorResponse } from "../utils/errorResponse.js"
+import { ErrorResponse, errorCause } from "../utils/errorResponse.js"
 import { logger } from "../utils/logger.js"
 import { auditIssues, auditWarnings, netChange, premiumChange } from "../utils/premiumAuditFigures.js"
 import { readDocumentProfile } from "../utils/policyCheckAnalysis.js"
@@ -38,7 +38,7 @@ const validIds = (ids: unknown): ids is string[] => Array.isArray(ids) && ids.le
 
 // The details go back only to the audit's owner; colleagues see the list and the documents.
 function publicEntry(entry: AuditEntry, viewer: string) {
-  const { details, drafted, built_from, builds: _builds, files: _files, filename, review_notes, ...rest } = entry
+  const { details, drafted, built_from, builds: _builds, files: _files, filename, review_notes, cause: _cause, ...rest } = entry
   const own = entry.created_by.sub === viewer
   // What the document says, not unbuilt edits to it.
   const built = built_from ? JSON.parse(built_from) as AuditDetails : null
@@ -223,7 +223,7 @@ async function readProfile(record: AuditAttachment): Promise<void> {
     logger.error({ err: error, attachment: record.id }, "premium_audit attachment read failed")
     const message = error instanceof DocToolError ? error.message : "Something went wrong reading this file. Try uploading it again."
     const latest = current()
-    if(latest) updateAttachment({ ...latest, status: "error", error: message })
+    if(latest) updateAttachment({ ...latest, status: "error", error: message, cause: errorCause(error) })
   }
 }
 

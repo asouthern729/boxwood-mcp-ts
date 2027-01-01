@@ -14,7 +14,7 @@ import { DocToolError } from "../utils/docToolClaude.js"
 import { currentUser, viewerSub } from "../utils/docToolUser.js"
 import { PdfConverterUnavailableError, pdfForDocx } from "../utils/docxToPdf.js"
 import { recordDownload } from "../utils/downloadLog.js"
-import { ErrorResponse } from "../utils/errorResponse.js"
+import { ErrorResponse, errorCause } from "../utils/errorResponse.js"
 import { logger } from "../utils/logger.js"
 import { readDocumentProfile } from "../utils/policyCheckAnalysis.js"
 import { ACCEPTED_FILES_MESSAGE, sniffUpload, uploadExt } from "../utils/uploadNormalize.js"
@@ -37,7 +37,7 @@ const validIds = (ids: unknown): ids is string[] => Array.isArray(ids) && ids.le
 
 // The details go back only to the packet's owner; colleagues see the list and the documents.
 function publicEntry(entry: PacketEntry, viewer: string) {
-  const { details, built_from: _built, builds: _builds, files: _files, review_notes, blanks, documents, ...rest } = entry
+  const { details, built_from: _built, builds: _builds, files: _files, review_notes, blanks, documents, cause: _cause, ...rest } = entry
   const own = entry.created_by.sub === viewer
   return {
     ...rest,
@@ -223,7 +223,7 @@ async function readProfile(record: PacketAttachment): Promise<void> {
     logger.error({ err: error, attachment: record.id }, "aor_packet attachment read failed")
     const message = error instanceof DocToolError ? error.message : "Something went wrong reading this file. Try uploading it again."
     const latest = getOwnedAttachment(record.id, record.owner_sub) ?? record
-    updateAttachment({ ...latest, status: "error", error: message })
+    updateAttachment({ ...latest, status: "error", error: message, cause: errorCause(error) })
   }
 }
 

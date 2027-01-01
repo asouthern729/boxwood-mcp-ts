@@ -44,7 +44,7 @@ export function registerBoardDeleteItemTool(server: McpServer) {
 
             confirmed = elicitResult.action === "accept" && elicitResult.content?.confirm === true
           } catch{
-            return errorResult(new Error(`This client can't show a confirmation prompt directly. Ask the person you're working with to confirm deleting "${ itemName }", then call board_delete_item again with confirm: true.`))
+            return errorResult(`This client can't show a confirmation prompt directly. Ask the person you're working with to confirm deleting "${ itemName }", then call board_delete_item again with confirm: true.`)
           }
 
           if(!confirmed) {

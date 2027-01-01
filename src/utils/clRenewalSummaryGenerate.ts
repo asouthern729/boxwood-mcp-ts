@@ -14,6 +14,7 @@ import { withClRenewalTerms } from "./clRenewalTerms.js"
 import { renewalSummaryGaps, type CoverageGap } from "./coverageGaps.js"
 import { fetchPolicyLobInfo } from "./policyLineOfBusiness.js"
 import { linkedPremiumSummary } from "./renewalSummaryPremiums.js"
+import { UserFacingError } from "./errorResponse.js"
 
 export type GeneratedClRenewalSummary = {
   buffer: Buffer
@@ -253,7 +254,7 @@ export function archivedPolids(entry: DocArchiveEntry): string[] | null {
   return match ? [match[1]] : null
 }
 
-export class ClRenewalSummaryRebuildError extends Error {}
+export class ClRenewalSummaryRebuildError extends UserFacingError {}
 
 // The policy terms an archived document was built from, by polid — not through resolveClPolicies'
 // in-force filter, so a document stays rebuildable (quote upload/removal, renewal landing) after its

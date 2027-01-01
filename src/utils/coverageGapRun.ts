@@ -7,11 +7,12 @@ import {
   createJob, finishRunning, getJob, getOwnedAttachment, readAttachmentDoc, saveFindings, writeJob, writeReport,
   type GapAttachment, type GapEntry, type GapUser
 } from "./coverageGapStore.js"
+import { UserFacingError, errorCause } from "./errorResponse.js"
 
 // Starts and runs one Coverage Gap analysis in the background (a few minutes — longer than nginx
 // lets a request wait). Same shape as coverageComparisonRun.ts, with one set of documents.
 
-export class GapRefused extends Error {}
+export class GapRefused extends UserFacingError {}
 
 export const MAX_NOTES_LENGTH = 4000
 
@@ -59,7 +60,7 @@ async function executeGapAnalysis(entry: GapEntry, attachments: GapAttachment[])
     logger.error({ err: error, analysis: entry.id }, "coverage_gap: failed")
     if(getJob(entry.id)) {
       const message = error instanceof DocToolError ? error.message : "Something went wrong running this gap analysis. Try again; if it keeps failing, let Andrew know."
-      writeJob({ ...entry, status: "failed", error: message, finished_at: new Date().toISOString() })
+      writeJob({ ...entry, status: "failed", error: message, cause: errorCause(error), finished_at: new Date().toISOString() })
     }
   } finally {
     finishRunning(entry.id)

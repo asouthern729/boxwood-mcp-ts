@@ -6,6 +6,7 @@ import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js"
 import { stateDir } from "../config/config.js"
 import type { Auth0User } from "./auth0.js"
 import { logger } from "./logger.js"
+import { errorResult } from "./mcpHelpers.js"
 import { bearerToken, resolveUser } from "./requestUser.js"
 
 // Who used what, one JSON line per event in <STATE_ROOT>/usage/YYYY-MM.jsonl (report with
@@ -140,6 +141,10 @@ export function instrumentServer(server: McpServer): McpServer {
         const result = await callNotes.run(notes, () => handler(...args))
         isError = Boolean((result as { isError?: boolean } | undefined)?.isError)
         return result
+      } catch(error) {
+        // Most tools handle their own errors; the SDK would show anything else to the caller as is.
+        logger.error({ err: error, tool: name }, "tool threw")
+        return errorResult(error)
       } finally {
         writeRecord(ctx, { kind: "tool", tool: name, argKeys: Object.keys(input), ...scopeFields(notes), durationMs: Date.now() - started, isError })
       }

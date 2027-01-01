@@ -11,6 +11,7 @@ import { PROPOSAL_BUILDER_OUTPUT_DIR } from "./proposalBuilderArchive.js"
 import { QuoteExtractionError, extractQuote, type QuoteExtraction } from "./quoteExtraction.js"
 import { ACCEPTED_FILES_MESSAGE, sniffUpload, uploadExt } from "./uploadNormalize.js"
 import { deleteUpload, readUpload, saveUpload, uploadFilePath, writeUploadRecord, type UploadRecord } from "./uploadStore.js"
+import { UserFacingError, errorCause } from "./errorResponse.js"
 
 const execFileAsync = promisify(execFile)
 
@@ -38,7 +39,7 @@ const ATTACHMENTS_DIR = path.join(PROPOSAL_BUILDER_OUTPUT_DIR, "attachments")
 // A read that never finished (the server restarted mid-read) would otherwise poll forever.
 const STALE_AFTER_MS = 20 * 60 * 1000
 
-export class UnsupportedAttachmentError extends Error {}
+export class UnsupportedAttachmentError extends UserFacingError {}
 
 // ---------- Kind detection (from the bytes — browsers send no reliable type for a .docx) ----------
 
@@ -158,7 +159,7 @@ export async function processAttachment(record: ProposalAttachment, file: Buffer
   } catch(error) {
     logger.error({ err: error, attachment: record.id, kind: record.kind }, "proposal_builder attachment read failed")
     const message = error instanceof QuoteExtractionError ? error.message : "Something went wrong reading this file. Try uploading it again."
-    writeUploadRecord(ATTACHMENTS_DIR, { ...record, status: "error", error: message })
+    writeUploadRecord(ATTACHMENTS_DIR, { ...record, status: "error", error: message, cause: errorCause(error) })
   }
 }
 

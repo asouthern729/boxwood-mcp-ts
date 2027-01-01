@@ -1,11 +1,15 @@
+import { userMessage } from "./errorResponse.js"
+
 export function textResult(data: unknown) {
   return {
     content: [{ type: "text" as const, text: JSON.stringify(data, null, 2) }]
   }
 }
 
+// A string is a message written for the person asking. A caught error shows its own message only if
+// it's a UserFacingError; anything else becomes a plain sentence, so log it before returning this.
 export function errorResult(error: unknown) {
-  const message = error instanceof Error ? error.message : String(error)
+  const message = typeof error === "string" ? error : userMessage(error)
 
   return {
     content: [{ type: "text" as const, text: message }],

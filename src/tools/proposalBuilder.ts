@@ -52,7 +52,7 @@ export function registerProposalBuilderTool(server: McpServer, user: ProposalCre
       noteScope("uploaded")
       const refuse = (reason: string) => {
         logger.warn({ sub: user.sub, attachment_ids, proposal_filename, reason }, "proposal_builder refused")
-        return errorResult(new Error(reason))
+        return errorResult(reason)
       }
 
       try {

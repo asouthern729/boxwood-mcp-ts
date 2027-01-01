@@ -2,6 +2,7 @@ import type Anthropic from "@anthropic-ai/sdk"
 import ExcelJS from "exceljs"
 import { PDFDocument } from "pdf-lib"
 import { PdfConverterUnavailableError, convertDocxToPdf, convertXlsToXlsx } from "./docxToPdf.js"
+import { UserFacingError } from "./errorResponse.js"
 
 // Every upload tool (CL Renewal Summary quotes, Proposal Builder, Coverage Comparison, Policy Check,
 // Coverage Gap) accepts the same file types, and each type is read the same way everywhere
@@ -18,7 +19,7 @@ export type UploadKind = "pdf" | "docx" | "xlsx" | "xls" | "png" | "jpeg"
 export const ACCEPTED_FILES_MESSAGE = "Upload a PDF, Word (.docx), Excel (.xlsx or .xls), or PNG/JPEG file."
 
 // Errors whose message is written for staff and can be shown as-is.
-export class UploadReadError extends Error {}
+export class UploadReadError extends UserFacingError {}
 
 const PDF_HEADER = Buffer.from("%PDF-")
 const ZIP_HEADER = Buffer.from([0x50, 0x4b, 0x03, 0x04])
@@ -82,8 +83,8 @@ async function libreOffice(convert: () => Promise<Buffer>, what: string): Promis
   try {
     return await convert()
   } catch(error) {
-    if(error instanceof PdfConverterUnavailableError) throw new UploadReadError(`${ what } files can't be read on this server yet. Save the file as a PDF and upload that.`)
-    throw new UploadReadError(`This ${ what } file couldn't be opened. Save it again (or as a PDF) and upload that.`)
+    if(error instanceof PdfConverterUnavailableError) throw new UploadReadError(`${ what } files can't be read on this server yet. Save the file as a PDF and upload that.`, { cause: error })
+    throw new UploadReadError(`This ${ what } file couldn't be opened. Save it again (or as a PDF) and upload that.`, { cause: error })
   }
 }
 
@@ -98,8 +99,8 @@ async function imageToPdf(image: Buffer, kind: "png" | "jpeg"): Promise<Buffer> 
     const [w, h] = [embedded.width * scale, embedded.height * scale]
     pdf.addPage([w, h]).drawImage(embedded, { x: 0, y: 0, width: w, height: h })
     return Buffer.from(await pdf.save())
-  } catch {
-    throw new UploadReadError("This image couldn't be opened. Save it as a PDF or a standard JPEG and upload that.")
+  } catch(error) {
+    throw new UploadReadError("This image couldn't be opened. Save it as a PDF or a standard JPEG and upload that.", { cause: error })
   }
 }
 
@@ -135,8 +136,8 @@ export async function workbookText(file: Buffer): Promise<string> {
   const workbook = new ExcelJS.Workbook()
   try {
     await workbook.xlsx.load(file as unknown as ArrayBuffer)
-  } catch {
-    throw new UploadReadError("This Excel file couldn't be opened. Save it again as .xlsx and upload that.")
+  } catch(error) {
+    throw new UploadReadError("This Excel file couldn't be opened. Save it again as .xlsx and upload that.", { cause: error })
   }
 
   const sheets: string[] = []

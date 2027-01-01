@@ -9,13 +9,14 @@ import {
 } from "./benefitsGuideStore.js"
 import { DocToolError, MAX_TOTAL_PAGES } from "./docToolClaude.js"
 import { logger } from "./logger.js"
+import { UserFacingError, errorCause } from "./errorResponse.js"
 
 // Starts and runs Employee Benefits Guide drafts and builds in the background (each takes minutes).
 // Draft: read the documents → config + questions (benefitsGuideAnalysis.ts). Build: apply new
 // answers → validate → the skill's scripts → guide + overview (benefitsGuideBuild.ts). A rebuild
 // keeps the last good documents on the record until the new ones replace them.
 
-export class GuideRefused extends Error {}
+export class GuideRefused extends UserFacingError {}
 // The guide is mid-run; the route answers 409.
 export class GuideBusy extends GuideRefused {}
 
@@ -99,7 +100,7 @@ async function executeDraft(entry: GuideEntry, attachments: GuideAttachment[]): 
     logger.info({ guide: entry.id, ms: Date.now() - started, questions: draft.questions.length }, "benefits_guide: draft finished")
   } catch(error) {
     logger.error({ err: error, guide: entry.id }, "benefits_guide: draft failed")
-    if(getJob(entry.id)) writeJob({ ...entry, status: "failed", error: error instanceof DocToolError ? error.message : genericFailure("drafting this guide"), finished_at: new Date().toISOString() })
+    if(getJob(entry.id)) writeJob({ ...entry, status: "failed", error: error instanceof DocToolError ? error.message : genericFailure("drafting this guide"), cause: errorCause(error), finished_at: new Date().toISOString() })
   } finally {
     finishRunning(entry.id)
   }
@@ -234,7 +235,7 @@ async function executeBuild(entry: GuideEntry): Promise<void> {
     writeJob({
       ...latest,
       status: "done",
-      error: undefined,
+      error: undefined, cause: undefined,
       stage: "built",
       client_name: employerName(config) ?? latest.client_name,
       questions: withIds(latest.questions.map((q) => (appliedIds.has(q.id) ? { ...q, applied: q.answer } : q)), added),
@@ -250,7 +251,7 @@ async function executeBuild(entry: GuideEntry): Promise<void> {
     logger.error({ err: error, guide: entry.id }, "benefits_guide: build failed")
     const latest = getJob(entry.id)
     // The last good files stay on the record.
-    if(latest) writeJob({ ...latest, status: "failed", error: error instanceof DocToolError ? error.message : genericFailure("building this guide"), finished_at: new Date().toISOString() })
+    if(latest) writeJob({ ...latest, status: "failed", error: error instanceof DocToolError ? error.message : genericFailure("building this guide"), cause: errorCause(error), finished_at: new Date().toISOString() })
   } finally {
     finishRunning(entry.id)
   }
@@ -264,7 +265,7 @@ export function startBuild(user: GuideUser, id: string, answers: Record<string, 
     if(Object.keys(answers).length > 0) writeJob({ ...entry, questions })
     throw new GuideRefused(`Answer every question before building (${ unanswered.length } left: ${ unanswered.map((q) => q.id).join(", ") }). "Leave it out" is a fine answer.`)
   }
-  const running = writeJob({ ...entry, questions, status: "running", error: undefined })
+  const running = writeJob({ ...entry, questions, status: "running", error: undefined, cause: undefined })
   markRunning(running.id)
   void executeBuild(running)
   logger.info({ sub: user.sub, guide: id }, "benefits_guide: build started")

@@ -8,6 +8,7 @@ import { sanitizeForFilename } from "./riskProfileArchive.js"
 import { storeDownload } from "./downloadStore.js"
 import type { ExtraRow, KnownLobCode, LobRowFill, OtherPolicyRow, PremiumFallbackNote } from "./renewalPremiumSummaryWorkbook.js"
 import { LOB_ROW_ORDER, buildRenewalPremiumSummaryWorkbook } from "./renewalPremiumSummaryWorkbook.js"
+import { UserFacingError } from "./errorResponse.js"
 
 const XLSX_MIME_TYPE = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
 
@@ -94,7 +95,7 @@ function formatDate(value: string | null): string {
   return value ? value.slice(0, 10) : ""
 }
 
-export class NoCommercialPoliciesError extends Error {}
+export class NoCommercialPoliciesError extends UserFacingError {}
 
 // YYYY-MM of a YYYY-MM-DD renewal date — the per-renewal-month part of an archived workbook's key.
 export function renewalMonthOf(renewalDate: string): string {

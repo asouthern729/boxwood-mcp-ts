@@ -10,6 +10,7 @@ import type { ProposalAttachment } from "./proposalAttachments.js"
 import type { ProposalCreator, ProposalEntry } from "./proposalBuilderArchive.js"
 import { AGENCY } from "./proposalStyle.js"
 import type { LocationRow } from "./riskProfileDoc.js"
+import { UserFacingError } from "./errorResponse.js"
 
 // Builds a Proposal Builder document purely from uploaded files, in the CL Renewal Summary's
 // Commercial Insurance Proposal layout (clProposalDoc.ts). An AMS360 proposal supplies the expiring
@@ -294,7 +295,7 @@ function sourceFile(comment: string | undefined): string | undefined {
 
 const sectionKey = (title: string) => title.toLowerCase().replace(/[^a-z0-9]/g, "")
 
-export class ProposalBuildError extends Error {}
+export class ProposalBuildError extends UserFacingError {}
 
 export type BuildProposalInput = {
   attachments: ProposalAttachment[]
