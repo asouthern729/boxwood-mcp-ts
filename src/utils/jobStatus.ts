@@ -106,7 +106,7 @@ const CHICAGO = new Intl.DateTimeFormat("en-US", {
   year: "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "numeric", second: "numeric"
 })
 
-function chicagoParts(date: Date): { year: number; month: number; day: number; hour: number; minute: number; second: number } {
+export function chicagoParts(date: Date): { year: number; month: number; day: number; hour: number; minute: number; second: number } {
   const parts = Object.fromEntries(CHICAGO.formatToParts(date).filter((p) => p.type !== "literal").map((p) => [p.type, Number(p.value)]))
   return { year: parts.year, month: parts.month, day: parts.day, hour: parts.hour, minute: parts.minute, second: parts.second }
 }
