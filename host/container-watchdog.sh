@@ -21,8 +21,9 @@ CONF="${WATCHDOG_CONF:-$HOME/.config/boxwood-watchdog/watchdog.env}"
 # shellcheck source=/dev/null
 [[ -r "$CONF" ]] && . "$CONF"
 
-: "${WATCH_CONTAINERS:=boxwood-mcp boxwood-tools boxwood-jobs portainer_agent}"
-# Containers the watchdog may restart by itself. portainer_agent is left out on purpose.
+: "${WATCH_CONTAINERS:=boxwood-mcp boxwood-tools boxwood-jobs ams360-etl portainer_agent}"
+# Containers the watchdog may restart by itself. portainer_agent is left out on
+# purpose, and so is ams360-etl: a restart could cut off a running sync.
 : "${AUTOHEAL_CONTAINERS:=boxwood-mcp boxwood-tools boxwood-jobs}"
 # HTTP health endpoints probed from the host, "container=url" pairs. These catch a process that is
 # dead or wedged even when Docker still says "running".
