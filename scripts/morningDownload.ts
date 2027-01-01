@@ -243,7 +243,10 @@ async function main() {
       if(Array.isArray(content)) {
         for(const block of content) {
           if(block.type === "tool_result") {
-            const text = typeof block.content === "string" ? block.content : JSON.stringify(block.content)
+            // The blocks' text itself, not the block array as JSON: download_report's text is parsed below.
+            const text = typeof block.content === "string"
+              ? block.content
+              : block.content?.map((part) => (part.type === "text" ? part.text : "")).join("")
             console.log(`[morningDownload] tool_result (error=${ !!block.is_error }): ${ text?.slice(0, 300) }`)
 
             if(!block.is_error && workbookToolUseIds.has(block.tool_use_id)) {
@@ -258,7 +261,7 @@ async function main() {
 
             if(!block.is_error && downloadReportToolUseIds.has(block.tool_use_id)) {
               try {
-                const parsed = JSON.parse(text)
+                const parsed = JSON.parse(text ?? "")
                 const reportToken: string | undefined = parsed?.report_token
                 const syncMetadata = parsed?.sync_metadata
                 if(reportToken && syncMetadata) {
