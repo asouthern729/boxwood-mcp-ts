@@ -13,6 +13,9 @@ export const DOC_TOOL_MODEL = "claude-opus-5-5"
 // Opus 5.5 takes up to 600 PDF pages in one request.
 export const MAX_TOTAL_PAGES = 600
 
+// Cut off mid-answer, by the output cap or by the context window filling up.
+const ranOut = (stopReason: string | null | undefined) => stopReason === "max_tokens" || stopReason === "model_context_window_exceeded"
+
 let client: Anthropic | null = null
 export const anthropic = () => (client ??= new Anthropic())
 
@@ -22,6 +25,54 @@ export { UploadReadError as DocToolError }
 const DocToolError = UploadReadError
 
 export type DocumentGroup = { heading: string; documents: { title: string; filename: string; doc: ReadableDoc }[] }
+
+// ---------- Size check ----------
+
+// Everything in a request has to fit the model's context window. Pages are a poor guide to that:
+// a dense page measured about 3,300 tokens, so 600 of them is near twice the window. Policy Checks of
+// 489 to 600 pages passed the page cap and then failed (2026-12-14, -18 and -21), most likely on this.
+const CONTEXT_TOKENS = 1_000_000
+// Counting needs the PDF inline (the endpoint doesn't take Files API ids) in a request under 32 MB,
+// and base64 adds a third.
+const MAX_COUNTABLE_BYTES = 22 * 1024 * 1024
+
+export const isPromptTooLong = (error: unknown): boolean =>
+  error instanceof Anthropic.BadRequestError && /prompt is too long/i.test(error.message)
+
+const tooLongMessage = (filenames: string[], longest?: string) => filenames.length === 1
+  ? "This document is too long to read in one run. Upload only the sections you need."
+  : `These documents are too long to read in one run. Upload only the sections you need${ longest ? `, starting with the longest: ${ longest }` : "" }.`
+
+// Refuses documents that can't fit, naming the longest. Only a definite "too long" stops the run: a
+// count that fails, or a file too big to count, leaves it to the real request (isPromptTooLong).
+async function assertFits(groups: DocumentGroup[], logLabel: string): Promise<void> {
+  const documents = groups.flatMap((g) => g.documents)
+  // A token is at least a character, so text alone this short always fits.
+  const textChars = documents.reduce((sum, { doc }) => sum + (doc.format === "text" ? doc.data.length : 0), 0)
+  if(documents.every(({ doc }) => doc.format === "text") && textChars < CONTEXT_TOKENS) return
+
+  const counts: { filename: string; tokens: number }[] = []
+  try {
+    // One at a time, so only one file's base64 copy is in memory.
+    for(const { doc, filename, title } of documents) {
+      if(doc.format === "pdf" && doc.data.length > MAX_COUNTABLE_BYTES) continue
+      const { input_tokens } = await anthropic().beta.messages.countTokens({
+        model: DOC_TOOL_MODEL, messages: [{ role: "user", content: [documentBlock(doc, title)] }]
+      })
+      counts.push({ filename, tokens: input_tokens })
+    }
+  } catch(error) {
+    logger.warn({ err: error }, `${ logLabel }: couldn't count tokens; running without the size check`)
+  }
+
+  const total = counts.reduce((sum, c) => sum + c.tokens, 0)
+  logger.info({ tokens: total, counted: counts.length, documents: documents.length }, `${ logLabel }: size checked`)
+  if(total <= CONTEXT_TOKENS) return
+  const longest = counts.reduce((a, b) => (b.tokens > a.tokens ? b : a))
+  throw new DocToolError(tooLongMessage(documents.map((d) => d.filename), longest.filename), {
+    cause: new Error(`${ total } tokens > ${ CONTEXT_TOKENS }: ${ counts.map((c) => `${ c.filename } ${ c.tokens }`).join(", ") }`)
+  })
+}
 
 export async function analyzeDocuments<T extends z.ZodType>({ groups, trailingText, system, schema, logLabel }: {
   groups: DocumentGroup[]
@@ -33,6 +84,7 @@ export async function analyzeDocuments<T extends z.ZodType>({ groups, trailingTe
   const tooBig = "These documents produced more than fits in one run. Split them up and run again."
   const unreadable = "The documents were read but the result couldn't be used. Run it again."
   const uploaded: string[] = []
+  await assertFits(groups, logLabel)
 
   try {
     const blocks: Anthropic.Beta.BetaContentBlockParam[] = []
@@ -67,13 +119,14 @@ export async function analyzeDocuments<T extends z.ZodType>({ groups, trailingTe
     try {
       response = await stream.finalMessage()
     } catch(error) {
+      if(isPromptTooLong(error)) throw new DocToolError(tooLongMessage(groups.flatMap((g) => g.documents.map((d) => d.filename))), { cause: error })
       if(error instanceof Anthropic.APIError) throw error
-      throw new DocToolError(stream.currentMessage?.stop_reason === "max_tokens" ? tooBig : unreadable)
+      throw new DocToolError(ranOut(stream.currentMessage?.stop_reason) ? tooBig : unreadable, { cause: error })
     }
 
     logger.info({ usage: response.usage, stop_reason: response.stop_reason }, `${ logLabel }: analysis finished`)
     if(response.stop_reason === "refusal") throw new DocToolError("The documents couldn't be read (the request was declined). Try different copies of the files.")
-    if(response.stop_reason === "max_tokens") throw new DocToolError(tooBig)
+    if(ranOut(response.stop_reason)) throw new DocToolError(tooBig)
     if(!response.parsed_output) throw new DocToolError(unreadable)
     return response.parsed_output as z.infer<T>
   } finally {
