@@ -8,11 +8,12 @@ import {
   createJob, finishRunning, getJob, getOwnedAttachment, readAttachmentDoc, removeReport, writeJob, writeReport,
   type AuditAttachment, type AuditDetails, type AuditEntry, type AuditUser
 } from "./premiumAuditStore.js"
+import { UserFacingError, errorCause } from "./errorResponse.js"
 
 // Premium audits: the draft reads the uploads in the background (a minute or more); the build writes
 // the Word document from the reviewed details and takes under a second, so it runs in the request.
 
-export class AuditRefused extends Error {}
+export class AuditRefused extends UserFacingError {}
 // The draft is still reading; the route answers 409.
 export class AuditBusy extends AuditRefused {}
 // The details changed since the caller read them (the page's chat, or a second tab); also a 409.
@@ -63,7 +64,7 @@ async function executeDraft(entry: AuditEntry, attachments: AuditAttachment[]): 
     logger.error({ err: error, audit: entry.id }, "premium_audit: draft failed")
     if(getJob(entry.id)) {
       const message = error instanceof DocToolError ? error.message : "Something went wrong reading these files. Try again; if it keeps failing, let Andrew know."
-      writeJob({ ...entry, status: "failed", error: message, finished_at: new Date().toISOString() })
+      writeJob({ ...entry, status: "failed", error: message, cause: errorCause(error), finished_at: new Date().toISOString() })
     }
   } finally {
     finishRunning(entry.id)

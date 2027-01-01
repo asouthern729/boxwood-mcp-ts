@@ -36,7 +36,7 @@ export function registerDownloadReportWorkbookTool(server: McpServer) {
         const entry = getDownload(report_token)
 
         if(!entry) {
-          return errorResult(new Error(`report_token "${ report_token }" was not found or has expired (report links expire after 24 hours) — call download_report again to get a fresh token`))
+          return errorResult(`report_token "${ report_token }" was not found or has expired (report links expire after 24 hours) — call download_report again to get a fresh token`)
         }
 
         const stored = JSON.parse(entry.buffer.toString("utf8")) as WorkbookInput

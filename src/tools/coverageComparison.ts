@@ -49,11 +49,11 @@ export function registerCoverageComparisonTools(server: McpServer, user: Compari
       noteScope("uploaded")
       try {
         const entry = comparison_id ? getJob(comparison_id) : listJobs().find((c) => c.created_by.sub === user.sub)
-        if(!entry || entry.created_by.sub !== user.sub) return errorResult(new Error("No comparison of yours was found."))
+        if(!entry || entry.created_by.sub !== user.sub) return errorResult("No comparison of yours was found.")
         if(entry.status === "running") return textResult({ status: "running", message: "That comparison is still running." })
         if(entry.status === "failed") return textResult({ status: "failed", error: entry.error })
         const comparison = readFindings<Comparison>(entry.id)
-        if(!comparison) return errorResult(new Error("This comparison's details aren't available."))
+        if(!comparison) return errorResult("This comparison's details aren't available.")
         return textResult({ comparison_id: entry.id, premium_totals: entry.premium, ...comparison })
       } catch(error) {
         logger.error({ err: error, comparison_id }, "coverage_comparison_results failed")

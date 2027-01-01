@@ -3,6 +3,7 @@ import * as z from "zod"
 import { Comment } from "../../models/index.js"
 import { logger } from "../../utils/logger.js"
 import { errorResult, textResult } from "../../utils/mcpHelpers.js"
+import { UserFacingError } from "../../utils/errorResponse.js"
 
 // Matches boardComment.ts's own MCP_AUTHOR_SUB constant — kept as a separate literal here
 // (rather than importing it) so this file's own safety check reads standalone at the point that
@@ -25,10 +26,10 @@ export function registerBoardDeleteCommentTool(server: McpServer) {
       try {
         const comment = await Comment.findOne({ where: { id } })
 
-        if(!comment) throw new Error(`No comment found with id ${ id }`)
+        if(!comment) throw new UserFacingError(`No comment found with id ${ id }`)
 
         if(comment.get("author_sub") !== MCP_AUTHOR_SUB) {
-          throw new Error(`Comment ${ id } wasn't posted by Claude — refusing to delete another author's comment.`)
+          throw new UserFacingError(`Comment ${ id } wasn't posted by Claude — refusing to delete another author's comment.`)
         }
 
         const body = comment.get("body") as string

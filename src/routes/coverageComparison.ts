@@ -15,7 +15,7 @@ import { DocToolError } from "../utils/docToolClaude.js"
 import { currentUser, viewerSub } from "../utils/docToolUser.js"
 import { recordDownload } from "../utils/downloadLog.js"
 import { PdfConverterUnavailableError, pdfForDocx } from "../utils/docxToPdf.js"
-import { ErrorResponse } from "../utils/errorResponse.js"
+import { ErrorResponse, errorCause } from "../utils/errorResponse.js"
 import { logger } from "../utils/logger.js"
 import { readDocumentProfile } from "../utils/policyCheckAnalysis.js"
 import { ACCEPTED_FILES_MESSAGE, sniffUpload, uploadExt } from "../utils/uploadNormalize.js"
@@ -37,7 +37,7 @@ const isRole = (value: unknown): value is ComparisonRole => typeof value === "st
 const optionalString = (value: unknown) => (typeof value === "string" ? value : undefined)
 
 function publicEntry(entry: ComparisonEntry) {
-  const { notes: _notes, requested_labels: _labels, ...rest } = entry
+  const { notes: _notes, requested_labels: _labels, cause: _cause, ...rest } = entry
   return { ...rest, ...(entry.filename ? { sizeBytes: reportSize(entry.filename) } : {}) }
 }
 
@@ -148,7 +148,7 @@ async function readProfile(record: ComparisonAttachment): Promise<void> {
     logger.error({ err: error, attachment: record.id }, "coverage_comparison attachment read failed")
     const message = error instanceof DocToolError ? error.message : "Something went wrong reading this file. Try uploading it again."
     const latest = getOwnedAttachment(record.id, record.owner_sub) ?? record
-    updateAttachment({ ...latest, status: "error", error: message })
+    updateAttachment({ ...latest, status: "error", error: message, cause: errorCause(error) })
   }
 }
 

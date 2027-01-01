@@ -7,6 +7,7 @@ import {
   createCheck, finishRunning, getCheck, getOwnedAttachment, readAttachmentDoc, saveFindings, writeCheck, writeReport,
   type CheckEntry, type PolicyCheckAttachment, type PolicyCheckUser
 } from "./policyCheckStore.js"
+import { UserFacingError, errorCause } from "./errorResponse.js"
 
 // Runs one Policy Check in the background (it takes minutes — longer than nginx lets a request
 // wait) and turns the analysis into the report. Everything the skill wants exact — item numbers,
@@ -143,7 +144,7 @@ function reportFilename(client: string, mode: PolicyCheckFindings["mode"], id: s
 
 // ---------- Starting a check (the page's Run button and the chat's policy_check tool) ----------
 
-export class CheckRefused extends Error {}
+export class CheckRefused extends UserFacingError {}
 
 export function startCheck(user: PolicyCheckUser, attachmentIds: string[], o: { notes?: string; clientName?: string } = {}): CheckEntry {
   const ids = [...new Set(attachmentIds)]
@@ -224,7 +225,7 @@ export async function executeCheck(entry: CheckEntry, attachments: PolicyCheckAt
     logger.error({ err: error, check: entry.id }, "policy_check: check failed")
     if(getCheck(entry.id)) {
       const message = error instanceof PolicyCheckError ? error.message : "Something went wrong running this check. Try again; if it keeps failing, let Andrew know."
-      writeCheck({ ...entry, status: "failed", error: message, finished_at: new Date().toISOString() })
+      writeCheck({ ...entry, status: "failed", error: message, cause: errorCause(error), finished_at: new Date().toISOString() })
     }
   } finally {
     finishRunning(entry.id)

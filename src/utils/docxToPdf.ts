@@ -3,6 +3,7 @@ import { existsSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync 
 import { tmpdir } from "node:os"
 import path from "node:path"
 import { promisify } from "node:util"
+import { UserFacingError } from "./errorResponse.js"
 
 const execFileAsync = promisify(execFile)
 
@@ -14,7 +15,7 @@ const execFileAsync = promisify(execFile)
 const SOFFICE_CANDIDATES = ["/usr/bin/soffice", "/usr/lib/libreoffice/program/soffice"]
 const CONVERT_TIMEOUT_MS = 90_000
 
-export class PdfConverterUnavailableError extends Error {}
+export class PdfConverterUnavailableError extends UserFacingError {}
 
 function sofficePath(): string {
   const found = SOFFICE_CANDIDATES.find((candidate) => existsSync(candidate))

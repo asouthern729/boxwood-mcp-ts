@@ -21,8 +21,9 @@ CONF="${WATCHDOG_CONF:-$HOME/.config/boxwood-watchdog/watchdog.env}"
 # shellcheck source=/dev/null
 [[ -r "$CONF" ]] && . "$CONF"
 
-: "${WATCH_CONTAINERS:=boxwood-mcp boxwood-tools boxwood-jobs portainer_agent}"
-# Containers the watchdog may restart by itself. portainer_agent is left out on purpose.
+: "${WATCH_CONTAINERS:=boxwood-mcp boxwood-tools boxwood-jobs ams360-etl portainer_agent}"
+# Containers the watchdog may restart by itself. portainer_agent is left out on
+# purpose, and so is ams360-etl: a restart could cut off a running sync.
 : "${AUTOHEAL_CONTAINERS:=boxwood-mcp boxwood-tools boxwood-jobs}"
 # HTTP health endpoints probed from the host, "container=url" pairs. These catch a process that is
 # dead or wedged even when Docker still says "running".
@@ -31,7 +32,7 @@ CONF="${WATCHDOG_CONF:-$HOME/.config/boxwood-watchdog/watchdog.env}"
 : "${AUTOHEAL_AFTER:=5}"   # consecutive failed checks before one automatic `docker restart`
 : "${REMIND_EVERY:=60}"    # failed checks between reminder emails while it stays broken
 : "${DISK_ALERT_PCT:=90}"  # root filesystem use that counts as a problem
-: "${ALERT_TO:=andrew@tyneside.io}"
+: "${ALERT_TO:=}"           # required, like RESEND_API_KEY; separate several with ";" or ","
 : "${MAIL_FROM:=Boxwood Watchdog <watchdog@mail.tyneside.io>}"
 : "${RESEND_API_KEY:=}"
 
@@ -44,6 +45,7 @@ log() { printf '%s %s\n' "$(date -u +%FT%TZ)" "$*" >>"$LOG"; }
 
 send_mail() { # subject body
   if [[ -z "$RESEND_API_KEY" ]]; then log "can't email (RESEND_API_KEY not set): $1"; return 1; fi
+  if [[ -z "$ALERT_TO" ]]; then log "can't email (ALERT_TO not set): $1"; return 1; fi
   local payload status
   payload="$(jq -n --arg from "$MAIL_FROM" --arg to "$ALERT_TO" --arg subject "$1" --arg text "$2" \
     '{from: $from, to: ($to | split("[;,] *"; null)), subject: $subject, text: $text}')"

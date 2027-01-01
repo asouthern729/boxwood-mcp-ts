@@ -11,6 +11,9 @@ const SEND_TIMEOUT_MS = 30_000
 
 export type MailAttachment = { filename: string; content: Buffer; contentType: string }
 
+// Recipients from an environment variable or argument: addresses separated by ";" or ",".
+export const addressList = (value = ""): string[] => value.split(/[;,]/).map((a) => a.trim()).filter(Boolean)
+
 const list = (value: string | string[] | undefined) => (value === undefined ? undefined : Array.isArray(value) ? value : [value])
 
 export async function sendMail(opts: {

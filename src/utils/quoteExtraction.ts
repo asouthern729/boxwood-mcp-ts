@@ -2,6 +2,7 @@ import Anthropic from "@anthropic-ai/sdk"
 import { betaZodOutputFormat } from "@anthropic-ai/sdk/helpers/beta/zod"
 import * as z from "zod"
 import { UploadReadError, documentBlock, normalizedPdf, readableUpload } from "./uploadNormalize.js"
+import { isPromptTooLong } from "./docToolClaude.js"
 
 // Reads an uploaded carrier quote PDF into structured, per-line-of-business fields — the "option to
 // upload pdf for separate policies" on the CL Renewal Summary (Patrick, 2026-09-29). Deliberately
@@ -153,9 +154,10 @@ async function readStructured<T extends z.ZodType>(
   try {
     response = await stream.finalMessage()
   } catch(error) {
+    if(isPromptTooLong(error)) throw new QuoteExtractionError(tooLong, { cause: error })
     if(error instanceof Anthropic.APIError) throw error
     if(stream.currentMessage?.stop_reason === "max_tokens") throw new QuoteExtractionError(tooLong)
-    throw new QuoteExtractionError(unparsed)
+    throw new QuoteExtractionError(unparsed, { cause: error })
   }
 
   if(response.stop_reason === "refusal") {

@@ -6,6 +6,7 @@ import type {
   DriverRow, EquipmentBlanket, EquipmentItemRow, CoverPolicyRow, GlExposureRow, LocationRow,
   PropertyRow, VehicleRow, WcExposureRow
 } from "./riskProfileDoc.js"
+import { UserFacingError } from "./errorResponse.js"
 
 // Policy resolution, per-policy exposure queries, and the multi-policy combine/dedupe logic shared
 // by risk_profile (exposures only) and cl_renewal_summary (the same exposures plus coverage limits —
@@ -823,7 +824,7 @@ export async function resolveClPolicies({ polno, custid, customer_name, renewal_
   const customerName = customer_name?.trim() || undefined
 
   if(!polno && !custid && !customerName) {
-    return { kind: "error", error: new Error(`Pass at least one of polno, custid, or customer_name to identify the ${ book.label } policy`) }
+    return { kind: "error", error: new UserFacingError(`Pass at least one of polno, custid, or customer_name to identify the ${ book.label } policy`) }
   }
 
   const polnoParam = polno ? `%${ polno }%` : null
@@ -848,12 +849,12 @@ export async function resolveClPolicies({ polno, custid, customer_name, renewal_
 
     if(unwindowed.length > 0) {
       const soonest = unwindowed.reduce((earliest, m) => (m.polexpdate < earliest.polexpdate ? m : earliest), unwindowed[0])
-      return { kind: "error", error: new Error(`${ soonest.customer_name?.trim() || "This account" } has current ${ book.label } policies, but none renew within ${ renewalWindow } days. Soonest renewal: ${ formatDate(soonest.polexpdate) } (policy ${ soonest.polno }). Pass a larger renewal_within_days, or that polno, to build it anyway.`) }
+      return { kind: "error", error: new UserFacingError(`${ soonest.customer_name?.trim() || "This account" } has current ${ book.label } policies, but none renew within ${ renewalWindow } days. Soonest renewal: ${ formatDate(soonest.polexpdate) } (policy ${ soonest.polno }). Pass a larger renewal_within_days, or that polno, to build it anyway.`) }
     }
   }
 
   if(matches.length === 0) {
-    return { kind: "error", error: new Error(`No matching current, in-force ${ book.label } policy found for those filters. Check the policy is ${ book.label } lines (not ${ book.label === "commercial" ? "personal" : "commercial" }), currently in force (poleffdate <= today <= polexpdate), and that polno/custid/customer_name are correct.`) }
+    return { kind: "error", error: new UserFacingError(`No matching current, in-force ${ book.label } policy found for those filters. Check the policy is ${ book.label } lines (not ${ book.label === "commercial" ? "personal" : "commercial" }), currently in force (poleffdate <= today <= polexpdate), and that polno/custid/customer_name are correct.`) }
   }
 
   const distinctCustomers = new Set(matches.map((m) => m.custid))

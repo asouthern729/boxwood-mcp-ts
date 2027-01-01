@@ -16,7 +16,7 @@ scp host/container-watchdog.sh boxwood-mcp:~/boxwood-watchdog/container-watchdog
 ssh boxwood-mcp
 chmod +x ~/boxwood-watchdog/container-watchdog.sh
 mkdir -p ~/.config/boxwood-watchdog
-# first time only: copy container-watchdog.env.example there as watchdog.env, fill in RESEND_API_KEY
+# first time only: copy container-watchdog.env.example there as watchdog.env, fill in RESEND_API_KEY and ALERT_TO
 chmod 600 ~/.config/boxwood-watchdog/watchdog.env
 ~/boxwood-watchdog/container-watchdog.sh --test   # sends a test email
 ( crontab -l; echo '* * * * * /home/andrew/boxwood-watchdog/container-watchdog.sh' ) | crontab -

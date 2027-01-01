@@ -120,7 +120,7 @@ export function registerPremiumAuditTools(server: McpServer, user: AuditUser, to
         })
       }
       const entry = audit_id ? getJob(audit_id) : own[0]
-      if(!entry || entry.created_by.sub !== user.sub) return errorResult(new Error("No premium audit of yours was found."))
+      if(!entry || entry.created_by.sub !== user.sub) return errorResult("No premium audit of yours was found.")
       touched.id = entry.id
       return textResult(summary(entry))
     }

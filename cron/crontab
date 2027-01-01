@@ -1,6 +1,6 @@
 # boxwood-mcp scheduled jobs, run by supercronic inside the `boxwood-jobs` service (deploy/docker-compose.yml).
-# Times are Central; supercronic handles DST via CRON_TZ. The AMS360 sync (07:30) runs on the host,
-# not here.
+# Times are Central; supercronic handles DST via CRON_TZ. The AMS360 sync (07:30 daily) runs in the
+# ams360-etl container; morning-download waits for it, up to 30 minutes (src/utils/syncStatus.ts).
 CRON_TZ=America/Chicago
 
 0 8 * * 1-5   /app/cron/run-job.sh morning-download

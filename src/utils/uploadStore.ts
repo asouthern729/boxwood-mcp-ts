@@ -15,6 +15,8 @@ export type UploadRecord = {
   uploaded_at: string
   status: UploadStatus
   error?: string
+  // What actually went wrong; stays on the server (the summaries the API returns leave it out).
+  cause?: string
   // The stored file's extension, without the dot. Absent on quote records from before 2026-10-10,
   // which are always PDFs.
   ext?: string

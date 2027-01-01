@@ -97,7 +97,7 @@ export function registerUpcomingRenewalsTool(server: McpServer) {
       noteScope("book")
       try {
         if((start_date && !end_date) || (end_date && !start_date)) {
-          return errorResult(new Error("Pass both start_date and end_date together, not just one."))
+          return errorResult("Pass both start_date and end_date together, not just one.")
         }
 
         const conditions = [...BASE_CONDITIONS, ...(include_already_renewed ? [] : EXCLUDE_ALREADY_RENEWED_CONDITIONS)]

@@ -49,12 +49,12 @@ export function registerPolicyCheckTools(server: McpServer, user: PolicyCheckUse
       noteScope("uploaded")
       try {
         const entry = check_id ? getCheck(check_id) : listChecks().find((c) => c.created_by.sub === user.sub)
-        if(!entry || entry.created_by.sub !== user.sub) return errorResult(new Error("No check of yours was found."))
+        if(!entry || entry.created_by.sub !== user.sub) return errorResult("No check of yours was found.")
         if(entry.status === "running") return textResult({ status: "running", message: "That check is still running." })
         if(entry.status === "failed") return textResult({ status: "failed", error: entry.error })
 
         const findings = readFindings<StoredFindings>(entry.id)
-        if(!findings) return errorResult(new Error("This check's findings aren't available."))
+        if(!findings) return errorResult("This check's findings aren't available.")
         const numberOf = new Map(findings.numbered.map((n) => [n.ref, n.number]))
         return textResult({
           check_id: entry.id,

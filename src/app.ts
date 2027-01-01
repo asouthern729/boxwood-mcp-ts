@@ -3,6 +3,7 @@ import express from "express"
 import { hostHeaderValidation } from "@modelcontextprotocol/sdk/server/middleware/hostHeaderValidation.js"
 import { allowedHosts } from "./config/config.js"
 import { logger } from "./utils/logger.js"
+import { recordErrorLine } from "./utils/errorLog.js"
 import { runReadOnlyQuery } from "./db.js"
 import errorHandler from "./middleware/error/index.js"
 import csp from "./middleware/csp/index.js"
@@ -114,6 +115,12 @@ const HOST = process.env.HOST
 
 app.listen(PORT, HOST as any, () => {
   logger.info(`boxwood-mcp-ts listening on http://${ HOST ?? "0.0.0.0" }:${ PORT }/mcp`)
+})
+
+// Node still prints the error and exits; this only saves it first, since a crash's output goes with
+// the container. Covers unhandled promise rejections too.
+process.on("uncaughtExceptionMonitor", (err, origin) => {
+  recordErrorLine("fatal", [{ err, origin }, "process crashed"])
 })
 
 process.on("SIGINT", () => {

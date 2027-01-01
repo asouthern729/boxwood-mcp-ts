@@ -19,7 +19,7 @@ import { recordDownload } from "../utils/downloadLog.js"
 import { PdfConverterUnavailableError, pdfForDocx } from "../utils/docxToPdf.js"
 import { runReadOnlyQuery } from "../db.js"
 import { systemEmployeeCondition } from "../utils/employeeClassification.js"
-import { ErrorResponse } from "../utils/errorResponse.js"
+import { ErrorResponse, errorCause } from "../utils/errorResponse.js"
 import { logger } from "../utils/logger.js"
 import { readDocumentProfile } from "../utils/policyCheckAnalysis.js"
 import { LOGO_ROLES, findEmployerLogo } from "../utils/benefitsGuideLogo.js"
@@ -53,7 +53,7 @@ function parseIntake(value: unknown): { ok: true; intake: GuideIntake } | { ok: 
 
 // The intake goes back only to the guide's owner; `applied` is internal.
 function publicEntry(entry: GuideEntry, viewer: string) {
-  const { intake, questions, includes_notices, ...rest } = entry
+  const { intake, questions, includes_notices, cause: _cause, ...rest } = entry
   return {
     ...rest,
     ...(entry.created_by.sub === viewer ? { intake } : {}),
@@ -225,7 +225,7 @@ async function readProfile(record: GuideAttachment): Promise<void> {
     logger.error({ err: error, attachment: record.id }, "benefits_guide attachment read failed")
     const message = error instanceof DocToolError ? error.message : "Something went wrong reading this file. Try uploading it again."
     const latest = getOwnedAttachment(record.id, record.owner_sub) ?? record
-    updateAttachment({ ...latest, status: "error", error: message })
+    updateAttachment({ ...latest, status: "error", error: message, cause: errorCause(error) })
   }
 }
 

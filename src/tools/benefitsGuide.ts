@@ -91,7 +91,7 @@ export function registerBenefitsGuideTools(server: McpServer, user: GuideUser, t
     async ({ guide_id }) => {
       noteScope("uploaded")
       const entry = guide_id ? getJob(guide_id) : listJobs().find((j) => j.created_by.sub === user.sub)
-      if(!entry || entry.created_by.sub !== user.sub) return errorResult(new Error("No guide of yours was found."))
+      if(!entry || entry.created_by.sub !== user.sub) return errorResult("No guide of yours was found.")
       touched.id = entry.id
       return textResult(summary(entry))
     }

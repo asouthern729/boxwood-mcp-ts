@@ -31,6 +31,7 @@ import { recordJobSummary } from "../src/utils/jobStatus.js"
 import { query } from "@anthropic-ai/claude-agent-sdk"
 import { createServer } from "../src/mcpServer.js"
 import { readDownloadReportWatermark, writeDownloadReportWatermark } from "../src/utils/downloadReportWatermark.js"
+import { waitForSync } from "../src/utils/syncStatus.js"
 import { getDownload } from "../src/utils/downloadStore.js"
 
 const OUTPUT_DIR = outputDir("download-report")
@@ -50,6 +51,10 @@ if(!ANTHROPIC_API_KEY) {
 
 const [argvSince, argvUntil] = process.argv.slice(2)
 const isExplicitOverride = Boolean(argvSince || argvUntil)
+
+// Before runStartedAt: that becomes the watermark, and rows from a sync that lands during the wait
+// have to fall before it, or tomorrow's report would list them again.
+await holdUntilSynced()
 
 // Captured once, up front — used both to size the watermark-driven lookback below and, on success,
 // as the new watermark itself (see writeDownloadReportWatermark call near the bottom).
@@ -132,6 +137,26 @@ function findDownloadToken(value: unknown): string | undefined {
   }
 
   return undefined
+}
+
+// Without today's sync the report comes out empty, so it's held: the job fails, which emails Andrew
+// (cron/run-job.sh), and nothing goes to staff. The watermark doesn't move, so the next report
+// covers the held one's rows too. SKIP_SYNC_CHECK=1 sends it anyway.
+async function holdUntilSynced(): Promise<void> {
+  if(isExplicitOverride || process.env.SKIP_SYNC_CHECK === "1") return
+  const sync = await waitForSync()
+  if(sync.ready) return
+
+  recordJobSummary("morning-download", `Report held: ${ sync.reason }`)
+  console.error(`[morningDownload] REPORT HELD, nothing was emailed to staff: ${ sync.reason }.
+
+1. Check the sync:    docker logs --tail 100 ams360-etl
+2. Run it if needed:  docker exec ams360-etl /app/docker/run-sync.sh
+3. Send the report:   docker exec boxwood-jobs /app/cron/run-job.sh morning-download
+
+To send it without a new sync (for example, a holiday with no new data):
+   docker exec -e SKIP_SYNC_CHECK=1 boxwood-jobs /app/cron/run-job.sh morning-download`)
+  process.exit(1)
 }
 
 async function main() {
@@ -218,7 +243,10 @@ async function main() {
       if(Array.isArray(content)) {
         for(const block of content) {
           if(block.type === "tool_result") {
-            const text = typeof block.content === "string" ? block.content : JSON.stringify(block.content)
+            // The blocks' text itself, not the block array as JSON: download_report's text is parsed below.
+            const text = typeof block.content === "string"
+              ? block.content
+              : block.content?.map((part) => (part.type === "text" ? part.text : "")).join("")
             console.log(`[morningDownload] tool_result (error=${ !!block.is_error }): ${ text?.slice(0, 300) }`)
 
             if(!block.is_error && workbookToolUseIds.has(block.tool_use_id)) {
@@ -233,7 +261,7 @@ async function main() {
 
             if(!block.is_error && downloadReportToolUseIds.has(block.tool_use_id)) {
               try {
-                const parsed = JSON.parse(text)
+                const parsed = JSON.parse(text ?? "")
                 const reportToken: string | undefined = parsed?.report_token
                 const syncMetadata = parsed?.sync_metadata
                 if(reportToken && syncMetadata) {

@@ -4,6 +4,7 @@ import { Comment } from "../../models/index.js"
 import { logger } from "../../utils/logger.js"
 import { errorResult, textResult } from "../../utils/mcpHelpers.js"
 import { toLocalizedPlain } from "./localizeBoardTimestamps.js"
+import { UserFacingError } from "../../utils/errorResponse.js"
 
 // Same author restriction as board_delete_comment, and for the same reason — see its own comment.
 const MCP_AUTHOR_SUB = "mcp-tool"
@@ -23,10 +24,10 @@ export function registerBoardEditCommentTool(server: McpServer) {
       try {
         const comment = await Comment.findOne({ where: { id } })
 
-        if(!comment) throw new Error(`No comment found with id ${ id }`)
+        if(!comment) throw new UserFacingError(`No comment found with id ${ id }`)
 
         if(comment.get("author_sub") !== MCP_AUTHOR_SUB) {
-          throw new Error(`Comment ${ id } wasn't posted by Claude — refusing to edit another author's comment.`)
+          throw new UserFacingError(`Comment ${ id } wasn't posted by Claude — refusing to edit another author's comment.`)
         }
 
         await comment.update({ body })

@@ -47,11 +47,11 @@ export function registerCoverageGapTools(server: McpServer, user: GapUser) {
       noteScope("uploaded")
       try {
         const entry = analysis_id ? getJob(analysis_id) : listJobs().find((j) => j.created_by.sub === user.sub)
-        if(!entry || entry.created_by.sub !== user.sub) return errorResult(new Error("No gap analysis of yours was found."))
+        if(!entry || entry.created_by.sub !== user.sub) return errorResult("No gap analysis of yours was found.")
         if(entry.status === "running") return textResult({ status: "running", message: "That gap analysis is still running." })
         if(entry.status === "failed") return textResult({ status: "failed", error: entry.error })
         const analysis = readFindings<GapAnalysis>(entry.id)
-        if(!analysis) return errorResult(new Error("This gap analysis's details aren't available."))
+        if(!analysis) return errorResult("This gap analysis's details aren't available.")
         return textResult({ analysis_id: entry.id, account_notes: entry.notes ?? null, ...analysis })
       } catch(error) {
         logger.error({ err: error, analysis_id }, "coverage_gap_results failed")
