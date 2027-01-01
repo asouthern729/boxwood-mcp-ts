@@ -35,6 +35,9 @@ const CONTEXT_TOKENS = 1_000_000
 // Counting needs the PDF inline (the endpoint doesn't take Files API ids) in a request under 32 MB,
 // and base64 adds a third.
 const MAX_COUNTABLE_BYTES = 22 * 1024 * 1024
+// The count is optional, so a stalled one gives up quickly (350 pages take about a second) instead
+// of holding the run for the SDK's default of three 10-minute tries.
+const COUNT_REQUEST = { timeout: 60_000, maxRetries: 0 }
 
 export const isPromptTooLong = (error: unknown): boolean =>
   error instanceof Anthropic.BadRequestError && /prompt is too long/i.test(error.message)
@@ -58,7 +61,7 @@ async function assertFits(groups: DocumentGroup[], logLabel: string): Promise<vo
       if(doc.format === "pdf" && doc.data.length > MAX_COUNTABLE_BYTES) continue
       const { input_tokens } = await anthropic().beta.messages.countTokens({
         model: DOC_TOOL_MODEL, messages: [{ role: "user", content: [documentBlock(doc, title)] }]
-      })
+      }, COUNT_REQUEST)
       counts.push({ filename, tokens: input_tokens })
     }
   } catch(error) {

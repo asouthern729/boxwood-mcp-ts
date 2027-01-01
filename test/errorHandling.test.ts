@@ -115,6 +115,14 @@ describe("document size check", () => {
     assert.deepEqual(await run("a.pdf"), {})
   })
 
+  it("gives up on a stalled count after one short try, then runs", async (t) => {
+    mock(t, [], ok)
+    const count = t.mock.method(anthropic().beta.messages, "countTokens", async () => { throw new Anthropic.APIConnectionTimeoutError() })
+    assert.deepEqual(await run("a.pdf", "b.pdf"), {})
+    assert.equal(count.mock.callCount(), 1)
+    assert.deepEqual((count.mock.calls[0].arguments as unknown[])[1], { timeout: 60_000, maxRetries: 0 })
+  })
+
   it("explains the API's own refusal, and still deletes the uploads", async (t) => {
     const { remove } = mock(t, [1, 1], async () => { throw tooLong() })
     await assert.rejects(run("a.pdf", "b.pdf"), (e: Error) => e instanceof DocToolError && /too long to read/.test(e.message))
