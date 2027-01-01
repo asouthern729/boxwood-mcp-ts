@@ -4,9 +4,11 @@
 // also handy standalone for an ad hoc resend of a specific day's report.
 //
 // Usage: npx tsx scripts/sendReportEmail.ts [to] [filePath]
-//   to       comma-separated recipient list, defaults to andrew@tyneside.io,personal@boxwoodins.com
-//            (patrick@boxwoodins.com is always CC'd, regardless of this argument)
+//   to       recipients, in place of MORNING_REPORT_TO (MORNING_REPORT_CC is still CC'd)
 //   filePath defaults to the most recently modified .xlsx in <OUTPUT_ROOT>/download-report/
+//
+// Recipients come from MORNING_REPORT_TO and, optionally, MORNING_REPORT_CC (set on the boxwood-jobs
+// service in Portainer), each a list separated by ";" or ",".
 
 import "dotenv/config"
 import { readFileSync, readdirSync, statSync } from "node:fs"
@@ -17,11 +19,12 @@ import { sendMailWithAttachment } from "../src/utils/mailer.js"
 const OUTPUT_DIR = outputDir("download-report")
 const XLSX_MIME_TYPE = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
 const DATE_PATTERN = /\d{4}-\d{2}-\d{2}/
-const DEFAULT_RECIPIENTS = ["andrew@tyneside.io", "personal@boxwoodins.com"]
-const CC_RECIPIENTS = ["patrick@boxwoodins.com"]
+
+const addresses = (value = "") => value.split(/[;,]/).map((a) => a.trim()).filter(Boolean)
 
 const [toArg, filePathArg] = process.argv.slice(2)
-const to = toArg ? toArg.split(",").map((address) => address.trim()) : DEFAULT_RECIPIENTS
+const to = addresses(toArg || process.env.MORNING_REPORT_TO)
+const cc = addresses(process.env.MORNING_REPORT_CC)
 
 function findLatestWorkbook(): string {
   const candidates = readdirSync(OUTPUT_DIR)
@@ -36,16 +39,18 @@ function findLatestWorkbook(): string {
 }
 
 async function main() {
+  if(to.length === 0) throw new Error("MORNING_REPORT_TO isn't set: give the morning report's recipients, separated by \";\"")
+
   const filePath = filePathArg ?? findLatestWorkbook()
   const buffer = readFileSync(filePath)
   const filename = path.basename(filePath)
   const dateLabel = filename.match(DATE_PATTERN)?.[0] ?? filename
 
-  console.log(`[sendReportEmail] sending ${ filename } (${ buffer.length } bytes) to ${ to }, cc ${ CC_RECIPIENTS }`)
+  console.log(`[sendReportEmail] sending ${ filename } (${ buffer.length } bytes) to ${ to }, cc ${ cc.length > 0 ? cc : "nobody" }`)
 
   await sendMailWithAttachment({
     to,
-    cc: CC_RECIPIENTS,
+    ...(cc.length > 0 ? { cc } : {}),
     subject: `Boxwood Morning Download Action List — ${ dateLabel }`,
     text: "Attached is this morning's Boxwood download report — one Summary tab plus one tab per representative, each as a filterable/sortable Excel table.",
     attachment: { filename, content: buffer, contentType: XLSX_MIME_TYPE }
