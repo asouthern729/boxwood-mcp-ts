@@ -52,6 +52,10 @@ if(!ANTHROPIC_API_KEY) {
 const [argvSince, argvUntil] = process.argv.slice(2)
 const isExplicitOverride = Boolean(argvSince || argvUntil)
 
+// Before runStartedAt: that becomes the watermark, and rows from a sync that lands during the wait
+// have to fall before it, or tomorrow's report would list them again.
+await holdUntilSynced()
+
 // Captured once, up front — used both to size the watermark-driven lookback below and, on success,
 // as the new watermark itself (see writeDownloadReportWatermark call near the bottom).
 const runStartedAt = new Date()
@@ -156,7 +160,6 @@ To send it without a new sync (for example, a holiday with no new data):
 }
 
 async function main() {
-  await holdUntilSynced()
   const server = createServer()
 
   const result = query({
