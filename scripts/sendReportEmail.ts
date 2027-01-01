@@ -14,17 +14,16 @@ import "dotenv/config"
 import { readFileSync, readdirSync, statSync } from "node:fs"
 import path from "node:path"
 import { outputDir } from "../src/config/config.js"
-import { sendMailWithAttachment } from "../src/utils/mailer.js"
+import { addressList, sendMailWithAttachment } from "../src/utils/mailer.js"
 
 const OUTPUT_DIR = outputDir("download-report")
 const XLSX_MIME_TYPE = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
 const DATE_PATTERN = /\d{4}-\d{2}-\d{2}/
 
-const addresses = (value = "") => value.split(/[;,]/).map((a) => a.trim()).filter(Boolean)
 
 const [toArg, filePathArg] = process.argv.slice(2)
-const to = addresses(toArg || process.env.MORNING_REPORT_TO)
-const cc = addresses(process.env.MORNING_REPORT_CC)
+const to = addressList(toArg || process.env.MORNING_REPORT_TO)
+const cc = addressList(process.env.MORNING_REPORT_CC)
 
 function findLatestWorkbook(): string {
   const candidates = readdirSync(OUTPUT_DIR)

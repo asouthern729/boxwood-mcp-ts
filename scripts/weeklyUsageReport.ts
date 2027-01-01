@@ -17,7 +17,7 @@ import { writeFileSync } from "node:fs"
 import { parseArgs } from "node:util"
 import { pool } from "../src/db.js"
 import { recordJobSummary } from "../src/utils/jobStatus.js"
-import { sendMailWithAttachment } from "../src/utils/mailer.js"
+import { addressList, sendMailWithAttachment } from "../src/utils/mailer.js"
 import { readUsage } from "../src/utils/usageLog.js"
 import { reportWeek, usageEmailText, usageWorkbook, weeklyUsage } from "../src/utils/usageReport.js"
 
@@ -46,7 +46,7 @@ async function main() {
     return
   }
 
-  const to = (values.to ?? process.env.USAGE_REPORT_TO ?? "").split(/[;,]/).map((a) => a.trim()).filter(Boolean)
+  const to = addressList(values.to ?? process.env.USAGE_REPORT_TO)
   if(to.length === 0) throw new Error("USAGE_REPORT_TO isn't set: give the report's recipients, separated by \";\"")
   await sendMailWithAttachment({
     to,
